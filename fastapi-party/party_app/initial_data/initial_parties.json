@@ -1,0 +1,170 @@
+[
+  {
+    "uuid": "00bb45a4-3936-477b-8113-323c57f51f08",
+    "party_date": "2029-01-01",
+    "party_time": "20:00:00",
+    "invitation": "Join us for a night you will never forget at Neuschwanstein Castle. Black-tie dress code, fireworks at midnight, and a string quartet in the great hall.\r\n\r\nPlease RSVP a week in advance so we can confirm your name with castle security.",
+    "venue": "Neuschwanstein castle"
+  },
+  {
+    "uuid": "87e6f4d3-2c1b-409a-7865-d4c3b2a1f0e9",
+    "party_date": "2029-06-03",
+    "party_time": "11:30:00",
+    "invitation": "Boat club season is back! Come down to the Belgrade boat club for an afternoon on the Danube.\r\n\r\nBring something to share for the grill, a swimsuit, and a friend. We push off at noon and the music does not stop until sunset.",
+    "venue": "Belgrade boat club"
+  },
+  {
+    "party_date": "2029-02-11",
+    "party_time": "14:00:00",
+    "invitation": "You are cordially invited to our wedding.\r\n\r\nThe ceremony will take place at noon, followed by a reception with dinner, dancing, and far too much cake. Please RSVP by the end of the month and let us know about any dietary preferences.",
+    "venue": "Newcastle",
+    "uuid": "14eaa2a3-d88a-4534-9b74-f20e06c71006"
+  },
+  {
+    "party_date": "2029-02-14",
+    "party_time": "11:00:00",
+    "invitation": "An evening at Schloss Belle awaits. Candlelit dinner in the orangery, a small jazz trio, and a tour of the gardens for those who arrive early.\r\n\r\nDress smart casual. Carriages at midnight.",
+    "venue": "Schloss Belle",
+    "uuid": "45572598-fcf4-411c-b4e8-530eb6a113b3"
+  },
+  {
+    "party_date": "2029-02-10",
+    "party_time": "13:30:00",
+    "invitation": "Sea, sun, and salt on the lips. Meet us in Piran for a long lazy weekend of seafood, swimming, and watching the boats come in.\r\n\r\nWe have rooms blocked at a small hotel in the old town. Let me know if you would like one held for you.",
+    "venue": "Piran",
+    "uuid": "d8d48980-87de-4fd0-9c87-c455237319ab"
+  },
+  {
+    "party_date": "2029-02-09",
+    "party_time": "12:00:00",
+    "invitation": "Come to Schloss Liebe for a quiet weekend with old friends. Long walks in the woods, a fireplace that is always lit, and a kitchen that never quite closes.\r\n\r\nNo dress code, no agenda. Just bring yourself.",
+    "venue": "Schloss Liebe",
+    "uuid": "728299a4-f40a-423a-b1ea-b550027c36a2"
+  },
+  {
+    "party_date": "2029-02-08",
+    "party_time": "17:00:00",
+    "invitation": "Garden party!\r\n\r\nWe are throwing open the gates for an afternoon in the garden. There will be tea, cocktails for the brave, and a long table set under the apple trees. Hats encouraged. Heels not advised.",
+    "venue": "Beautiful garden",
+    "uuid": "61ff8bd3-bfb2-4c8f-b291-074027b95b6d"
+  },
+  {
+    "party_date": "2029-02-13",
+    "party_time": "11:00:00",
+    "invitation": "Sunset drinks at Ljubljana Castle. The funicular runs until late and we have the terrace booked for the whole evening.\r\n\r\nCome hungry and stay for the view over the old town.",
+    "venue": "Ljubljana Castle",
+    "uuid": "bc989e1a-4b08-474a-89b1-215c65223e55"
+  },
+  {
+    "party_date": "2029-02-07",
+    "party_time": "13:30:00",
+    "invitation": "We are hiking up and staying the night.\r\n\r\nMeet at the trailhead at 9am sharp. Pack warm layers, good boots, and a bottle of something for the toast at the summit. Dinner is at the mountain hut once we arrive.",
+    "venue": "Top of the mountain",
+    "uuid": "db7631d5-e7d9-4928-a1f6-5ed19217154a"
+  },
+  {
+    "party_date": "2029-04-03",
+    "party_time": "11:30:00",
+    "invitation": "Yacht club season opener. Champagne on the deck, dinner in the dining room, and dancing until they kick us out.\r\n\r\nWhites and navy please. RSVP by Friday so we can finalise the seating plan.",
+    "venue": "Yacht club",
+    "uuid": "2cc26c01-d211-4830-a7ee-57908ffb6364"
+  },
+  {
+    "party_date": "2029-03-03",
+    "party_time": "11:30:00",
+    "invitation": "We are going to Bali and you are coming with us.\r\n\r\nA villa in Ubud is booked for the whole week. Mornings in the rice fields, afternoons by the pool, evenings wherever the night takes us. Flights are on you, everything else is on us.",
+    "venue": "Bali",
+    "uuid": "76b7cffc-e6c0-4695-92bd-6dd8288f2710"
+  },
+  {
+    "party_date": "2029-02-06",
+    "party_time": "16:30:00",
+    "invitation": "A weekend at the cottage by the sea. Bring a book, your worst jokes, and an appetite for too much food.\r\n\r\nThe fire pit gets going around sunset. Swimming for the brave starts before breakfast.",
+    "venue": "Cottage by the Sea",
+    "uuid": "6fa4fe90-f5a6-48a9-83b9-858834c959fa"
+  },
+  {
+    "party_date": "2029-02-17",
+    "party_time": "11:00:00",
+    "invitation": "Lunch at Sunny Top followed by an afternoon of nothing in particular.\r\n\r\nThe view is the main attraction. Bring sunglasses and your best stories from the year.",
+    "venue": "Sunny Top",
+    "uuid": "4e56dcbd-3c47-4ed0-a064-653213e06261"
+  },
+  {
+    "party_date": "2023-03-11",
+    "party_time": "17:00:00",
+    "invitation": "A small get-together by the river. Drinks at the new place on the embankment, then dinner wherever we end up.\r\n\r\nNo plans beyond that. Come as you are.",
+    "venue": "Ljubljana riverside",
+    "uuid": "344e6cc1-a8d6-418d-bcd9-e736c8221604"
+  },
+  {
+    "party_date": "2029-09-03",
+    "party_time": "11:30:00",
+    "invitation": "Late summer night at the Poseidon club. Sea on one side, dance floor on the other.\r\n\r\nDress code is whatever you can dance in for six hours straight.",
+    "venue": "Poseidon club",
+    "uuid": "15704cd9-32a4-4b38-adc0-86c7d60e7309"
+  },
+  {
+    "party_date": "2029-02-16",
+    "party_time": "11:00:00",
+    "invitation": "Tacos and tequila at the Baja Bar. We have the back room from eight o'clock.\r\n\r\nMargaritas on me for the first round. After that you are on your own.",
+    "venue": "Baja Bar",
+    "uuid": "9f943484-eb9c-4b37-bbf0-a44ffd500481"
+  },
+  {
+    "party_date": "2029-02-05",
+    "party_time": "18:00:00",
+    "invitation": "It is my birthday and I am taking us all to Noma. Tasting menu, wine pairing, the whole thing.\r\n\r\nPlease be on time. They do not hold tables, not even for me.",
+    "venue": "Noma",
+    "uuid": "fa955102-8283-4a1a-8691-672cf315403a"
+  },
+  {
+    "party_date": "2029-02-19",
+    "party_time": "11:30:00",
+    "invitation": "Mist club, new room, late opening. Doors at eleven, music until the lights come on.\r\n\r\nGuestlist closes at ten so let me know in advance if you are coming.",
+    "venue": "Mist club",
+    "uuid": "78732ada-c03e-4c81-b40c-a497f2904602"
+  },
+  {
+    "party_date": "2029-02-18",
+    "party_time": "11:00:00",
+    "invitation": "Beach Bar takeover. We have the whole place from sunset onward.\r\n\r\nFlip flops mandatory. Shoes are not allowed past the boardwalk.",
+    "venue": "Beach Bar",
+    "uuid": "933ae2c8-f927-44d4-8c74-f94579b5fb1c"
+  },
+  {
+    "party_date": "2029-02-04",
+    "party_time": "13:30:00",
+    "invitation": "Aperitivo at the Loggia followed by dinner upstairs.\r\n\r\nA small group, a long table, and an evening with no rush. Bring an appetite and someone you have not seen in too long.",
+    "venue": "Loggia",
+    "uuid": "c6f23271-0891-4b53-9441-eb6ae4db7ef6"
+  },
+  {
+    "party_date": "2029-02-15",
+    "party_time": "11:00:00",
+    "invitation": "A weekend at Hotel Hill. Spa, long lunches, and absolutely no work emails.\r\n\r\nRooms are booked under the party name. Check-in opens at three.",
+    "venue": "Hotel Hill",
+    "uuid": "ce551dd0-257b-49ad-91ab-e7e87285522d"
+  },
+  {
+    "party_date": "2029-08-03",
+    "party_time": "11:30:00",
+    "invitation": "Late summer at Zanetos. Whitewashed walls, blue doors, and a view that does not quit.\r\n\r\nWe are there for four days. Come for any of them or all of them.",
+    "venue": "Zanetos",
+    "uuid": "a4dc4760-d430-434d-9dfc-9f294b150aa6"
+  },
+  {
+    "party_date": "2029-02-18",
+    "party_time": "11:30:00",
+    "invitation": "Full moon on Koh Pha Ngan. We are flying out the week before to settle in.\r\n\r\nBeach bungalows are sorted. Bring sunscreen, energy, and a sense of humour about sand getting into everything.",
+    "venue": "Koh Pha Ngan",
+    "uuid": "f3b8ae7e-d31d-499b-b789-42d79a4030e3"
+  },
+  {
+    "party_date": "2029-07-03",
+    "party_time": "11:30:00",
+    "invitation": "Anemos for the long weekend. Sailing in the morning, beach in the afternoon, dinner in town.\r\n\r\nThe boat is booked under my name. Bring a towel and a hat.",
+    "venue": "Anemos",
+    "uuid": "bb8bc287-e5ad-4990-98aa-7f8bab6c4def"
+  }
+]
