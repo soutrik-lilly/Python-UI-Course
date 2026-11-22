@@ -1,0 +1,12 @@
+{
+  "name": "fastapi-party-assets",
+  "private": true,
+  "scripts": {
+    "tailwind:dev": "npx @tailwindcss/cli -i party_app/static/src/input.css -o party_app/static/css/output.css --watch",
+    "tailwind:build": "npx @tailwindcss/cli -i party_app/static/src/input.css -o party_app/static/css/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+fastapi-party/node_modules/*
+fastapi-party/party_app/static/css/output.css
