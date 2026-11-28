@@ -1,5 +1,5 @@
 # Validation Report (v5)
-Run on the **written files only** (no generator state). **52 of 52 checks pass.**
+Run on the **written files only** (no generator state). **80 of 80 checks pass.**
 
 | Check | Result | Detail |
 |---|---|---|
@@ -13,9 +13,9 @@ Run on the **written files only** (no generator state). **52 of 52 checks pass.*
 | V1.2 every day has **Deliverable / done-when:** | PASS | 50/50 |
 | V1.2 every day has **Self-test | PASS | 50/50 |
 | V1.2 every day has **Classic mistakes:** | PASS | 50/50 |
-| V1.3 150 self-test questions (3 per day) | PASS |  |
+| V1.3 150 self-test questions (3 per day, counted inside the self-test sections) | PASS |  |
 | V1.4 item numbering contiguous 1..k inside every day | PASS |  |
-| V1.5 tiers ordered C, D, W, A inside every day | PASS |  |
+| V1.5 every item carries a layer tag and the checklist is in teaching (layer) order on every day | PASS |  |
 | V1.6 item counts match the README claim | PASS | {'C': 408, 'D': 25, 'W': 122, 'A': 41} |
 | V1.7 every day has at least 3 outcomes and 2 classic mistakes | PASS |  |
 | V2.1 all 50 dates, weekdays, weekend flags and slot hours are right | PASS | 50/50 |
@@ -53,8 +53,36 @@ Run on the **written files only** (no generator state). **52 of 52 checks pass.*
 | V9.1 every file named in the README exists | PASS | [] |
 | V9.2 the Build Ladder's first day for each build is the right topic | PASS | [] |
 | V9.3 README day index lists all 50 days with matching titles | PASS |  |
-| V10.1 lesson_lint.py still passes the good fixture | PASS |  |
-| V10.2 lesson_lint.py still rejects a lesson without Apply cards | PASS |  |
+| V10.1 lesson_lint.py (v3) passes the good fixture | PASS |  |
+| V10.2 lesson_lint.py (v3) rejects every one of the broken fixtures | PASS | 10/10 rejected |
+| V11.1 every day page has **How this day is taught** | PASS | 50/50 |
+| V11.1 every day page has **Archetype:** | PASS | 50/50 |
+| V11.1 every day page has **Spine:** | PASS | 50/50 |
+| V11.1 every day page has **Hook:** | PASS | 50/50 |
+| V11.1 every day page has **Layers (outer shell to core | PASS | 50/50 |
+| V11.1 every day page has **Assignment bank** | PASS | 50/50 |
+| V11.1 every day page has **Core pick for the lab block:** | PASS | 50/50 |
+| V11.1 every day page has **Interview surface | PASS | 50/50 |
+| V11.1 every day page has **Coverage checklist, in teaching order** | PASS | 50/50 |
+| V11.2 archetype and spine ids are valid on every day | PASS |  |
+| V11.3 every day has 4 to 6 layers, all questions distinct | PASS | {} |
+| V11.4 every day has exactly the five seeds E1, E2, M1, M2, H1 | PASS |  |
+| V11.5 every day has at least four interview probes and a real hook | PASS |  |
+| V11.6 hooks are all different | PASS |  |
+| V11.7 all 12 archetypes and all 12 spines are used across the 50 days | PASS |  |
+| V11.8 the core pick of every day fits its lab block (30 min weekday, 70 min weekend) | PASS |  |
+| V11.9 the design map lists all 50 days and matches the day pages | PASS |  |
+| V11.10 README explains the teaching design, 250 seeds and the honest limits | PASS |  |
+| V14.1 every layer tag is within the day's declared layers and the 'items per layer' line is accurate | PASS | [] |
+| V14.2 no day leaves more than two layers without a checklist item | PASS | 8 layer(s) taught only through lab and assignments; days over two: [] |
+| V14.3 all 596 items are placed (one tag per item) | PASS |  |
+| V12.1 sample assignment: the reference solution passes all 11 checks | PASS | 11 PASS lines |
+| V12.2 sample assignment: the naive solution is rejected with specific failures | PASS | 4 FAIL lines |
+| V13.1 charter v3 has the method, the onion rules and the assignment standard | PASS |  |
+| V13.2 charter archetype and spine tables match the design data | PASS |  |
+| V13.3 every file the charter names exists | PASS | [] |
+| V13.4 the charter no longer prescribes a fixed lesson skeleton | PASS |  |
+| V13.5 the charter states that checklist rows carry their layer and are listed in teaching order | PASS |  |
 
 ## What these checks do not cover
 - They do not judge teaching quality, only structure, arithmetic, consistency, links and sources.

@@ -1,0 +1,459 @@
+{
+ "meta": {
+  "title": "EXAMPLE FIXTURE: Go for command-line tools (not a researched curriculum)",
+  "start_date": "2027-02-04",
+  "weekday_hours": 3,
+  "weekend_hours": 5,
+  "pace_factor": 1.3,
+  "days_off": []
+ },
+ "days": [
+  {
+   "id": "d1",
+   "title": "The Go toolchain, packages and a first program",
+   "phase": "1 Foundations",
+   "project": "P1 wordcount CLI",
+   "why": "Everything later runs through go run, go build and go test; fluency here removes friction from every other day.",
+   "needs": [],
+   "outcomes": [
+    "Create a module, run and build a program, and read the compiler's complaints",
+    "Explain how packages and imports organise code",
+    "Format, vet and test code with the standard tools"
+   ],
+   "design": {
+    "archetype": "A9",
+    "spines": [
+     "S4",
+     "S3"
+    ],
+    "hook": "A teammate sends you a Go file and says 'it does not compile on my laptop'. You will find out why, the way a Go developer does.",
+    "layers": [
+     "What does go run actually do? (compile, link, execute)",
+     "How is code organised? (modules, packages, imports)",
+     "What do I get for free? (gofmt, vet, test)",
+     "How do I read and fix a compiler error?"
+    ]
+   },
+   "items": [
+    {
+     "tier": "C",
+     "text": "Install, go run, go build, go mod init; what a module is",
+     "layer": 1,
+     "docs": [
+      "Go Tour (example):basics/packages"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Packages, imports and exported names (capital letters)",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):basics/packages"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Variables, constants and zero values",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):basics/variables"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "gofmt, go vet and go test as one habit",
+     "layer": 3,
+     "docs": [
+      "Effective Go (example):formatting"
+     ]
+    },
+    {
+     "tier": "W",
+     "text": "Reading compiler errors top-down",
+     "layer": 4,
+     "docs": []
+    },
+    {
+     "tier": "W",
+     "text": "go doc and the standard library documentation",
+     "layer": 3,
+     "docs": []
+    },
+    {
+     "tier": "A",
+     "text": "Workspaces (go.work)",
+     "layer": 2,
+     "docs": []
+    }
+   ],
+   "assignments": {
+    "E": [
+     "A teammate cannot build your repo: write the three commands that create a module and run it, and explain each",
+     "Your file fails gofmt in CI: format it and explain what changed and why"
+    ],
+    "M": [
+     "A program prints nothing because of an unused import: find it from the compiler message and fix it without guessing",
+     "Split one long main.go into two packages and make an exported function callable from main"
+    ],
+    "H": "Set up a repository that a stranger can clone and run with two commands, with formatting, vetting and one passing test"
+   },
+   "probes": [
+    "What is a module vs a package",
+    "Why exported names are capitalised",
+    "What gofmt guarantees",
+    "Zero values of basic types",
+    "How go build differs from go run"
+   ],
+   "lab": "Create the wordcount module, split it into two packages and add one test.",
+   "deliverable": "A repository that builds and tests from a clean clone.",
+   "tests": [
+    "What does go run do that go build does not?",
+    "What makes a Go identifier visible outside its package?",
+    "What do gofmt and go vet each catch?"
+   ],
+   "pitfalls": [
+    "Editing go.mod by hand instead of using go mod tidy",
+    "Naming a package differently from its directory without a reason"
+   ]
+  },
+  {
+   "id": "d2",
+   "title": "Types, functions and errors",
+   "phase": "1 Foundations",
+   "project": "P1 wordcount CLI",
+   "why": "Go's design choice to return errors instead of throwing exceptions shapes every API you will write or read.",
+   "needs": [
+    "d1"
+   ],
+   "outcomes": [
+    "Write functions with multiple returns and handle errors explicitly",
+    "Choose between slices, maps and structs for a given shape of data",
+    "Explain value vs pointer semantics with a concrete bug"
+   ],
+   "design": {
+    "archetype": "A4",
+    "spines": [
+     "S5",
+     "S3"
+    ],
+    "hook": "A function silently changes the caller's data and a teammate says 'Go copies everything, so that cannot happen'. Predict who is right.",
+    "layers": [
+     "What do values look like in memory? (types, zero values, copies)",
+     "How do functions return results and failures? (multiple returns, error)",
+     "How do I group data? (structs, slices, maps)",
+     "When does a copy surprise me? (pointers, slices sharing arrays)"
+    ]
+   },
+   "items": [
+    {
+     "tier": "C",
+     "text": "Functions, multiple return values, named returns",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):basics/functions"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "The error interface; errors.Is and errors.As; wrapping with %w",
+     "layer": 2,
+     "docs": [
+      "Effective Go (example):errors"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Structs and methods; value vs pointer receivers",
+     "layer": 3,
+     "docs": [
+      "Go Tour (example):methods/structs"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Slices, maps and range; how slices share backing arrays",
+     "layer": 4,
+     "docs": [
+      "Go Tour (example):basics/flow-control"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Pointers and what a copy really is",
+     "layer": 1,
+     "docs": []
+    },
+    {
+     "tier": "W",
+     "text": "Naming and package comments",
+     "layer": 3,
+     "docs": [
+      "Effective Go (example):naming"
+     ]
+    },
+    {
+     "tier": "A",
+     "text": "Struct tags",
+     "layer": 3,
+     "docs": []
+    }
+   ],
+   "assignments": {
+    "E": [
+     "A function returns two values and you ignore the second: show the bug it hides and fix it with an explicit check",
+     "Print the zero value of ten basic types and explain why none of them is undefined"
+    ],
+    "M": [
+     "Two slices unexpectedly change together after append: reproduce it, explain the shared backing array, and fix it",
+     "Wrap a low-level error with context and let the caller test for the original cause"
+    ],
+    "H": "Build a small inventory package with structs, a map index and typed errors, tested for the three ways it can fail"
+   },
+   "probes": [
+    "Value vs pointer receivers",
+    "How slices grow and share memory",
+    "errors.Is vs errors.As",
+    "Why Go avoids exceptions",
+    "What nil means for slices, maps and pointers"
+   ],
+   "lab": "Add parsing and error handling to the wordcount CLI.",
+   "deliverable": "A tested function set that never ignores an error.",
+   "tests": [
+    "When do two slices alias the same memory?",
+    "Why wrap an error with %w?",
+    "When should a method use a pointer receiver?"
+   ],
+   "pitfalls": [
+    "Ignoring errors with the blank identifier",
+    "Appending to a slice inside a loop and assuming it is independent"
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Interfaces and concurrency",
+   "phase": "2 Systems",
+   "project": "P2 concurrent fetcher",
+   "why": "Goroutines and channels are the reason many teams pick Go; misusing them creates the hardest bugs in the language.",
+   "needs": [
+    "d2"
+   ],
+   "outcomes": [
+    "Design small interfaces and explain implicit satisfaction",
+    "Run work concurrently and collect results without data races",
+    "Cancel and time out work with context"
+   ],
+   "design": {
+    "archetype": "A4",
+    "spines": [
+     "S2",
+     "S3"
+    ],
+    "hook": "Your sequential fetcher takes 40 seconds for 40 URLs. Make it fast, then find out how easily you can make it wrong.",
+    "layers": [
+     "Why is sequential too slow? (waiting vs working)",
+     "How do I run things at once? (goroutines, WaitGroup)",
+     "How do goroutines talk? (channels, select)",
+     "How do I stop safely? (context, timeouts, leaks)",
+     "What breaks under sharing? (races and the race detector)"
+    ]
+   },
+   "items": [
+    {
+     "tier": "C",
+     "text": "Interfaces: implicit satisfaction, small interfaces, the empty interface",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):methods/interfaces"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Goroutines and sync.WaitGroup",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):concurrency/goroutines"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Channels: buffered vs unbuffered, closing, ranging",
+     "layer": 3,
+     "docs": [
+      "Go Tour (example):concurrency/channels"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "select, timeouts and context cancellation",
+     "layer": 4,
+     "docs": [
+      "Go Tour (example):concurrency/select"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Data races, sync.Mutex and the race detector",
+     "layer": 5,
+     "docs": [
+      "Effective Go (example):concurrency"
+     ]
+    },
+    {
+     "tier": "W",
+     "text": "Worker pools and fan-out, fan-in",
+     "layer": 3,
+     "docs": []
+    },
+    {
+     "tier": "W",
+     "text": "Generics: type parameters in practice",
+     "layer": 1,
+     "docs": [
+      "Go Tour (example):generics/type-params"
+     ]
+    },
+    {
+     "tier": "A",
+     "text": "sync/atomic and memory model basics",
+     "layer": 5,
+     "docs": []
+    }
+   ],
+   "assignments": {
+    "E": [
+     "Your loop launches 10 goroutines and the program exits before they print: explain why and fix it with a WaitGroup",
+     "Send five numbers through a channel and sum them, then close it correctly"
+    ],
+    "M": [
+     "A fetcher leaks goroutines when a request hangs: add a context timeout and prove no goroutines remain",
+     "Two goroutines increment a counter and lose updates: show it with the race detector and fix it two ways"
+    ],
+    "H": "Fetch 100 URLs with a bounded worker pool, per-request timeouts, ordered results and a clean shutdown on Ctrl-C"
+   },
+   "probes": [
+    "Unbuffered vs buffered channels",
+    "How to stop a goroutine",
+    "What the race detector finds",
+    "Why small interfaces are preferred",
+    "Channel vs mutex: how to choose"
+   ],
+   "lab": "Turn the wordcount tool into a concurrent fetcher.",
+   "deliverable": "A fetcher with timeouts that passes go test -race.",
+   "tests": [
+    "Why does main exit before goroutines finish?",
+    "What does closing a channel signal?",
+    "What does go test -race detect?"
+   ],
+   "pitfalls": [
+    "Starting goroutines with no way to stop them",
+    "Sharing a loop variable between goroutines without thinking"
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "A command-line tool, end to end",
+   "phase": "2 Systems",
+   "project": "P2 concurrent fetcher",
+   "why": "Shipping one complete tool forces every earlier idea to work together and shows what is still weak.",
+   "needs": [
+    "d3"
+   ],
+   "outcomes": [
+    "Design flags, subcommands and exit codes users expect",
+    "Ship a cross-compiled binary with a README and tests",
+    "Review your own code against a checklist and fix the top issues"
+   ],
+   "design": {
+    "archetype": "A12",
+    "spines": [
+     "S4"
+    ],
+    "hook": "A colleague asks for 'a tool that checks our service URLs every minute and tells us which are down'. You have one day to ship version one.",
+    "layers": [
+     "What exactly is the tool for? (requirements and exit codes)",
+     "What is the contract? (flags, output format, errors)",
+     "Build it in slices (parse, check, report)",
+     "Prove it works (tests and a clean run)",
+     "Ship it (cross-compile, README)"
+    ]
+   },
+   "items": [
+    {
+     "tier": "C",
+     "text": "The flag package and subcommand structure; exit codes",
+     "layer": 2,
+     "docs": [
+      "Go Tour (example):basics/flow-control"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Reading files and standard input; formatting output",
+     "layer": 3,
+     "docs": [
+      "Effective Go (example):formatting"
+     ]
+    },
+    {
+     "tier": "C",
+     "text": "Table-driven tests and test helpers",
+     "layer": 4,
+     "docs": []
+    },
+    {
+     "tier": "C",
+     "text": "Cross-compiling with GOOS and GOARCH; embedding a version",
+     "layer": 5,
+     "docs": []
+    },
+    {
+     "tier": "W",
+     "text": "Structured logging with log/slog",
+     "layer": 3,
+     "docs": []
+    },
+    {
+     "tier": "W",
+     "text": "Writing a README a stranger can follow",
+     "layer": 5,
+     "docs": []
+    },
+    {
+     "tier": "A",
+     "text": "Release automation with GoReleaser",
+     "layer": 5,
+     "docs": []
+    }
+   ],
+   "assignments": {
+    "E": [
+     "Your tool exits 0 even when a URL is down: change it to use the exit codes a shell script would rely on",
+     "Add a --version flag that prints a build-time value and show how you set it"
+    ],
+    "M": [
+     "A teammate runs your tool with no arguments and gets a stack trace: add helpful usage text and validate every input",
+     "Write table-driven tests that cover empty input, a bad URL and a timeout"
+    ],
+    "H": "Ship version one of the URL checker for Linux and macOS with tests, a README, and a short known-limitations section"
+   },
+   "probes": [
+    "How exit codes are used by scripts",
+    "Table-driven test structure",
+    "Cross-compilation basics",
+    "How to design flags",
+    "What you would add at 10x scale"
+   ],
+   "lab": "Finish the URL checker and release it.",
+   "deliverable": "A tagged release with binaries and a README.",
+   "tests": [
+    "What exit code should a failing check return and why?",
+    "How do you build for another operating system?",
+    "What makes a table-driven test easy to extend?"
+   ],
+   "pitfalls": [
+    "Printing errors to standard output instead of standard error",
+    "Hard-coding file paths"
+   ]
+  }
+ ]
+}

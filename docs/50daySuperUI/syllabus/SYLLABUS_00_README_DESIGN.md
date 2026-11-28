@@ -176,7 +176,12 @@ You write the first draft; assistants explain and review. Install packages throu
 | Day 35 (Next.js in depth) | PWAs and offline support | core -> working |
 Each trimmed topic still appears; its pages are either covered by a dedicated deep-dive day or are lower value.
 
-## 13. Day index
+## 13. Teaching design and assignments (new, from the Teaching Charter v3)
+Every day now opens with **how it is taught**, derived from the nature of the topic: an **archetype** (12 kinds of knowledge), an explanation **spine** (12 moves), a real-scenario **hook**, and 4 to 6 **layers** ordered outer shell to core, each answering one question whose cracks lead to the next. The C/W/A table is the **coverage checklist**: every item is taught inside one layer. All 12 archetypes and all 12 spines are used; the full design is in `LESSON_DESIGN_MAP.md`.
+**Assignments:** each day has a bank of **5 scenario seeds** (2 easy, 2 medium, 1 hard) = **250 seeds**, and an **interview surface** (what an interviewer could probe). A **core pick** fits the lab (weekday: 1 E + 1 M, 30 min; weekend: 1 E + 1 M + 1 H, 70 min); the rest is your interview bank for spaced practice and for after 16 January. A machine-checked sample (`samples/assignment_pricing_cards/`) shows the standard.
+**Honest limits:** (1) the 250 are **seeds**; each is written in full (solution, twist, follow-ups, check) when its lesson is written. (2) Assignments take about half of a weekday lab, so **weekday builds get about 30 minutes**; larger builds already span several days and finish on weekends. If you prefer more build time over assignments, tell me. (3) **Mock interview rounds are optional** inside the 50 days (no spare slot) and are the first thing to do after 16 January. (4) 'Interview-ready' is made **measurable** by each lesson's coverage map; it is not promised by the schedule alone.
+
+## 14. Day index
 | Day | Date | Hours | Topic | Project | Core / Decision / Working / Aware |
 |---|---|---|---|---|---|
 | 1 | Sat 28 Nov | 5 h | Networking, the web platform and semantic HTML | P1 SiteKit | 13 / 0 / 3 / 2 |

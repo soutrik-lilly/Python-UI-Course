@@ -1,0 +1,110 @@
+{
+ "sources": [
+  {
+   "name": "Go Tour (example)",
+   "url": "https://go.dev/tour",
+   "retrieved": "2026-11-28",
+   "weight": 1,
+   "units": [
+    {
+     "id": "basics/packages",
+     "title": "Packages, variables, functions",
+     "status": "mainstream"
+    },
+    {
+     "id": "basics/variables",
+     "title": "Variables",
+     "status": "mainstream"
+    },
+    {
+     "id": "basics/functions",
+     "title": "Functions",
+     "status": "mainstream"
+    },
+    {
+     "id": "basics/flow-control",
+     "title": "Flow control, slices and maps",
+     "status": "mainstream"
+    },
+    {
+     "id": "methods/structs",
+     "title": "Structs and methods",
+     "status": "mainstream"
+    },
+    {
+     "id": "methods/interfaces",
+     "title": "Interfaces",
+     "status": "mainstream"
+    },
+    {
+     "id": "concurrency/goroutines",
+     "title": "Goroutines",
+     "status": "mainstream"
+    },
+    {
+     "id": "concurrency/channels",
+     "title": "Channels",
+     "status": "mainstream"
+    },
+    {
+     "id": "concurrency/select",
+     "title": "Select and default selection",
+     "status": "mainstream"
+    },
+    {
+     "id": "generics/type-params",
+     "title": "Type parameters",
+     "status": "mainstream"
+    },
+    {
+     "id": "misc/cgo",
+     "title": "cgo and C interop",
+     "status": "advanced"
+    },
+    {
+     "id": "misc/release-notes",
+     "title": "Release notes",
+     "status": "excluded"
+    }
+   ]
+  },
+  {
+   "name": "Effective Go (example)",
+   "url": "https://go.dev/doc/effective_go",
+   "retrieved": "2026-11-28",
+   "weight": 1,
+   "units": [
+    {
+     "id": "formatting",
+     "title": "Formatting",
+     "status": "mainstream"
+    },
+    {
+     "id": "naming",
+     "title": "Names",
+     "status": "mainstream"
+    },
+    {
+     "id": "errors",
+     "title": "Errors",
+     "status": "mainstream"
+    },
+    {
+     "id": "concurrency",
+     "title": "Concurrency",
+     "status": "mainstream"
+    },
+    {
+     "id": "interfaces",
+     "title": "Interfaces and other types",
+     "status": "mainstream"
+    },
+    {
+     "id": "embedding",
+     "title": "Embedding",
+     "status": "mainstream"
+    }
+   ]
+  }
+ ]
+}

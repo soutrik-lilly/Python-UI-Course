@@ -1,247 +1,207 @@
-# Teaching Charter - The Rules Every Lesson Obeys
-**Written 28 Nov 2026. Read this once, approve or change it, and then every lesson is built to it.**
-Companion files: `lesson_lint.py` (the checker that enforces these rules) and the syllabus files `SYLLABUS_00..03`.
+# Teaching Charter v3 - How Every Lesson Is Designed
+**28 Nov 2026.** This version replaces the fixed lesson skeleton of v2. Companion files: `LESSON_DESIGN_MAP.md` (the design for all 50 days), `SYLLABUS_00..05` (each day page now opens with its design), `lesson_lint.py` (the checker), `DECISION_PLAYBOOK.md`, and `samples/assignment_pricing_cards/` (a worked, machine-checked assignment).
 
----
+## 0. What changed, and why
+v2 gave every topic the same skeleton: the same headings, the same beats, and a C/W/A table as the structure. That tells you *what is covered*. It does not tell you *how to explain it, in what order, and in what form*, and that is what decides whether you understand. A request's journey across the internet, a CSS layout, a JavaScript closure, Express middleware and React rendering are different kinds of knowledge, so they cannot be taught with one shape.
 
-## 1. What I understood (correct me if any line is wrong)
-- You build products. **The agent and the API are solved**: LangGraph, deep agents, MCP, FastAPI, RAG. I will not teach them.
-- **The gap is everything between your agent and a person using it**: HTML/CSS/JavaScript, TypeScript, Node and Express, React, integration with an agent API, packaging, deployment, and any other modern tool that is actually worth knowing.
-- **Laptops and computers only**: web apps, websites, and desktop apps that people install. Phones are out.
-- **Success is not "I finished a course".** Success is the **Quarterly Launch Test**: *a new agent idea becomes a web app or an installable desktop app that real users can use, within a weekend, repeatedly, every quarter.*
-- **Learning only counts if you build.** So every layer you learn ends in something you made, and each one is a *different* kind of thing, so you consolidate instead of repeating.
-- **Mentor-style, textbook-style documents**, with little prose, many relatable examples, code and exercises.
+**v3 rule: the structure of a lesson is derived from the nature of the topic, using a method.** There is no fixed template. What stays fixed is the *method*, the *quality bar*, and the *assignment standard*.
 
-## 2. Eleven rules (non-negotiable)
-| # | Rule | What it looks like in a lesson |
+## 1. Your goal (unchanged)
+Build and ship web apps, websites and desktop apps that real users use, every quarter, with agents and FastAPI as given. Understanding is proven only by building. Phones are out of scope. You need to be **interview-ready as a by-product of building**, not by memorising lists.
+
+## 2. Eleven principles
+1. **Peel the onion.** Start at the outer shell (what it does for you and what you can observe), then go one layer deeper only when the previous layer has a crack you can feel.
+2. **Need before answer.** A concept appears *after* the learner has met the problem it solves. Never introduce a term before the pain that motivates it.
+3. **The first layer is a working mental model in minutes.** Depth comes later; usefulness comes first.
+4. **The topic chooses the shape.** Pick the explanation strategy that fits the kind of knowledge (section 5), not the one that is convenient to write.
+5. **Order is a design decision, written down.** Every lesson declares its layer order and why each layer needs the previous one.
+6. **Proof inside every layer.** Each layer contains something you can run, trace, see or break. Code never arrives before its question.
+7. **Failure is a teacher.** Break things at the layer where the break teaches the most. Name the mistake before the learner makes it.
+8. **Judgment travels with knowledge.** Where it is used, why, pros and cons, and **when NOT to use it** appear wherever a tool or technique is introduced (the Apply content), with a full comparison card for the big decisions.
+9. **Real scenarios, always.** Hooks and assignments are situations a working engineer meets: a bug report, a client brief, an outage, a review.
+10. **Honest evidence.** Every claim is labelled V (I ran it), S (checked against a primary source), or O (you run it).
+11. **Simple language, short paragraphs.** Show, do, then explain; prose is the glue, not the lesson.
+
+## 3. Peeling the onion: how a topic is ordered
+### 3.1 What a layer is
+A **layer** is one step of understanding. Every layer is defined by three things:
+
+| Part | Meaning | Test |
 |---|---|---|
-| 1 | **Build first, theory just in time** | Every concept is used in a build in the same lesson. No concept appears "for later". |
-| 2 | **Smallest runnable thing first** | A 5-20 line working example comes *before* more than one paragraph of explanation. |
-| 3 | **Seven beats per concept** | Show, Predict, Explain, **Apply**, Break, Build, Recall (section 4). |
-| 4 | **Less prose, more evidence** | Prose is at most 40% of a lesson; paragraphs have at most 4 sentences. Tables, code, diagrams, exercises carry the rest. |
-| 5 | **Python bridge** | Every new idea is mapped to something you already know (asyncio, decorators, Pydantic, FastAPI dependencies, LangGraph state). |
-| 6 | **Rotate the examples** | The same example is never reused within a layer (domain list in section 5.4). |
-| 7 | **Everything runs** | Every code block has a file name, a command and its expected output. |
-| 8 | **Honest evidence labels** | Every claim is tagged V, S or O (section 7). Nothing is called "verified" unless I executed it. |
-| 9 | **Current facts only** | Versions are pinned, dated, and checked against primary sources that day (section 6). |
-| 10 | **Mentor voice** | Simple English. Why before how. I name the mistake *before* you make it. |
-| 11 | **Decide, don't just learn** | Every concept has an **Apply** card: *where it is used, why, pros and cons, when NOT to use it, what to choose instead.* The biggest decisions get a full comparison card from `DECISION_PLAYBOOK.md` (Flexbox vs Grid, Tailwind vs CSS, Next.js vs React, Node vs Express...). |
+| **Question** | The one question this layer answers, in the learner's words | Could the learner have asked it at this point? |
+| **Payoff** | What you can now *do* or *explain* that you could not before | Can it be checked in under five minutes? |
+| **Cracks** | What this layer cannot yet explain or handle, which creates the next question | Does it make the next layer feel necessary? |
 
-## 3. The anatomy of a daily lesson
-Every day is a small folder. The headings of `LESSON.md` are fixed (the checker looks for these exact titles, in this order):
+The last layer has no cracks; it ends by **returning to the surface**: a decision (when to use it, when not).
 
-```text
-DayNN/
-  LESSON.md          the textbook chapter (sections 0-10 below)
-  EXERCISES.md       the problems with 3-level hints (no answers)
-  SOLUTIONS.md       explained solutions, including alternative approaches
-  CHEATSHEET.md      one page you can pin next to your screen
-  starter/           the files you begin from
-  check/             one command that tells you whether your build works, with expected output
-  mock-backend/      when the lesson needs an agent API: a stand-in with the same contract as yours
-  VERIFICATION.md    what was executed, what was source-checked, what you must run
-```
+### 3.2 Rules for ordering layers
+1. **Need chain.** Layer N+1's question must arise from layer N's cracks. If a layer could be moved anywhere without anyone noticing, the order is wrong.
+2. **Observable before internal.** Start with what the learner can see, measure or touch; open the machinery only after.
+3. **Concrete before abstract**, unless the abstraction *is* the concrete experience (types, protocols). In that case start with the smallest rule you can break.
+4. **One new idea per layer.** If a layer needs two, split it.
+5. **Reveal complexity late.** Edge cases, performance and security enter when a crack demands them, not in layer 1.
+6. **Each layer ends with a doing.** A prediction checked, a bug fixed, a trace read, a design critiqued.
+7. **Three to six layers.** More means the topic should be two lessons.
+8. **Items are placed, not listed.** Every C, D, W and A item of the day belongs to exactly one layer. In the syllabus, each checklist row carries its layer tag (`[L#]`) and the rows are listed in **teaching order** (layer by layer), not in tier order. A layer may have no checklist item when it is taught through the lab and assignments; the day page says so.
 
-| Heading in LESSON.md | Purpose | Must contain |
+A layer is typically 10 to 35 minutes of learning plus its proof. A day has three to six layers and ends with assignments.
+
+## 4. The Lesson Design Method (seven steps)
+| Step | You decide | Output |
 |---|---|---|
-| `## 0. Before you start` | Remove surprises | 3-line prerequisite self-test; the `Pinned versions:` line; the exact commands to prepare |
-| `## 1. What you will ship today` | Motivation by outcome | What the finished thing looks like, how a user would use it, a screenshot or output sample |
-| `## 2. Concepts` | The teaching | 2-5 sections `### Concept N`, each with the seven beats (including the **Apply** card) and a **Python bridge** box |
-| `## 3. Guided build` | Learning by doing | Numbered steps, each runnable, each with expected output; a checkpoint after every 3 steps |
-| `## 4. Break it on purpose` | Debugging literacy | At least one planted bug, and a `**Read this error**` item explaining a real error message |
-| `## 5. How a senior thinks` | Judgement | The decision rule, the trade-offs, and "when NOT to use this" |
-| `## 6. Exercises` | Practice | At least 8 `### Exercise N [Predict\|Fix\|Modify\|Build\|Explain]` items, easy to hard |
-| `## 7. Mini-project` | Consolidation | A spec with acceptance criteria, in a *new* domain, that reuses the day's ideas |
-| `## 8. Recap card` | Retention | 10 lines, plus 5 or more `Q:` flashcards for next-day retrieval |
-| `## 9. Where the world uses this` | Relevance | Named real products or open-source projects and what they show |
-| `## 10. Sources and verification ledger` | Trust | The V/S/O table, primary-source links, the evidence key |
+| 1 | **The core insight**: the single sentence the learner should own afterwards | `Core insight:` |
+| 2 | **The archetype**: what kind of knowledge is this? (section 6) | `Archetype:` |
+| 3 | **The spine and the hook**: which explanation move carries the lesson (section 5) and which real scenario opens it | `Spine:`, `Hook:` |
+| 4 | **The layer map**: the questions, in need-chain order, with payoff and cracks | `Layers` |
+| 5 | **Proof placement**: what is run, traced, seen or broken in each layer, and where the Apply content and decision cards go | inside each layer |
+| 6 | **The assignment set and the interview surface**: what an interviewer could probe, and which assignment exercises each atom | `Assignments`, `Coverage map` |
+| 7 | **Review the order**: read only the layer questions top to bottom; does it flow? | pass or redesign |
 
-**Size guide:** a 3-hour weekday lesson is about 5,000-7,000 words *including code*, but fewer than 40% of those are prose. Every syllabus item of the day maps to either a concept section or an exercise, and the Validator pass checks that map.
+**A worked derivation (an illustration, not a template).** Topic: *CORS*. (1) Core insight: **CORS is the browser protecting a user from a server they did not mean to talk to; it does not protect your server.** (2) Archetype: protocol plus security. (3) Spine: failure-driven; hook: a red console error on a call that works in curl. (4) Layers: *Who blocked what?* (the request reached the server; the browser withheld the response) -> *Why does that rule exist?* (cookies and ambient authority; the threat model) -> *What is the handshake?* (simple vs preflighted requests, the headers) -> *How do I fix it on the server properly?* (allowed origins, credentials, why `*` is refused with credentials) -> *What are the alternatives, and what does CORS not do?* (a proxy or BFF; authorisation is still yours). The same method gives a completely different shape for CSS layout.
 
-## 4. How one concept is taught: the seven beats (a worked example)
-This is the feel I will aim for every time. Topic: *event delegation*. Domain: a support-ticket list. (Both versions below were run in a real browser while writing this document.)
+## 5. The explanation moves (the spines)
+A lesson usually has one primary spine and sometimes a second. Choose by the topic, not by habit.
 
-**Show** - the smallest working version. One listener on the parent handles every button, including ones added later.
-```html
-<!-- file: tickets.html -->
-<ul id="tickets">
-  <li data-id="1">Printer jams <button>Close</button></li>
-</ul>
-<button id="add">Add ticket</button>
-<script>
-  const list = document.querySelector('#tickets');
-  let nextId = 2;
-  list.addEventListener('click', (event) => {          // ONE listener on the parent
-    const button = event.target.closest('button');
-    if (!button) return;
-    button.closest('li').remove();
-  });
-  document.querySelector('#add').addEventListener('click', () => {
-    list.insertAdjacentHTML('beforeend', `<li data-id="${nextId}">Ticket ${nextId++} <button>Close</button></li>`);
-  });
-</script>
-```
-**Predict** - before you run it: *if you click "Add ticket" twice and then press "Close" on the newest ticket, what happens?* Write your answer down.
-
-**Explain** - a click on a button also travels up through its parents (this is called bubbling). The parent's single listener sees it, and `event.target.closest('button')` finds which button was clicked. New tickets work for free, because the listener never belonged to the buttons.
-
-**Python bridge** - think of one FastAPI router handling many paths, instead of one function per URL.
-
-**Apply** - the judgment card. Every concept gets one.
-**Where it is used:** any list that changes while the page is open: chat messages, ticket queues, table rows, menus, notification lists.
-**Why:** one listener instead of hundreds, it keeps working for items added later, and it uses less memory.
-**Pros and cons:** + fewer listeners and automatic support for new items; - you must work out which element was clicked (`closest`), and events that do not bubble (`focus`, `blur`, `mouseenter`) need `focusin`/`focusout` or direct listeners.
-**When NOT to use it:** when each item is its own component with its own state (let the component own its handler), or for events that do not bubble.
-**What to choose instead:** in React, write a handler on the element; React already delegates events at the root for you.
-
-**Break** - now the common beginner version. It attaches a listener to each button *at load time*.
-```html
-<!-- file: tickets-broken.html -->
-<ul id="tickets">
-  <li data-id="1">Printer jams <button>Close</button></li>
-</ul>
-<button id="add">Add ticket</button>
-<script>
-  let nextId = 2;
-  document.querySelectorAll('#tickets button').forEach((b) => {   // one listener PER button, at load time
-    b.addEventListener('click', () => b.closest('li').remove());
-  });
-  document.querySelector('#add').addEventListener('click', () => {
-    document.querySelector('#tickets').insertAdjacentHTML('beforeend', `<li>Ticket ${nextId++} <button>Close</button></li>`);
-  });
-</script>
-```
-Run it, add two tickets, and close the newest one. **Nothing happens**, because the new buttons never got a listener. **Read this error**: there is no error message at all. Silent failures are the hardest bugs, so you learn to ask "which listener was attached, and when?"
-
-**Build** - add an "Escalate" button next to "Close" using one `data-action` attribute and the same single listener.
-
-**Recall** - *Q: Why do new items work with delegation but not with per-item listeners?*
-
-## 5. Rules for examples, code, exercises and analogies
-### 5.1 Code
-- Every block has a language tag and a `file:` marker on its first line, so you always know where it lives.
-- Every runnable block is followed by the command to run it and what you should see.
-- No snippets with hidden parts ("...") unless the full file is in `starter/`.
-- Names come from the domain (`ticket`, `invoice`, `chunk`), never `foo`/`bar`.
-- No emoji in code. Errors are handled in the real examples, not only in the "advanced" ones.
-
-### 5.2 Exercises (five kinds, in this order of difficulty)
-| Kind | You do | Example |
-|---|---|---|
-| **Predict** | Say what the code prints, then run it | Order of `console.log`, a promise and a `setTimeout` |
-| **Fix** | Repair a broken program | A list that will not scroll |
-| **Modify** | Change a working program to meet a new rule | Make delegation handle "Escalate" |
-| **Build** | Create something small from a spec | A tag filter in a new domain |
-| **Explain** | Teach it back in 5 lines or a diagram | "Why does CORS exist?" |
-
-Each exercise has 3 hints (nudge, direction, near-answer), then a solution with the *reasoning* and a second approach. Where possible, `check/` contains an automatic test so you know instantly.
-
-### 5.3 The Python bridge (sample rows)
-| You know | New idea | Why they match |
-|---|---|---|
-| `asyncio` and `await` | JavaScript `async/await` | Same idea; the event loop is built into the browser and Node |
-| Decorators | Higher-order functions, Express middleware | Functions wrapping functions |
-| Pydantic models | Zod schemas, TypeScript types | Shape plus validation at the boundary |
-| FastAPI `Depends` | Express middleware, React context | Shared setup injected where it is needed |
-| LangGraph state and reducers | `useReducer` | State plus an update function |
-| Async generators over an LLM stream | Browser stream readers, SSE parsing | The same pattern on the receiving end |
-
-### 5.4 Rotating domains
-Examples cycle through these, so no layer repeats a domain: recipes, coffee shop, flashcards, habit tracker, expense tracker, support tickets, bookmarks, quiz, kanban board, inventory, log viewer, URL shortener, markdown notes, music playlist, invoice, calendar, weather, job board, reading list, meeting notes.
-
-## 6. Where content comes from (and how it is vetted)
-| Tier | Sources | Used for | Rule |
+| Move | Use when | Opening | Trap |
 |---|---|---|---|
-| **1 - Primary** | Official docs, specifications, release notes, changelogs, the library's source code and its own examples (MDN, react.dev, nodejs.org, typescriptlang.org, electronjs.org, tailwindcss.com, nextjs.org, vite.dev, ai-sdk.dev, W3C/WHATWG, OWASP...) | **Every API fact, signature, default and version** | Fetched live that day; version and date recorded |
-| **2 - Maintainer-adjacent** | Maintainer blog posts, RFCs, conference talks by the authors | Design reasons, "why it works this way" | Cross-checked against Tier 1 |
-| **3 - Reputable teaching** | Well-known engineering blogs, high-quality tutorials | Explanations, analogies, ideas for exercises | Never a source of API facts; I rewrite in my own words and examples |
-| **4 - Community** | Forums, issue threads, Q&A | Real-world pitfalls | Only after I reproduce the problem myself |
+| **S1 Journey trace** | Something travels through a system (requests, tokens, events) | Follow one concrete item from start to end | Skipping hops that later cause bugs |
+| **S2 Reinvent from pain** | A paradigm exists to remove a pain (React, reducers, typed contracts) | Build the naive version, hit the wall, then add the abstraction | Starting with the abstraction's vocabulary |
+| **S3 Failure-driven** | The topic is mostly about what goes wrong (CORS, effects, flakiness) | Show the error first | Fixing it before the learner understands it |
+| **S4 Case file** | A real brief with requirements and constraints | A stakeholder message | A case so large the concept hides |
+| **S5 Predict, run, explain** | Execution models (scope, event loop, narrowing) | A snippet; the learner predicts the output | Telling the answer before the prediction |
+| **S6 Constraint playground** | Spatial or visual systems (layout, motion) | A page with one adjustable variable | Changing many variables at once |
+| **S7 Compare and decide** | Two or more tools solve the same problem | One scenario, two solutions, trade-offs | Declaring a winner without a scenario |
+| **S8 Open the black box** | A thing the learner already uses but does not understand | Take a real artefact apart layer by layer | Opening it before they care |
+| **S9 Before and after critique** | Taste, craft, accessibility | Two versions of the same thing | Vague 'looks better' |
+| **S10 Pipeline assembly** | Composition (middleware, build steps, streams) | Add one stage at a time and watch the output change | Explaining all the stages first |
+| **S11 Incident replay** | Reliability, security, operations | A real postmortem timeline | Blaming a person instead of the system |
+| **S12 Teach-back** | Consolidation, or a set of small topics | The learner explains it to a junior | Accepting a vague explanation |
 
-**Procedure for every lesson:** (1) search and fetch the Tier-1 pages; (2) record exact versions and dates; (3) look for what changed recently (breaking changes, deprecations); (4) study one or two maintained open-source projects that really use the technique, read their code, and note the licence (we learn from them, we do not copy); (5) write; (6) run the code; (7) record everything in the ledger.
+## 6. Topic archetypes
+The archetype tells you the *shape of the onion*. A day may blend two.
 
-**Volatile technologies get a recency check on the day of writing:** Node, TypeScript, React, React Router, Next.js, Vite, Tailwind, Electron, the AI SDK, Zod. If a fact cannot be re-verified, it is labelled **S** with its date, or **O**.
-
-## 7. Validation: how I check before anything reaches you
-### 7.1 Evidence labels (on every ledger row)
-| Label | Meaning |
-|---|---|
-| **V** | **Executed by me** in my sandbox, and I show the output |
-| **S** | **Source-checked** against a Tier-1 page (dated), but not executed |
-| **O** | **Owner runs it**: I give you a one-command check and the expected output |
-
-### 7.2 What I can and cannot execute (tested today, 28 Nov 2026)
-| I can run (V) | I cannot run (so S or O) |
-|---|---|
-| Real **Chromium** through Playwright: HTML, CSS, DOM, events, `fetch`, streams, SSE, forms, accessibility checks | **React, Vite, Tailwind, Next.js, Express, Electron, shadcn**: they need public npm, which your organisation prohibits; I will not bypass that |
-| **Node 22.23.5**: `node:test`, `fetch`, `node:http`, web streams, `child_process` (the lessons target Node 26 LTS; I flag any difference I know of) | **FastAPI, LangGraph** (not installed; public PyPI prohibited). Mock backends are written with Node or Python standard libraries instead |
-| **TypeScript 6.0.3** compiler (TS 7.0 is current; I will state where behaviour could differ) | Electron packaging, code signing and notarisation (they need your machine and accounts) |
-| **Python 3.12** standard library (mock servers, scripts) | Anything that needs your internal systems or credentials |
-
-So HTML, CSS, JavaScript, Node-core and TypeScript-compiler content is mostly **V**. React, Express, Tailwind, Next.js and Electron content is **S + O**, and each lesson ships a `check/` command so *your* run becomes the real verification.
-
-### 7.3 The gates every lesson passes
-| Gate | Check | By whom |
-|---|---|---|
-| G1 Facts | Every API fact traces to a Tier-1 source with a version and date | Builder pass |
-| G2 Execution | Every V-labelled block was executed; output pasted into `VERIFICATION.md` | Script |
-| G3 Shape | `python3 lesson_lint.py LESSON.md` returns PASS | Script (included) |
-| G4 Independent read | A separate Validator pass (the QA framework you already use: 8-component Diamond Framework, 42 KPIs, separate audit report) re-reads the lesson cold | Validator pass |
-| G5 Coverage | Every syllabus item for that day maps to a concept or exercise | Script + Validator |
-| G6 Your dry run | You run `check/` and tell me what broke | **You** |
-
-**One honest limit.** The Builder and Validator passes are both me, so G4 is a fresh, adversarial re-read, not a truly independent reviewer. That is why G2, G3 and **G6 exist**: executed output and your own run are the evidence that does not depend on my judgement. A score is never written in the same pass as the content.
-
-**What "delivered" means:** G1-G5 done and listed, every failure fixed, and the ledger stating plainly what is V, S and O.
-
-## 8. The Build Ladder (the project spine)
-Every layer you learn ends in a build, and every build is a *different kind of thing*. **The Day numbers in this table are from the earlier 30-day plan; the current 41-day numbers are in `SYLLABUS_00_README_DESIGN.md` section 5.**
-
-| Build | Stack so far | You build (new domain each time) | Proves | Shipped by | Evidence | Day |
+| ID | Archetype | What it is | Best spines | Shape of the onion | Typical trap | Examples here |
 |---|---|---|---|---|---|---|
-| **B1** | HTML | Recipe card and menu page | Semantic HTML, forms, accessibility | Open the file; inspect with curl | V | 1 |
-| **B2** | + CSS | Coffee-shop landing page, responsive, dark mode | Layout, theming | Static host | V | 2-3, ships on 7 |
-| **B3** | + Tailwind | The same page rebuilt, then a pricing page | Utility CSS vs hand-written CSS | Static host | O | 3 and 7 |
-| **B4** | + JavaScript | Flashcards trainer (keyboard, saved progress) | DOM, events, storage | Static host | V | 6 |
-| **B5** | + fetch, SSE | Live job board against a mock backend | Async, streaming, error states | Static host | V | 8-9 |
-| **B6** | + Node | Downloads-folder organiser CLI with a tiny local status page | Node core, files, processes | Run locally | V | 13 |
-| **B7** | + Express | Notes API with a static front end and validation | Routing, middleware, CRUD, errors | Docker | O | 13-14 |
-| **B8** | + TypeScript | B4 ported to TypeScript, types generated from the mock's OpenAPI | Typed contracts | Static host | V + O | 12 |
-| **B9** | + React | Habit board, then a live log viewer | State, effects, hooks | Static host | O | 16-17 |
-| **B10** | + Router, data layer, UI kit | Support-ticket console with tables, filters, tests | A real multi-page app | Docker | O | 18-20 |
-| **B11** | + agent API | **RAG Q&A**: streamed answers with citation chips that open the source passage | Streaming UI, citations | Web | V (parser) + O | 25 |
-| **B12** | + agent API | **NL-to-SQL explorer**: show the generated SQL, approve, run, table and chart | Human approval, structured results | Web | O | 26 |
-| **B13** | + agent API | **Document OCR validator**: upload, extracted fields with confidence, human correction, submit | Forms, review workflows | Web | O | capstone menu |
-| **B14** | + agent API | **Automation runner**: jobs, schedules, live logs, audit trail | Realtime, admin patterns | Docker | O | 27 |
-| **B15** | + Next.js | Product website with docs and a waitlist form to FastAPI | Server rendering, SEO | Vercel or Docker | O | 21 |
-| **B16** | + Electron | Quick-capture desktop assistant with a FastAPI sidecar | Desktop, IPC, local data | **Installer** | O | 22-24 |
-| **B17** | everything | **The Launch Kit**: template repo with web app, desktop shell, UI kit, auth, CI, Docker, release checklist | **Quarterly launches** | Template | O | 28 |
+| A1 | Journey and protocol | Things that travel and are negotiated | S1, S3 | hops in order, then what each hop exposes, then what can go wrong | Memorising the hops | Networking, streaming |
+| A2 | Declarative markup and meaning | Describing what a thing *is*, not how it looks | S9, S3 | meaning, then structure, then who consumes it | Treating tags as styling | Semantic HTML |
+| A3 | Visual and spatial system | Behaviour you judge by looking | S6, S7, S9 | the one variable you can change, then the rules behind it, then the decision rule | Recipes without a model | CSS, Tailwind, responsive |
+| A4 | Execution model and language mechanics | How the machine runs your code | S5, S8 | predict, trace, name the rule, then the edge cases | Rules without traces | Scope, closures, async |
+| A5 | Runtime and platform architecture | The environment your code lives in | S8, S11 | processes and boundaries, then communication, then limits and security | A diagram nobody uses | Node, Electron, browser APIs |
+| A6 | Paradigm and library mental model | A way of thinking that tools implement | S2, S7 | the pain, the minimal version, the rules, the sharp edges | API tours | React, Vue, Next.js |
+| A7 | Pipeline and composition | Stages that combine | S10 | one stage, then order, then failure, then testing | Explaining all stages at once | Express middleware |
+| A8 | Type and contract system | Rules that make illegal states impossible | S5, S2 | the smallest rule you can break, then models, then escape hatches | Type gymnastics | TypeScript, OpenAPI, Zod |
+| A9 | Tooling, workflow and operations | Getting work done and shipped repeatedly | S4, S11 | a day-in-the-life scenario, then the mechanism, then the failure | Command lists | Git, npm, Docker, packaging |
+| A10 | Craft and judgment | Taste, critique and trade-offs | S9, S6 | what a trained eye sees, then the levers, then the checklist | 'It is subjective' | UI craft, motion, architecture |
+| A11 | Reliability, security and quality | Keeping it correct and safe | S11, S3 | the incident, the mechanism, the defence, the proof | Fear without mechanism | Security, testing, performance |
+| A12 | Integration and product assembly | Joining parts into a product | S4, S1 | requirements, contract, vertical slice, hardening | Building before the contract | Agent UIs, automation, capstone |
 
-**Agent products you can mimic with your own agents** (each lesson gives the endpoint contract and a mock, you plug in your real LangGraph + FastAPI if you want): RAG with citations, NL-to-SQL, document OCR and validation, automation runner, approval workflows (human in the loop), research assistant with a live trace viewer, meeting-notes summariser, code-review assistant, ticket or email triage, compliance checker, data-cleaning agent, SOP assistant.
+## 7. Five contrasting blueprints (illustrations of the method, not templates)
+**DNS and the request journey (A1, journey trace).** *Hook:* a teammate says 'the site is down'. Layers: **What happens between Enter and a page?** (the six hops) -> **How do I look at each hop?** (`dig`, `curl -v`, the waterfall) -> **What does each hop tell me when it fails?** (status codes, headers, certificates) -> **Where do proxies and origins change the story?** Proof: a real trace you read yourself.
 
-**Capstone (Days 29-30):** pick any one archetype above in a domain you choose and ship it as **either** a web app **or** a desktop installer, using the Launch Kit.
+**Flexbox and Grid (A3, constraint playground).** *Hook:* a page that breaks on a phone. Layers: **Which rule won?** (cascade) -> **How big is anything?** (box model) -> **What happens when I change one Flexbox property?** (a playground with a single control) -> **What if I need rows and columns?** (Grid) -> **Which do I choose?** (decision rule). Proof: you change one value and watch the layout.
 
-## 9. The Quarterly Launch Test and the Launch Kit
-**The test (you run it yourself on Day 30 and then every quarter):** from an empty folder and an agent idea, in one weekend: a typed UI, an Express or Next layer, auth, streaming, tests, a Docker image or an installer, a README that gets a stranger running in one command, and a short release checklist.
-**The Launch Kit** (B17) is built a little each week, so the test is mostly *copying the kit and changing the domain*: monorepo layout, shared API client, UI kit, auth, CI, Docker, desktop shell, release checklist.
+**Closures (A4, predict-run-explain).** *Hook:* a loop that prints 3, 3, 3. Layers: **Predict it** -> **Where does a name live?** (scope) -> **What does a function carry with it?** (closure) -> **What is the engine actually doing?** (the stack and the environment) -> **Where does this save you, and where does it leak?** Proof: three predictions you get wrong first.
 
-## 10. How we work from here
-1. You say **"start Day N"**.
-2. Builder pass: research, write the folder, run everything I can.
-3. Lint (G3), independent Validator pass (G4), fixes, then I deliver the folder with `VERIFICATION.md`.
-4. You run `check/` (G6) and tell me what broke. I fix it before Day N+1 is written.
-5. I never write ahead of you.
+**Express middleware (A7, pipeline assembly).** *Hook:* add logging to an API without touching the routes. Layers: **One handler** -> **Add a second stage and watch the order** -> **A stage that ends the response** -> **A stage that fails (error middleware)** -> **Testing the pipeline.** Proof: the log output changes as you add each stage.
 
-## 11. Changes this charter makes to the syllabus (**applied in the 41-day plan, v4**)
-1. **Tailwind basics move earlier** (Day 3, and Day 7 with Vite) so the ladder goes HTML, CSS, Tailwind, JavaScript, as you described. Day 19 keeps the advanced and shadcn parts.
-2. **Labs become the Build Ladder** (B1-B17) instead of the current lab lines.
-3. **The capstone widens** to any archetype in a domain of your choice, web or desktop.
-4. **A Launch Kit is built progressively**, with a final assembly on Day 28.
-5. **Every day ships the 8-file folder** from section 3, with the evidence labels.
-6. **Phones stay out of scope.**
+**React rendering (A6, reinvent from pain).** *Hook:* keep a list on screen in sync by hand. Layers: **The by-hand version and where it breaks** -> **A component as a function of state** -> **What does React redraw and why?** (keys) -> **State that must not be mutated** -> **When to put state elsewhere.** Proof: you feel the bug that React then removes.
 
-## 12. Approval checklist
-- [ ] My reading of your goal (section 1) is right
-- [ ] The ten rules and the lesson anatomy (sections 2-3) are what you want
-- [ ] The evidence labels and my honest limits (section 7) are acceptable
-- [ ] The Build Ladder (section 8) is the right spine, or here is what to change
-- [ ] Apply the syllabus changes in section 11
+## 8. Where proof, code and judgment live
+- **Code, traces and visuals sit inside layers**, never as a trailing appendix. A code block must follow the question it answers.
+- **Break moments** are placed at the layer where the failure teaches the most.
+- **Apply content** (*where it is used, why, pros and cons, when NOT to use it*) appears wherever a tool or technique is introduced, in at least half the layers. The biggest decisions get a full card from `DECISION_PLAYBOOK.md`.
+- **Python bridge** notes appear only where a Python analogy genuinely helps (asyncio, Pydantic, FastAPI dependencies, LangGraph state); never as decoration.
+- **Examples rotate domains** so no layer reuses one (recipes, tickets, invoices, flashcards, jobs, logs, notes).
+- **Every code block** has a file name, a command and the expected output.
+
+## 9. The assignment standard
+### 9.1 What the assignments are for
+They make you **interview-ready by coverage**. Every topic has an **interview surface**: everything an interviewer could reasonably probe. The assignment set must exercise that surface. You never memorise a list of questions; you meet each probe *as a consequence of solving a problem*, and you finish each assignment able to explain it.
+
+### 9.2 Three levels
+| Level | Meaning | Typical time | What it tests |
+|---|---|---|---|
+| **E (Easy)** | One concept in a guided, realistic situation | 10 min | Can you apply the idea at all? |
+| **M (Medium)** | Two or three concepts, edge cases, a trade-off | 20 min | Can you combine them and handle what goes wrong? |
+| **H (Hard)** | Open-ended, production-shaped, ambiguous | 40 min or an extended build | Can you design, debug or optimise without a script? |
+
+### 9.3 Scenario rules
+Every assignment is a situation, not an exercise: a bug report, a client brief, a failing deploy, a code review, a performance complaint, a migration, a teammate's question. It has a stakeholder, constraints and a definition of done. No `foo` and `bar`.
+
+### 9.4 The interview surface and the coverage map
+Each lesson lists its **atoms**: the individually probeable ideas, grouped as:
+
+| Group | Example probes |
+|---|---|
+| **Mental model** | 'Explain X to a junior.' |
+| **Mechanics** | 'What happens when...?' |
+| **Edge cases and failure modes** | 'What breaks if...?' |
+| **Debugging** | 'Here is the symptom. What do you check first?' |
+| **Trade-offs and decisions** | 'When would you not use X? What else could you use?' |
+| **Performance and security** | 'What happens at 10,000 items? How could this be abused?' |
+| **Tooling and testing** | 'How would you test or observe this?' |
+
+A **coverage map** lists each atom with its tier (core or working) and which assignments exercise it. **Rule: every core atom is covered by at least one assignment, and at least 80% of working atoms are.** Each assignment states which atoms it covers.
+
+### 9.5 Anatomy of an assignment
+| Part | Purpose |
+|---|---|
+| **Scenario** | The realistic situation and stakeholder |
+| **Task** | What you must produce |
+| **Acceptance** | Observable criteria, checkable by a script where possible |
+| **Hints** | Three levels: nudge, direction, near-answer |
+| **Reference solution** | Reasoning first, code second, with one alternative approach |
+| **Twist** (M and H) | A changed version that proves you can do it **unaided** after seeing the solution |
+| **Interviewer follow-ups** (three or more) | The questions an interviewer would naturally ask next, each with an answer sketch that shows reasoning |
+| **Covers** | The atom IDs this assignment exercises |
+| **Check** | A command that reports pass or fail (V-labelled when I have run it) |
+
+### 9.6 The attempt loop
+**Attempt -> hints (only as needed) -> compare with the reference solution -> do the Twist -> explain it aloud in 60 seconds.** Whether you solve it alone or with help, the Twist and the explanation are what make it yours.
+
+### 9.7 Time, honestly
+Assignments live **inside the lab block** (60 minutes on weekdays, 120 on weekends), together with the day's build. Every day has a **bank** of five assignments (two E, two M, one H) and a **core pick** that fits the lab:
+
+| Slot | Core pick | Planned minutes | Rest of the lab |
+|---|---|---|---|
+| Weekday (lab 60) | 1 E + 1 M | 30 | 30 for the build |
+| Weekend (lab 120) | 1 E + 1 M + 1 H | 70 | 50 for the build |
+
+The remaining assignments are your **interview bank**, used for spaced practice, for the final days, and after 16 January. Each day page shows its core pick and its bank. **I will not claim you are 'interview-ready' after 50 days; the claim is that the coverage maps make readiness measurable.**
+
+### 9.8 A worked sample (machine-checked)
+`samples/assignment_pricing_cards/` holds a full Medium assignment from Day 2, with a checker.
+
+**Scenario.** Marketing says the pricing page looks messy: the three plan cards have different heights, the buttons do not line up, and on phones it scrolls sideways.
+**Task.** Write only CSS so that on desktop the three cards sit side by side with equal height and their buttons share a bottom edge, and on a 400 px phone they stack with no sideways scroll, even with a very long word.
+**Acceptance.** Eleven checks in `check.py` (layout at two widths, overflow, accessible names).
+**Hints.** (1) What decides the height of items in one row? (2) Which layout system lets an item be pushed to the end of its own column? (3) Make the card a column that fills its row and push the button with an auto margin.
+**Twist.** The product team adds a fourth plan with a very long title. Nothing may overflow and the layout may not break at 900 px.
+**Interviewer follow-ups.** *Why does Grid give equal heights without extra code?* (items stretch by default). *Flexbox or Grid for this, and why?* (rows and columns must align, so Grid for the set, Flexbox inside each card). *What does `margin-top: auto` do in a flex column?* *What if the number of plans is dynamic?* (`auto-fit` and `minmax`). *Why can a long word overflow a flex child?* (the default `min-width: auto`; `overflow-wrap`). *How would you make the CTAs accessible?*
+**Covers.** Flexbox vs Grid choice; equal-height rows; pushing an element to the end; responsive without media queries; overflow and long words; accessible names; box sizing.
+**Evidence: V.** I ran the checker against a reference solution (all eleven checks pass) and against a deliberately naive inline-block solution (four checks fail, with messages that show why). Run it yourself with `python3 check.py your_file.html`.
+
+### 9.9 Interview rounds
+At the end of each phase, mixed assignments from the bank form a **mock round** (timed, no notes, then a review). The plan has no spare slot for them, so they are **optional in the main run** and are the first thing to do after 16 January. This is a limit you should know about.
+
+## 10. Evidence, sourcing and validation
+**Evidence labels:** V (executed by me), S (checked against a primary source), O (you run it). **I can run:** HTML, CSS, JavaScript and the DOM in real Chromium, Node core, the TypeScript compiler and the Python standard library. **I cannot run:** React, Vite, Tailwind, Next.js, Express, Electron, Vue, FastAPI and LangGraph (public package registries are prohibited by your organisation), so those lessons ship a `check/` command you run (O).
+**Sources:** Tier 1 (official docs, specifications, release notes, source code) for every API fact, fetched on the day with version and date; Tier 2 (maintainer posts) for reasons; Tier 3 (teaching sites) for explanations only; Tier 4 (forums) only after I reproduce the problem.
+**Gates before a lesson reaches you:** G1 facts traced to sources; G2 every V claim executed; **G3 the linter passes (`lesson_lint.py`)**; G4 an independent cold read; G5 every syllabus item placed in a layer and every core atom covered; **G6 the layer order reviewed by reading the layer questions alone**; G7 your dry run. The builder and validator are both me, so G2, G3 and G7 carry the weight.
+
+## 11. How lessons are produced
+1. The day's design (hook, layers, assignments, interview surface) already exists in `LESSON_DESIGN_MAP.md` and at the top of each syllabus day page. You can challenge it before I write.
+2. I research, then write the lesson **in layer order**, placing every syllabus item in a layer.
+3. I write the assignment bank, the solutions, the twists, the follow-ups and the checks.
+4. Lint, independent read, V-execution, then delivery as a folder: lesson, assignments, solutions, starter files, `check/`, verification notes.
+5. You run the checks and tell me what broke. I fix it before Day N+1. I never write ahead of you.
+
+## 12. What the linter enforces, and what it cannot
+**Enforced by `lesson_lint.py` (v3):** a blueprint (archetype, spine, core insight, hook, layer map); three to six layers each with a Question, a Payoff and (except the last) Cracks; Apply content in at least half the layers; an assignment bank with at least two E, two M and one H, each with scenario, task, acceptance, three hints, three or more interviewer follow-ups and covered atoms (and a twist for M and H); a coverage map where every core atom is covered and 80% of working atoms; pinned versions, sources and an evidence ledger; no TODOs; short paragraphs and a ceiling on prose.
+**Not enforceable by a tool:** whether the order truly flows, whether the hook is good, whether an explanation is clear. That is gate G6 and your reading.
+
+## 13. Approval checklist
+- [ ] The method (sections 3 to 5) matches how you want topics explained
+- [ ] The twelve archetypes and spines are the right toolbox, or tell me what is missing
+- [ ] The assignment standard (section 9), including the honest time model, is what you want
+- [ ] The 50-day design in `LESSON_DESIGN_MAP.md` is the right plan for each day, or tell me which days to redesign
