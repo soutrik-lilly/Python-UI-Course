@@ -1,0 +1,64 @@
+# Validation Report (v5)
+Run on the **written files only** (no generator state). **52 of 52 checks pass.**
+
+| Check | Result | Detail |
+|---|---|---|
+| V1.1 day headings are 1..50 in order | PASS | 50 headings |
+| V1.2 every day has **Time plan:** | PASS | 50/50 |
+| V1.2 every day has **Why today:** | PASS | 50/50 |
+| V1.2 every day has **Needs first:** | PASS | 50/50 |
+| V1.2 every day has **You will be able to:** | PASS | 50/50 |
+| V1.2 every day has **Decision cards today:** | PASS | 50/50 |
+| V1.2 every day has **Lab:** | PASS | 50/50 |
+| V1.2 every day has **Deliverable / done-when:** | PASS | 50/50 |
+| V1.2 every day has **Self-test | PASS | 50/50 |
+| V1.2 every day has **Classic mistakes:** | PASS | 50/50 |
+| V1.3 150 self-test questions (3 per day) | PASS |  |
+| V1.4 item numbering contiguous 1..k inside every day | PASS |  |
+| V1.5 tiers ordered C, D, W, A inside every day | PASS |  |
+| V1.6 item counts match the README claim | PASS | {'C': 408, 'D': 25, 'W': 122, 'A': 41} |
+| V1.7 every day has at least 3 outcomes and 2 classic mistakes | PASS |  |
+| V2.1 all 50 dates, weekdays, weekend flags and slot hours are right | PASS | 50/50 |
+| V2.2 starts Sat 28 Nov 2026 and ends Sat 16 Jan 2027, total 180 h | PASS | 180 h |
+| V3.1 stated learn minutes equal the minutes recomputed from the item rows, on all 50 days | PASS | [] |
+| V3.2 every day fits its slot (no negative slack) | PASS |  |
+| V3.3 total model hours recomputed equals the README figure | PASS | 148.8 h |
+| V3.4 README pace-sensitivity table matches recomputation | PASS | [(1.0, 149, '83%'), (1.1, 164, '91%'), (1.2, 179, '99%'), (1.3, 193, '107%')] |
+| V4.1 no day lists a prerequisite that comes at or after it | PASS | [] |
+| V4.2 prerequisite references of the new days point at the topics intended (semantic check) | PASS | [] |
+| V4.3 no internal day keys (N3, K5, E1, C3 ...) leak into learner-facing text | PASS | [] |
+| V4.4 every 'Needs first' line contains only numbers (no leftover keys) | PASS | [] |
+| V5.1 all 25 decision cards are taught exactly once | PASS | 25 rows |
+| V5.2 the playbook's 'taught on' day equals the syllabus day for every card | PASS | [] |
+| V5.3 every one of the 25 cards has all 8 required sections | PASS |  |
+| V5.4 playbook code fences are balanced | PASS |  |
+| V6.1 every [docs: ...] link names a real official documentation page | PASS | 44 links; unknown: [] |
+| V6.2 no documentation page is linked twice | PASS |  |
+| V7.1 README coverage table equals an independent recomputation | PASS | [] |
+| V7.2 every technology is at or above 70% depth-adjusted | PASS | Tailwind 71%, DOM/Browser 71%, HTML+CSS+a11y+forms 72%, Electron 72% (lowest four) |
+| V7.3 capability probe counts match the README | PASS | {'Covered': 36, 'Thin': 4, 'Missing': 11} |
+| V8.1 no stale React or Next.js version statements remain | PASS | [] |
+| V8.2 day pages state: React 19.3 is current | PASS |  |
+| V8.2 day pages state: Next.js 16.4 (Oct 2026) recommends Cache Components | PASS |  |
+| V8.2 day pages state: Vue 3.5 is the stable line | PASS |  |
+| V8.2 day pages state: Pinia (v4) | PASS |  |
+| V8.2 day pages state: Vite 8.x | PASS |  |
+| V8.3 README baseline states: **19.3** (9 Sep 2026) | PASS |  |
+| V8.3 README baseline states: **16.4** (6 Oct 2026) | PASS |  |
+| V8.3 README baseline states: **3.5.x stable** | PASS |  |
+| V8.3 README baseline states: **26 is LTS** | PASS |  |
+| V8.3 README baseline states: **7.0** | PASS |  |
+| V8.3 README baseline states: **45.x** | PASS |  |
+| V8.3 README baseline states: **8.x** | PASS |  |
+| V9.1 every file named in the README exists | PASS | [] |
+| V9.2 the Build Ladder's first day for each build is the right topic | PASS | [] |
+| V9.3 README day index lists all 50 days with matching titles | PASS |  |
+| V10.1 lesson_lint.py still passes the good fixture | PASS |  |
+| V10.2 lesson_lint.py still rejects a lesson without Apply cards | PASS |  |
+
+## What these checks do not cover
+- They do not judge teaching quality, only structure, arithmetic, consistency, links and sources.
+- Time estimates are models (core item 9 min, working 4, aware 1, decision card 10; pace factor is an assumption).
+- Card code: card 1 (Chromium layout), 20 (accessible name), 23 (error hooks) and 24 (rollout function) were executed; the other cards are source-checked, not executed.
+- The coverage figures use my judgements for pages already counted in v3, and the depth adjustment is a heuristic.
+- React, Next.js, Vue and the other framework code in future lessons cannot be executed in my sandbox (public package registries are prohibited by your organisation); each lesson will ship a `check/` command for you to run.
