@@ -5,7 +5,7 @@
 | Item | Result |
 |---|---|
 | Length | **50 days: Sat 28 Nov 2026 to Sat 16 Jan 2027**, 180 hours (3 h weekdays, 5 h weekends - my assumption) |
-| Judgment layer | **25 decision cards** taught on named days (section 6) and an **Apply line on every core item** (where it is used, why, when NOT). Enforced by `lesson_lint.py` |
+| Judgment layer | **25 decision cards** taught on named days (section 6) and an **Apply line on every core item** (where it is used, why, when NOT). Checked by `lesson_lint.py` for "Where it is used" in every concept section (the "When NOT" line is required by the Charter, rule R9, but is not machine-checked) |
 | 70% rule | Re-audited with **exact documentation links** per item: every counted technology is at or above 70% depth-adjusted (section 4) |
 | New modules | UI craft (Day 6), Motion (Day 33), Reliability and performance (Day 30) and six deep-dive days (JavaScript, Node/Express, Vitest, Next.js, Vue, plus a React/UI consolidation build) |
 | Corrections | (1) **My Option C estimate was too low**: the Apply lines and cards cost more than I priced. (2) **React is 19.3**, not 19.2 (released 9 Sep 2026). (3) **Next.js is 16.4** and recommends Cache Components. (4) **Vue's stable line is 3.5.x**; Vapor Mode (3.6) is still in release-candidate. (5) Two sources claiming Vapor is stable were rejected in favour of dated primary sources |
@@ -160,10 +160,10 @@ Method: for 13 technologies, the official learning-path pages (collected live fr
 | Phase 10 - Capstone | 48-50 | D48 Capstone I; D49 Capstone II; D50 Capstone III |
 
 ## 10. Assessment
-**Checkpoints:** Day 13 (SiteKit live), Day 24 (BFF with auth), Day 31 (B10 shipped), Day 39 (Desk installable). **Capstone (Days 48-50, about 11 h):** one archetype in a domain you choose, shipped as a web app or desktop installer, with the 100-point rubric (works end to end 20, contract and types 15, UX and accessibility 15, security and auth 15, tests 15, streaming correctness 10, delivery 10; pass at 80).
+**Checkpoints:** Day 13 (SiteKit live; labelled "Checkpoint 1" in its day page), Day 24 (BFF with auth), Day 28 (Pulse v1 complete; labelled "Checkpoint 2" in its day page), Day 31 (B10 shipped), Day 39 (Desk installable). *Reconciled 30 Nov 2026: this list had omitted Day 28, and Days 24, 31 and 39 are milestones named here but not labelled "Checkpoint" in their own day pages.* **Capstone (Days 48-50, about 11 h):** one archetype in a domain you choose, shipped as a web app or desktop installer, with the 100-point rubric (works end to end 20, contract and types 15, UX and accessibility 15, security and auth 15, tests 15, streaming correctness 10, delivery 10; pass at 80).
 
 ## 11. Working rules
-You write the first draft; assistants explain and review. Install packages through your Artifactory registry only. Never commit `.env`. Use personal, non-company content for any public hosting. Never send company data to an external error-monitoring or analytics service unless it is an approved one. Lessons follow `TEACHING_CHARTER.md` (seven beats, including the Apply card) and pass `lesson_lint.py`.
+You write the first draft; assistants explain and review. Install packages through your Artifactory registry only. Never commit `.env`. Use personal, non-company content for any public hosting. Never send company data to an external error-monitoring or analytics service unless it is an approved one. Lessons follow `TEACHING_CHARTER.md` (the reader rules, the effort rule and the method) and pass `lesson_lint.py`.
 
 ## 12. Trims I made to fit slots (nothing else was cut)
 | Where | Item | Change |
@@ -178,7 +178,7 @@ Each trimmed topic still appears; its pages are either covered by a dedicated de
 
 ## 13. Teaching design and assignments (new, from the Teaching Charter v3)
 Every day now opens with **how it is taught**, derived from the nature of the topic: an **archetype** (12 kinds of knowledge), an explanation **spine** (12 moves), a real-scenario **hook**, and 4 to 6 **layers** ordered outer shell to core, each answering one question whose cracks lead to the next. The C/W/A table is the **coverage checklist**: every item is taught inside one layer. All 12 archetypes and all 12 spines are used; the full design is in `LESSON_DESIGN_MAP.md`.
-**Assignments:** each day has a bank of **5 scenario seeds** (2 easy, 2 medium, 1 hard) = **250 seeds**, and an **interview surface** (what an interviewer could probe). A **core pick** fits the lab (weekday: 1 E + 1 M, 30 min; weekend: 1 E + 1 M + 1 H, 70 min); the rest is your interview bank for spaced practice and for after 16 January. A machine-checked sample (`samples/assignment_pricing_cards/`) shows the standard.
+**Assignments:** each day has a bank of **5 scenario seeds** (2 easy, 2 medium, 1 hard) = **250 seeds**, and an **interview surface** (what an interviewer could probe). A **core pick** fits the lab (weekday: 1 E + 1 M, 30 min; weekend: 1 E + 1 M + 1 H, 70 min); the rest is your interview bank for spaced practice and for after 16 January. A worked example of the standard is Day 2's exercise M1 and its solution (`cc-course/d2/EXERCISES.md` and `SOLUTIONS.md`), whose answers were checked at several widths in a real browser.
 **Honest limits:** (1) the 250 are **seeds**; each is written in full (solution, twist, follow-ups, check) when its lesson is written. (2) Assignments take about half of a weekday lab, so **weekday builds get about 30 minutes**; larger builds already span several days and finish on weekends. If you prefer more build time over assignments, tell me. (3) **Mock interview rounds are optional** inside the 50 days (no spare slot) and are the first thing to do after 16 January. (4) 'Interview-ready' is made **measurable** by each lesson's coverage map; it is not promised by the schedule alone.
 
 ## 14. Day index
@@ -234,3 +234,6 @@ Every day now opens with **how it is taught**, derived from the nature of the to
 | 48 | Thu 14 Jan | 3 h | Capstone I: scope, build and integrate | Capstone | 6 / 0 / 1 / 1 |
 | 49 | Fri 15 Jan | 3 h | Capstone II: complete the features, tests and security | Capstone | 2 / 0 / 0 / 0 |
 | 50 | Sat 16 Jan | 5 h | Capstone III: ship it, demo it, and plan the next 90 days | Capstone | 4 / 0 / 1 / 1 |
+
+## 15. Where everything is
+The folder is organised by purpose, and `INDEX.md` lists every file. In short: `days/` holds the five day pages (Days 1 to 50), `method/` holds how lessons are taught (Charter, design map, decision playbook, example bank, glossary), `platform/` holds the Corner Cup product plan (north star, project spine, ledger), `tools/` holds the lesson checker, `reports/` holds the audit snapshots, `reference/` holds reference analyses, and `_archive/` holds retired files with the reasons.

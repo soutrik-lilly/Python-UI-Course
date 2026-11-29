@@ -1,4 +1,6 @@
 # AIA UI — Verified Code Map
+> **Handling note (added 30 Nov 2026):** this describes an internal company repository. Keep it out of anything published or shared outside the company.
+
 **Repo:** `.../workspace/AIA/services/ui` (package name `cats-aia-chat-ui`)
 **Written:** 26 Nov 2026, from files actually opened — every claim below cites one.
 

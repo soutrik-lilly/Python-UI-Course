@@ -1,5 +1,5 @@
 # Coverage Audit v5 (final plan)
-Generated from the written syllabus text; method in `SYLLABUS_00_README_DESIGN.md` section 4. Rules and data are in `audit/`.
+Generated from the written syllabus text; method in `SYLLABUS_00_README_DESIGN.md` section 4. The generator and data (`audit/`) are **not in this project**, so these figures are a snapshot (28 Nov 2026) and can be recomputed only by rebuilding the probe.
 
 | Technology | v3 | Breadth | Depth-adjusted | Units | Exact-linked pages |
 |---|---|---|---|---|---|

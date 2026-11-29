@@ -90,3 +90,25 @@ Run on the **written files only** (no generator state). **80 of 80 checks pass.*
 - Card code: card 1 (Chromium layout), 20 (accessible name), 23 (error hooks) and 24 (rollout function) were executed; the other cards are source-checked, not executed.
 - The coverage figures use my judgements for pages already counted in v3, and the depth adjustment is a heuristic.
 - React, Next.js, Vue and the other framework code in future lessons cannot be executed in my sandbox (public package registries are prohibited by your organisation); each lesson will ship a `check/` command for you to run.
+
+## Re-verification on 30 Nov 2026 (after the folder review)
+The report above is a snapshot from 28 Nov 2026, produced with a generator that is not in this project. On 30 Nov 2026 I re-ran its core checks directly on the live files, with an independent script:
+
+| Re-run check | Result |
+|---|---|
+| Days 1 to 50 each appear exactly once in the five current day files (V1.1) | PASS |
+| C/D/W/A item counts per day equal the README day index; totals 408 / 25 / 122 / 41 = 596 (V1.6) | PASS |
+| All 50 dates, weekdays and slot hours; README hours total 180 (V2.1, V2.2) | PASS |
+| 'Learn X min' equals 9C + 10D + 4W + 1A on every day; no negative slack (V3.1, V3.2) | PASS |
+| README day-index titles equal the day-file titles (V9.3) | PASS |
+| Project tags and phase names agree between the README and every day header | PASS (new check) |
+| The design map lists all 50 days with the README's titles (V11.9) | PASS |
+| The playbook has 25 cards, and each 'taught on' day equals the README table (V5.1, V5.2) | PASS |
+
+**Rows above that no longer describe the project:**
+- **V10.1 and V10.2** tested `lesson_lint.py` version 3. The current checker is version 5; version 3 is in `_archive/`.
+- **V12.1 and V12.2** tested `samples/assignment_pricing_cards/`, which is no longer in the project.
+- **V13.1 to V13.5** described the Charter as "v3". The Charter has since gained the reader rules, the effort rules and templates (section 0A, 0B, Appendix A).
+- **V9.1** (every file the README names exists) was true then; the README now also names folders created on 30 Nov 2026 (see `INDEX.md`).
+
+**Found by the re-verification:** the README's checkpoint list (Days 13, 24, 31, 39) disagreed with the day pages, which label Day 13 "Checkpoint 1" and Day 28 "Checkpoint 2". The README was corrected; the day pages were not changed.

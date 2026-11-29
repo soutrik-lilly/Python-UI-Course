@@ -101,7 +101,7 @@ Days 48 to 50 have about 4.5 hours of unused slot (README), which is where S4 an
 | delivery | 10 | `docker compose up`, CI, a deployed site, a runbook |
 
 ## 5. Problems I found in the syllabus while doing this
-1. **A stale file.** `SYLLABUS_04_DAYS_31-41.md` (modified 22:23 on 28 Nov) is older than `SYLLABUS_04_DAYS_31-40.md` (23:06) and describes a different Days 31 to 40. The newer file agrees with the README. I used it. The old file should be archived so nobody writes a lesson from it.
+1. **A stale file.** `SYLLABUS_04_DAYS_31-41.md` (modified 22:23 on 28 Nov) is older than `SYLLABUS_04_DAYS_31-40.md` (23:06) and describes a different Days 31 to 40. The newer file agrees with the README. I used it. It has been archived (30 Nov 2026) to `_archive/SYLLABUS_04_DAYS_31-41_STALE.md`, so nobody writes a lesson from it.
 2. **The README ladder and the day files differ in detail.** The ladder says "B11 RAG Q&A on Day 41" and "B13 Document OCR as the capstone menu", while the Day 41 and Day 48 blocks describe a stub-chat Agent Console and a capstone you choose. I followed the day files and treat B11 to B13 as options inside them.
 3. **Day 4 asks for a video with captions.** The learner may not have a clip. Decide on a practice clip, or swap that item.
 4. **Backend Kit v0 has not been read.** Days 14 to 18 and 24 assume its `items` and `jobs`. I will check its real shape on Day 14 and adjust Days 14 to 18.

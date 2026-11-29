@@ -1,9 +1,9 @@
-# Teaching Charter v3 - How Every Lesson Is Designed
-**28 Nov 2026.** This version replaces the fixed lesson skeleton of v2. Companion files: `LESSON_DESIGN_MAP.md` (the design for all 50 days), `SYLLABUS_00..05` (each day page now opens with its design), `lesson_lint.py` (the checker), `DECISION_PLAYBOOK.md`, and `samples/assignment_pricing_cards/` (a worked, machine-checked assignment).
+# Teaching Charter - How Every Lesson Is Designed (method v3, with reader rules, effort rules and templates added 29 and 30 Nov 2026)
+**28 Nov 2026.** The method (v3) replaced the fixed lesson skeleton of v2. Sections 0A and 0B and Appendix A were added on 29 and 30 Nov 2026 and take priority over everything below them. Companion files: `LESSON_DESIGN_MAP.md` (the design for all 50 days), `SYLLABUS_00..05` (each day page now opens with its design), `lesson_lint.py` (the checker), `DECISION_PLAYBOOK.md`, and Day 2's `EXERCISES.md` and `SOLUTIONS.md` (a worked assignment whose answers were checked in a real browser). `INDEX.md` in this folder lists where every file lives.
 
 ## 0A. The reader rules (added 29 Nov 2026; these come first and override everything below)
 
-**Why this section exists.** Day 1 was rejected twice by its reader. The failures were measured, not just felt: of 38 acronyms used, **31 were never expanded**; there were about **7 example phrases in 8,000 words** (none at all in two parts); the running story was mentioned **3 times** after the introduction and **no part connected to the next**. Separately, my own design words (archetype, spine, hook, cracks, payoff) leaked into the lesson, because section 4 below told the lesson to carry them. The rules below fix each cause. `lesson_lint.py` (v4) checks them automatically, and a lesson that fails it is not delivered.
+**Why this section exists.** Day 1 was rejected twice by its reader. The failures were measured, not just felt: of 38 acronyms used, **31 were never expanded**; there were about **7 example phrases in 8,000 words** (none at all in two parts); the running story was mentioned **3 times** after the introduction and **no part connected to the next**. Separately, my own design words (archetype, spine, hook, cracks, payoff) leaked into the lesson, because section 4 below told the lesson to carry them. The rules below fix each cause. `lesson_lint.py` (v5) checks them automatically, and a lesson that fails it is not delivered.
 
 **R1. Plain English. The author's design vocabulary never appears in the learner's files.** The words *archetype, spine, hook, blueprint, layer map, cracks, payoff, core insight, coverage map, interview surface, evidence labels (V, S, O)* and phrases like 'I ran it' are the author's tools. They live in `DESIGN_NOTES.md` and `VERIFICATION.md`, never in `LESSON.md`, `EXERCISES.md` or `SOLUTIONS.md`. When an idea matters to the learner, say it in plain words ('What we know now', 'Next question').
 
@@ -14,7 +14,7 @@
 - Plurals and variants count (APIs, CAs).
 - Every lesson ends with a **Glossary** (`# Glossary`): every term it introduced, as `**TERM** (Full Form): one-line meaning. First met in 1.2.` The course-wide `GLOSSARY.md` collects them; a term met on an earlier day is still expanded once in each new lesson.
 - `EXERCISES.md` and `SOLUTIONS.md` may use terms the same day's lesson defined, but each must say so at the top and point to the lesson's Glossary.
-- **Real output beats imagined output.** When the learner pastes their own output (as in `mywork.md`), compare it with the lesson. Where the learner's machine prints something different (for example a Mac's `LibreSSL` message versus Linux's `OpenSSL`), put the learner's real output into the lesson and say that the wording differs while the exit code or the step stays the same.
+- **Real output beats imagined output.** When the learner pastes their own output (as in `cc-course/d1/refs/mywork.md`), compare it with the lesson. Where the learner's machine prints something different (for example a Mac's `LibreSSL` message versus Linux's `OpenSSL`), put the learner's real output into the lesson and say that the wording differs while the exit code or the step stays the same.
 
 **R3. Every concept gets a real-life scenario, not only a definition.** Each numbered concept section has an `**In real life:**` paragraph: a concrete situation with who, what and, where possible, a number, showing **what goes wrong without this idea**. Draw examples from the learner's world: a FastAPI service behind nginx, a React dev server calling an API, a Docker port mapping, a company intranet, a shop checkout. Two to four sentences each. A bullet saying 'where you will meet it' is not an example.
 
@@ -30,7 +30,7 @@
 
 **R7. Short and plain.** Sentences average 22 words or fewer; paragraphs are at most four sentences. Explain with an example **before** a table. Tables are for looking things up, not for first explanations.
 
-**R8. Checked before delivery.** `python3 lesson_lint.py LESSON.md` must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
+**R8. Checked before delivery.** `python3 docs/50daySuperUI/syllabus/tools/lesson_lint.py cc-course/dN/LESSON.md` (run from the course root) must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
 
 **R9. Every concept section is complete (added after the Day 2 review).** Each numbered section has the parts of template A1: a definition with an everyday comparison, an 'In real life' example, a hands-on 'Try it' the learner can do on files they have, a 'Watch out', 'Where it is used', an 'Interview angle', and at least one code example or diagram. 'When not to use it' is added for every core topic. The linter enforces this, because the first Day 2 draft passed the linter with one snippet per topic and only four hands-on steps in seventeen sections.
 
@@ -38,7 +38,7 @@
 
 **R11. Every number printed in a lesson was measured on the files the learner has.** If a Try it quotes a width or a count, it was measured on the learner's own starter files, at the sizes named. Numbers that depend on the learner's font or machine are not printed; say what to look for instead. Starter files named in the lesson exist in the learner's folder.
 
-**R12. Every day is a step on one product (the north star).** The course builds one platform, the Corner Cup Platform, described in `NORTH_STAR.md` and mapped day by day in `PROJECT_SPINE.md`. Before writing a day: read both files and `PLATFORM_LEDGER.md`, and read the previous day's finished work. Every lesson ends with a section called 'Where this fits in the Corner Cup platform' that says what the platform can do now that it could not do yesterday, and a line is added to the ledger. The day's lab is the increment: only its scenario changes to fit the product, never the skill taught. If a lab genuinely cannot fit, say so in the spine instead of forcing it. Assignments for E, M and H exercises stay as sandbox files but each says where it lands in the platform.
+**R12. Every day is a step on one product (the north star).** The course builds one platform, the Corner Cup Platform, described in `NORTH_STAR.md` and mapped day by day in `PROJECT_SPINE.md`. Before writing a day: read both files and `PLATFORM_LEDGER.md`, and read the previous day's finished work. Every lesson ends with a section called 'Where this fits in the Corner Cup platform' that says what the platform can do now that it could not do yesterday, and a line is added to the ledger. The day's lab is the increment: only its scenario changes to fit the product, never the skill taught. If a lab genuinely cannot fit, say so in the spine instead of forcing it. Assignments for E, M and H exercises stay as sandbox files but each says where it lands in the platform. **The increment never exceeds that day's time guard** (`NORTH_STAR_APPENDIX_TIME_AND_CONCURRENCY.md`, section 1): on a day with a guard of zero nothing is added, and if a day runs late the platform step is dropped and the lab is kept.
 
 ## 0B. Where the effort goes (added 29 Nov 2026: quality of the material first, testing second)
 
@@ -71,7 +71,7 @@
 
 **B9. Re-read the live file before editing it.** A file on the learner's drive can change while the author works (another session, the learner, a sync). Before any edit batch, copy the file again and compare it with the last copy. During Day 2 the lesson grew from 11,402 to 19,817 words under the author, and the edits that followed created duplicates in 14 sections that had to be merged by hand. Edit from the current text, never from a remembered one.
 
-## 0. What changed, and why
+## 0C. What changed, and why (v2 to v3)
 v2 gave every topic the same skeleton: the same headings, the same beats, and a C/W/A table as the structure. That tells you *what is covered*. It does not tell you *how to explain it, in what order, and in what form*, and that is what decides whether you understand. A request's journey across the internet, a CSS layout, a JavaScript closure, Express middleware and React rendering are different kinds of knowledge, so they cannot be taught with one shape.
 
 **v3 rule: the structure of a lesson is derived from the nature of the topic, using a method.** There is no fixed template. What stays fixed is the *method*, the *quality bar*, and the *assignment standard*.
@@ -241,8 +241,8 @@ Assignments live **inside the lab block** (60 minutes on weekdays, 120 on weeken
 
 The remaining assignments are your **interview bank**, used for spaced practice, for the final days, and after 16 January. Each day page shows its core pick and its bank. **I will not claim you are 'interview-ready' after 50 days; the claim is that the coverage maps make readiness measurable.**
 
-### 9.8 A worked sample (machine-checked)
-`samples/assignment_pricing_cards/` holds a full Medium assignment from Day 2, with a checker.
+### 9.8 A worked sample (illustrative)
+The live example is Day 2's exercise M1 (equal-height menu cards with aligned buttons), with its solution, in `cc-course/d2/EXERCISES.md` and `SOLUTIONS.md`. The standalone sample below (`samples/assignment_pricing_cards/` with a `check.py`) is **no longer in the project**; it is kept only to show the anatomy of an assignment.
 
 **Scenario.** Marketing says the pricing page looks messy: the three plan cards have different heights, the buttons do not line up, and on phones it scrolls sideways.
 **Task.** Write only CSS so that on desktop the three cards sit side by side with equal height and their buttons share a bottom edge, and on a 400 px phone they stack with no sideways scroll, even with a very long word.
@@ -251,7 +251,7 @@ The remaining assignments are your **interview bank**, used for spaced practice,
 **Twist.** The product team adds a fourth plan with a very long title. Nothing may overflow and the layout may not break at 900 px.
 **Interviewer follow-ups.** *Why does Grid give equal heights without extra code?* (items stretch by default). *Flexbox or Grid for this, and why?* (rows and columns must align, so Grid for the set, Flexbox inside each card). *What does `margin-top: auto` do in a flex column?* *What if the number of plans is dynamic?* (`auto-fit` and `minmax`). *Why can a long word overflow a flex child?* (the default `min-width: auto`; `overflow-wrap`). *How would you make the CTAs accessible?*
 **Covers.** Flexbox vs Grid choice; equal-height rows; pushing an element to the end; responsive without media queries; overflow and long words; accessible names; box sizing.
-**Evidence: V.** I ran the checker against a reference solution (all eleven checks pass) and against a deliberately naive inline-block solution (four checks fail, with messages that show why). Run it yourself with `python3 check.py your_file.html`.
+**Evidence: V.** I ran the checker against a reference solution (all eleven checks pass) and against a deliberately naive inline-block solution (four checks fail, with messages that show why). (The checker is not in the project.)
 
 ### 9.9 Interview rounds
 At the end of each phase, mixed assignments from the bank form a **mock round** (timed, no notes, then a review). The plan has no spare slot for them, so they are **optional in the main run** and are the first thing to do after 16 January. This is a limit you should know about.
@@ -265,12 +265,12 @@ At the end of each phase, mixed assignments from the bank form a **mock round** 
 1. The author reads the day's syllabus block, this Charter (especially section 0A) and the design map, and writes `DESIGN_NOTES.md` (the design record, never shown to the learner).
 2. The author picks **one story** for the day and decides which part of it each topic advances.
 3. The author does the research (section 0B, B5: official docs, at least three good articles, at least two open-source projects, real incidents), records it in `RESEARCH_NOTES.md`, then writes `LESSON.md` as the story, with every term defined at first use, a real-life example in every concept section, a diagram in every part and a glossary at the end. Then `EXERCISES.md` and `SOLUTIONS.md`.
-4. Code is checked in proportion to its risk (section 0B): read the simple code, run only the vital or complex code. `python3 lesson_lint.py LESSON.md` must pass. The author re-reads the openers and closers as a story.
-5. Delivery goes straight into the learner's folder, with nothing the learner cannot run.
+4. Code is checked in proportion to its risk (section 0B): read the simple code, run only the vital or complex code. `python3 docs/50daySuperUI/syllabus/tools/lesson_lint.py cc-course/dN/LESSON.md` must pass. The author re-reads the openers and closers as a story.
+5. Delivery goes straight into the learner's folder, with nothing the learner cannot run. **Where files live:** the learner's files (`LESSON.md`, `EXERCISES.md`, `SOLUTIONS.md`, `ASSIGNMENT.md`, `start/`) go in `cc-course/dN/`; the author-only files (`DESIGN_NOTES.md`, `RESEARCH_NOTES.md`, the plan) go in `cc-course/dN/design_notes/`. (Day 1's were moved to `cc-course/d1/refs/`.)
 6. The learner reads and reports. Each new kind of complaint becomes a new rule in section 0A, and the linter is extended to check it. The author never writes ahead of the learner.
 
 ## 12. What the linter enforces, and what it cannot
-**Since 29 Nov 2026 `lesson_lint.py` is version 4 and checks the reader rules (section 0A): R1 no design words; R2 every term expanded at first use and listed in the Glossary; R3 a real-life example in every concept section; R4 the story (characters, 'Where we are', 'What we know now', 'Next question', 'The whole story'); R5 a diagram in every part; R6 nothing to install and every named .py file printed in full; R7 short sentences.** The old version-3 rules about blueprints, layers and coverage maps checked the author's design record, not what a learner needs; that linter is kept as `lesson_lint_v3_archived.py` and is no longer used on lessons. The paragraph below describes version 3 and is kept for the design record only.
+**Since 30 Nov 2026 `lesson_lint.py` is version 5. It checks the reader rules (section 0A) and, since v5, the template parts of every concept section (R9): R1 no design words; R2 every term expanded at first use and listed in the Glossary; R3 a real-life example in every concept section; R4 the story (characters, 'Where we are', 'What we know now', 'Next question', 'The whole story'); R5 a diagram in every part; R6 nothing to install and every named .py file printed in full; R7 short sentences; R9 a hands-on step, 'Watch out', 'Where it is used', 'Interview angle' and a code example or diagram in every concept section.** The old version-3 rules about blueprints, layers and coverage maps checked the author's design record, not what a learner needs; that linter is kept as `_archive/lesson_lint_v3_archived.py` and is no longer used on lessons. The paragraph below describes version 3 and is kept for the design record only.
 
 **Enforced by `lesson_lint.py` (v3, archived):** a blueprint (archetype, spine, core insight, hook, layer map); three to six layers each with a Question, a Payoff and (except the last) Cracks; Apply content in at least half the layers; an assignment bank with at least two E, two M and one H, each with scenario, task, acceptance, three hints, three or more interviewer follow-ups and covered atoms (and a twist for M and H); a coverage map where every core atom is covered and 80% of working atoms; pinned versions, sources and an evidence ledger; no TODOs; short paragraphs and a ceiling on prose.
 **Not enforceable by a tool:** whether the order truly flows, whether the hook is good, whether an explanation is clear. That is gate G6 and your reading.

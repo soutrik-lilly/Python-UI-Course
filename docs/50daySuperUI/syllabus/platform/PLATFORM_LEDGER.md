@@ -17,7 +17,7 @@ One line is added at the end of every day. A day is only "done" when its line sa
 ## Standing facts about the project (update when they change)
 - **Brand:** Corner Cup. **Project folder carried forward:** the learner's own finished folder from the previous day.
 - **Known gaps carried forward:** the login form posts to `/login`, which has no server until Day 14. The recipe image must be copied by the learner into `images/`.
-- **Syllabus files in use:** `SYLLABUS_04_DAYS_31-40.md` (current) and `SYLLABUS_05_DAYS_41-50.md`. `SYLLABUS_04_DAYS_31-41.md` is stale.
+- **Syllabus files in use:** `SYLLABUS_04_DAYS_31-40.md` (current) and `SYLLABUS_05_DAYS_41-50.md`. `SYLLABUS_04_DAYS_31-41.md` was stale and was archived on 30 Nov 2026 (`_archive/SYLLABUS_04_DAYS_31-41_STALE.md`).
 
 ## Release history
 | Release | Date | Notes |

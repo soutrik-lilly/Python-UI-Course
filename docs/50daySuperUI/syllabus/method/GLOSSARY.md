@@ -48,17 +48,13 @@ Every term the course has introduced, with its full form and a plain meaning. Ea
 | **URL** | Uniform Resource Locator | the web address you type | opening |
 
 ## Day 2 - CSS: the cascade, Flexbox and Grid
+*CSS, DevTools, DOM, HTML and MDN are defined once, in the Day 1 section above. Each lesson still re-expands them at first use in its own glossary.*
 
 | Term | Full form | Plain meaning | First met |
 |---|---|---|---|
 | **AA** | (the middle level of WCAG) | the conformance level most laws and standards require | 1.3 |
 | **AI** | artificial intelligence | software that does tasks that normally need human judgement | 5.2 |
-| **CSS** | Cascading Style Sheets | the language that says how HTML looks and is laid out | opening |
-| **DevTools** | developer tools | the inspection tools built into Chrome and Edge | opening |
-| **DOM** | Document Object Model | the tree of elements the browser builds from your HTML | 0.1 |
 | **HSL** | hue, saturation, lightness | a way to write a colour as an angle, a vividness and a lightness | 1.3 |
-| **HTML** | HyperText Markup Language | the text that says what is on a page | opening |
-| **MDN** | Mozilla Developer Network | a free reference for web technologies | 1.2 |
 | **RGB** | red, green, blue | a way to write a colour as three numbers | 1.3 |
 | **SDK** | software development kit | a bundle of code that helps you build on a service | 5.2 |
 | **UI** | user interface | everything a person sees and uses on screen | 3.1 |
