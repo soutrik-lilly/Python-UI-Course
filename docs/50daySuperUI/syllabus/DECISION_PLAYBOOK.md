@@ -28,7 +28,7 @@
 <!-- file: layout-demo.html -->
 <style>
   * { box-sizing: border-box; margin: 0; }
-  .dashboard { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+  .dashboard { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; min-height: 100dvh; }
   .toolbar { grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem; padding: .75rem; border-bottom: 1px solid #ccc; }
   .toolbar .spacer { flex: 1; }
   .sidebar { padding: 1rem; }
@@ -40,7 +40,7 @@
   <main class="content">Chat</main>
 </div>
 ```
-A Grid page shell with a Flexbox toolbar inside it. The spacer pushes Help to the right edge; the sidebar is a fixed 240 px track and the content takes the rest. All five claims were measured in a real browser.
+A Grid page shell with a Flexbox toolbar inside it. The spacer pushes Help to the right edge; the sidebar is a fixed 240 px track and the content takes the rest. All five claims were measured in a real browser. Note the two height lines: on phones `100vh` is taller than the visible area while the address bar is showing, so `100dvh` (dynamic viewport height) is the real value, and `100vh` stays only as a fallback for browsers without `dvh` (Day 2).
 
 **Pros and cons:**
 

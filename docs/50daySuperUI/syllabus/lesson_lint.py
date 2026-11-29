@@ -54,8 +54,8 @@ def main(path):
         seen[t] = m.start()
     for t, pos in seen.items():
         ctx = body[max(0, pos - 170): pos + 230]
-        a = re.search(rf"\b{re.escape(t)}\b\**\s*\(\**[A-Za-z][^)]{{5,}}\)", ctx)
-        b = re.search(rf"[A-Za-z][^()\n]{{5,}}\(\**{re.escape(t)}\**\)", ctx)
+        a = re.search(rf"\b{re.escape(t)}s?\b\**\s*\(\**[A-Za-z][^)]{{5,}}\)", ctx)
+        b = re.search(rf"[A-Za-z][^()\n]{{5,}}\(\**{re.escape(t)}s?\**\)", ctx)
         if not (a or b): unexpanded.append(t)
         if f"**{t}**" not in glossary: missing_gloss.append(t)
     if unexpanded: fails.append(f"R2 {len(unexpanded)} term(s) not expanded where they first appear (write 'DNS (Domain Name System)' or 'Domain Name System (DNS)'): {unexpanded}")

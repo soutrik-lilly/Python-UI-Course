@@ -1,0 +1,320 @@
+# Day 2 - Exercises
+
+> **Terms in this file** (CSS, UI, DevTools and so on) are explained in the **Glossary at the end of `LESSON.md`**. Look them up there if you are unsure.
+
+Five exercises, easy to hard. Do **E1, M1 and H1** in the lab (about 70 minutes): each one is a layout you build in the lab, so there is no separate extra work. **E2 and M2** are extra practice, and they are also what an interviewer asks about, so keep them.
+
+How to work: save each starter as a file and open it in Chrome. Try it yourself first. If you are stuck, read **one hint at a time**. When you think you are done, check yourself by **resizing the window** (DevTools device toolbar, Cmd+Shift+M, at 360 and 1440 pixels wide) and then compare with `SOLUTIONS.md`. Then do the **extra challenge**, and say your answer aloud in about a minute.
+
+You install nothing. Each starter is one HTML file with its CSS inside a `<style>` block, so you can test it by opening the file directly.
+
+---
+
+## E1 - The sign-in popup stuck in the corner (10 minutes)
+
+**The situation.** Meera taps "Sign in" and the popup appears jammed in the top-left corner of the screen. Priya wants it in the middle, on every phone and on your laptop. Save this as `e1.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1 sign-in popup</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.5); }
+  .dialog { background: #fff; padding: 1.5rem; width: 320px; border-radius: 12px; }
+  .dialog input, .dialog button { display: block; width: 100%; margin-top: 0.5rem; padding: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="backdrop">
+    <form class="dialog">
+      <h2>Sign in</h2>
+      <label for="email">Email</label>
+      <input id="email" type="email">
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+</body>
+</html>
+```
+
+**What to do.**
+1. Centre the dialog, horizontally and vertically, using **Flexbox**.
+2. Then change it to use **Grid** instead, with as little CSS as you can.
+3. Make sure the dialog never touches the screen edge on a 320-pixel-wide phone.
+
+**How you know you are right.**
+- At 1440 x 900 and at 360 x 640 the dialog sits in the exact middle of the screen.
+- If you make the window narrower than 320 px, there is still a gap at each side of the dialog.
+- You have written both versions and can say which has less code.
+
+**Hints.**
+1. The backdrop is the *container* that should do the centring, not the dialog. Which two properties of a flex container place items on each axis?
+2. Grid can centre a single child in one line, with a property you met in 3.2.
+3. For the width: the dialog should be 320 px *or* the screen width minus some space, whichever is smaller. A CSS function called `min()` does exactly that: `min(320px, 100% - 2rem)`.
+
+**Questions an interviewer might ask next:**
+- Name four ways to centre a box and say when you would use each.
+- What does `flex: 1` mean, and when would you give it to an item?
+- Why does `margin: auto` centre an item inside a flex container, when it does nothing for text?
+- What is wrong with centring using `position: absolute; top: 50%; left: 50%`?
+
+**Extra challenge.** On a very short screen (say 360 x 300) the dialog is taller than the screen, and its top is cut off. Make the backdrop scroll instead, so every part of the dialog can be reached.
+
+---
+
+## E2 - The button that stays blue (10 minutes, extra practice)
+
+**The situation.** This is the Order button from Part 1. You may not edit `old.css`, because other pages still depend on it. Priya wants the button brown. Save this as `e2.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2 the blue button</title>
+<style>
+  /* ---- old.css: you may NOT edit this block ---- */
+  #checkout .btn { background: blue; color: white; padding: 0.6rem 1rem; border: 0; }
+  /* ---- style.css: yours; this loads later ---- */
+  .btn { background: #6b3f1d; }
+</style>
+</head>
+<body>
+  <section id="checkout">
+    <button class="btn">Order</button>
+  </section>
+</body>
+</html>
+```
+
+**What to do.**
+1. Open the page, then open DevTools and click the button. Find the line of yours that is crossed out in the **Styles** pane.
+2. Work out, with numbers, the specificity of both selectors and say why yours loses even though it comes later.
+3. Make the button brown **without** `!important` and without editing the first block. Find at least two ways.
+
+**How you know you are right.**
+- The button is brown (`#6b3f1d`), and the **Computed** tab shows that value.
+- Your two or more fixes each work on their own.
+- You can explain in one sentence why the order of the rules did not help.
+
+**Hints.**
+1. Count ids, classes and types for each selector. Compare the numbers from the left.
+2. One fix gives your rule *the same score*, and then the order decides. Write that selector.
+3. The other fix uses a newer feature, `@layer`, and `@import url("old.css") layer(legacy);`. Layers are compared *before* specificity.
+
+**Questions an interviewer might ask next:**
+- What is the specificity of `#checkout .btn`, and of `.btn:hover`?
+- Why is `!important` risky, and when is it acceptable?
+- What does `:where()` do to specificity, and why would a CSS library use it?
+- If two selectors have the same specificity, which wins?
+
+**Extra challenge.** Add a `:hover` colour that is darker than the brown but still has a contrast ratio of at least 4.5 : 1 against the white text. Check it with a contrast checker.
+
+---
+
+## M1 - Menu cards that line up (20 minutes)
+
+**The situation.** Priya looks at the menu on her tablet: the cards have different heights, so the Order buttons are ragged, and on her phone the cards poke out past the edge. She wants: one column on a phone, more columns on wider screens, cards of equal height, and the Order buttons lined up along the bottom. Save this as `m1.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 menu cards</title>
+<style>
+  body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; }
+  .card { border: 1px solid #d9c9b6; border-radius: 12px; padding: 1rem; background: #fff8ee; }
+  .card h3 { margin: 0 0 0.5rem; }
+  .card .order { background: #6b3f1d; color: #fff; border: 0; padding: 0.6rem 1rem; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <h1>Corner Cup menu</h1>
+  <section class="cards">
+    <article class="card"><h3>Espresso</h3><p>Short and strong.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Flat white</h3><p>Velvety milk over a double shot, finished with a small wobble for a leaf shape.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Cinnamon Oat Flat White with Salted Caramel and Extra Shot</h3><p>Our sweetest drink.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Cortado</h3><p>Equal parts espresso and warm milk.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Iced latte</h3><p>Cold milk, ice and a double shot. Refreshing on a warm afternoon, and easy to take with you if you are in a hurry.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Hot chocolate</h3><p>Rich and thick.</p><button class="order">Order</button></article>
+  </section>
+</body>
+</html>
+```
+
+**What to do.** Write the CSS for `.cards` and `.card` so that:
+1. there is one column at 360 px wide and more columns on wider screens, with **no** screen-size rules;
+2. every card in a row has the **same height**;
+3. every Order button sits at the **bottom** of its card, lined up with its neighbours;
+4. nothing makes the page scroll sideways, even at 320 px.
+
+**How you know you are right.**
+- At 360 px you see one column; at 700 px two; at 1200 px three or more.
+- In every row, the cards are the same height and the Order buttons share a bottom edge.
+- At 320 px there is no horizontal scrollbar.
+
+**Hints.**
+1. A grid whose columns are made by `repeat()` and `minmax()` creates as many columns as fit. Which keyword goes before `minmax`, `auto-fit` or `auto-fill`?
+2. Grid items in a row are stretched to the same height *by default*. What can you do inside each card to push the button down?
+3. To stop the cards overflowing at 320 px, make the minimum width in `minmax()` ask for no more than the screen has: `min(220px, 100%)`.
+
+**Questions an interviewer might ask next:**
+- What is the difference between `auto-fit` and `auto-fill`? Show it with three cards.
+- Why might `box-sizing: border-box` matter here?
+- Why do the buttons line up with `margin-top: auto`, and why does that need the card to be a flex column?
+- How would you make the long drink name show an ellipsis instead of wrapping?
+
+**Extra challenge.** Delete four of the cards, leaving two, and predict what the layout will do with `auto-fit` and with `auto-fill`. Then test both and see if you were right.
+
+---
+
+## M2 - The chat page that will not scroll (20 minutes, extra practice)
+
+**The situation.** Corner Cup's staff chat has a header, a long message list and a composer at the bottom. The header and the composer must stay in place and only the messages should scroll. Right now the whole page scrolls, so the composer disappears off the bottom. Save this as `m2.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 chat</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .chat { display: flex; flex-direction: column; height: 100vh; }
+  .chat header { padding: 0.75rem 1rem; background: #6b3f1d; color: #fff; }
+  .thread { flex: 1; }
+  .messages { overflow-y: auto; padding: 1rem; }
+  .composer { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid #ccc; }
+  .composer input { flex: 1; padding: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="chat">
+    <header>Staff chat</header>
+    <main class="thread">
+      <ul class="messages" id="messages"></ul>
+    </main>
+    <form class="composer"><input aria-label="Message" placeholder="Type a message"><button>Send</button></form>
+  </div>
+  <script>
+    /* fills the list with 40 messages so it is long enough to need scrolling */
+    const ul = document.getElementById("messages");
+    for (let i = 1; i <= 40; i++) { const li = document.createElement("li"); li.textContent = "Message number " + i; ul.appendChild(li); }
+  </script>
+</body>
+</html>
+```
+
+(The small `<script>` only adds forty list items so you have something to scroll. You do not need to understand it yet; JavaScript starts on Day 7.)
+
+**What to do.**
+1. Open it and confirm the bug: the whole page scrolls, and the composer is pushed off the bottom.
+2. Using DevTools, find the element in the height chain that is as tall as all the messages.
+3. Fix it so only the message list scrolls and the header and composer stay put.
+4. Replace `100vh` with the better value for phones.
+
+**How you know you are right.**
+- At 1440 x 900 and at 360 x 640, the header is at the top, the composer is at the bottom, and only the message list has a scrollbar.
+- The page itself has no scrollbar.
+
+**Hints.**
+1. `.messages` has `overflow-y: auto`, but is its *parent* allowed to be shorter than its content?
+2. Which flex item sits between the fixed-height `.chat` and the scrolling list?
+3. One fix is a single line on that item, and another way is to move the `overflow` onto it.
+
+**Questions an interviewer might ask next:**
+- Why does a flex child refuse to scroll until `min-height: 0`?
+- Is `min-width: 0` the same problem? When do you need it?
+- What is the difference between `overflow: hidden`, `auto` and `scroll`?
+- Why is `100dvh` better than `100vh` on a phone?
+
+**Extra challenge.** Make the list start scrolled to the bottom (newest message visible). This is hard with CSS alone, so look up `flex-direction: column-reverse` and decide whether you would use it.
+
+---
+
+## H1 - The staff board that works on a phone (40 minutes)
+
+**The situation.** Dev runs the kitchen from the staff order board on his phone and on a tablet on the counter. The board is a page shell: a top bar, a sidebar with links, and a list of orders. Two things are wrong: the order list will not scroll (the whole page scrolls and the top bar disappears), and on a phone it is unusable. You will fix both and explain every layout choice. (The small `<script>` only fills the list with 30 orders so there is something to scroll; JavaScript starts on Day 7.) Save this as `h1.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H1 staff board</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .shell { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; height: 100vh; }
+  .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #6b3f1d; color: #fff; }
+  .topbar .spacer { flex: 1; }
+  .sidebar { background: #f3e9dc; padding: 1rem; }
+  .sidebar ul { list-style: none; margin: 0; padding: 0; }
+  .sidebar a { display: block; padding: 0.4rem 0; }
+  .board { display: flex; flex-direction: column; padding: 1rem; }
+  .orders { overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+  .orders li { display: flex; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid #e5d8c8; }
+  .orders .name { flex: 1; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><strong>Corner Cup staff</strong><span class="spacer"></span><button>Help</button></header>
+    <nav class="sidebar">
+      <details class="drawer" open>
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#">Orders</a></li><li><a href="#">Stock</a></li><li><a href="#">Reports</a></li>
+        </ul>
+      </details>
+    </nav>
+    <main class="board">
+      <h1>Orders</h1>
+      <ul class="orders" id="orders"></ul>
+    </main>
+  </div>
+  <script>
+    /* fills the board with 30 orders so the list is long enough to need scrolling */
+    const ul = document.getElementById("orders");
+    for (let i = 1; i <= 30; i++) { const li = document.createElement("li"); li.innerHTML = '<span class="name">Order ' + i + ' - Cinnamon Oat Flat White with Salted Caramel and Extra Shot</span><button>Done</button>'; ul.appendChild(li); }
+  </script>
+</body>
+</html>
+```
+
+**What to do.**
+1. **Fix the scroll bug.** Only the order list should scroll. The top bar and sidebar must stay in view. Find the broken link in the height chain with DevTools.
+2. **Use the right height unit** for a phone instead of `100vh`.
+3. **Stop long names breaking the rows:** a long order name must not push the "Done" button off the screen.
+4. **Make it work on a phone.** At 640 px or narrower, the sidebar moves above the board and becomes a collapsible "Menu" (the `<details>` is already in the markup), and nothing scrolls sideways. For this one step you need a **media query**. It is taught properly tomorrow, so here is all you need: `@media (max-width: 640px) { ...rules... }` means "apply these rules only when the window is 640 pixels wide or narrower".
+5. **Justify each choice.** For the shell, the top bar, the sidebar links, the order rows and the "Menu" drawer, write which layout tool you used and why.
+
+**How you know you are right.**
+- At 1440 x 900: the page itself does not scroll; the order list scrolls inside the board; the top bar and sidebar stay put.
+- At 360 x 640 (and again at 600 x 800): no horizontal scrollbar; the sidebar sits above the board and the "Menu" can be collapsed; the order list still scrolls; every "Done" button is on screen.
+- Your justification names Grid for the page shell and Flexbox for the rows and the top bar, with a reason for each.
+
+**Hints.**
+1. Click each ancestor of `.orders` in DevTools and open the **Computed** tab. One of them is as tall as all 30 orders: that is the broken link.
+2. A grid track written `1fr` really means `minmax(auto, 1fr)`. What would you write instead? Remember that the **columns** have the same hidden minimum as the rows, so test at 360 *and* 600 pixels wide.
+3. For the long names, you met the same trap in the *width* direction in 3.2. For the drawer, inside the media query change the shell to one column and make the summary visible (on desktop it is hidden by your own CSS).
+
+**Questions an interviewer might ask next:**
+- Why Grid for the shell and Flexbox for the rows? What would go wrong the other way round?
+- Why does `1fr` need `minmax(0, 1fr)` here?
+- What is margin collapse, and could it affect the heading at the top of the board?
+- If the drawer needed to appear on top of the board, what stacking-context problem could you meet?
+- `100vh` or `100dvh`, and why?
+
+**Extra challenge.** Make the top bar `position: sticky` so it stays visible even if some other part of the page scrolls, and say what stops a `z-index` on it from working inside the board.

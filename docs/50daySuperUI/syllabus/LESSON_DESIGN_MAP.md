@@ -1,6 +1,19 @@
 # Lesson Design Map - how each of the 50 days is taught
 Generated from `audit/teach_design.py` and joined to the schedule. Method and rules: `TEACHING_CHARTER.md`. Each day opens its syllabus page with the same block.
 
+## Working rules for every day (added 29 Nov 2026; read before starting any day)
+This map is the **author's** planning document, so the design words below (archetype, spine, hook) are fine here. They never appear in the learner's files (Charter rule R1). Before writing a day, follow these, which come from `TEACHING_CHARTER.md` sections 0A and 0B:
+
+1. **Research first, and write it down.** Write `RESEARCH_NOTES.md` for the day: primary sources fetched that day, at least three good articles (engineering blogs, documentation, credible Medium or dev.to posts), at least two real open-source projects that apply the topic (note repo, file, what it shows), and real public incidents or post-mortems. Record what was taken and what was rejected, and why.
+2. **Pick the story.** One scenario, named people, one mystery thread that is planted early, parked in the middle and solved in the last part. Use the research incidents to make it real.
+3. **Spend the effort on the material.** Roughly 70% on research, explanations, definitions, real examples, applications and exercises; 20% on re-reading against the reader rules; **no more than 10% on running code.**
+4. **Check code in proportion.** Simple code is checked by reading it. Run only code that is vital to the learner **and** complex or risky (networking, security, concurrency, databases, build tools, browser behaviour you are unsure of), or whose output will be shown as real. Never build a lab, mock server or validator for simple material. Never show an output that was not captured.
+5. **Make it applied.** Every concept answers: where is it used in real systems (name real products, frameworks or projects), what breaks without it, what a professional does differently from a beginner, and what an interviewer might ask. Exercises are realistic situations, not drills.
+6. **Use the templates** (`TEACHING_CHARTER.md`, Appendix A) for concept sections, exercises, the story and the research notes, and add good examples to `EXAMPLE_BANK.md` for later days to reuse.
+7. **Deliver into the learner's folder**, run `lesson_lint.py`, and compare the learner's pasted output with the lesson (use their real output where it differs).
+
+For each day below, the layers are the order of ideas to teach; in the learner's lesson they become the parts of the story.
+
 ## Archetypes
 | ID | Archetype |
 |---|---|

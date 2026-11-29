@@ -1,0 +1,206 @@
+# Day 2 - Solutions
+
+> **Terms in this file** (CSS, UI, DevTools and so on) are explained in the **Glossary at the end of `LESSON.md`**.
+
+**Do not read this until you have tried the exercise.** For each one: how to think about it, then the answer (a copy-ready `<style>` block to replace the one in your starter), then a different way to do it, then short answers to the interview questions. The answers show *how to reason*; do not memorise them.
+
+---
+
+## E1 - The sign-in popup stuck in the corner
+
+**How to think.** The thing doing the centring is always the **container**, not the item being centred. The backdrop covers the whole screen and holds one child, so make the backdrop a flex container (or a grid container) and let it place its child. For the width, you want "320 px, but never wider than the screen minus a gap", which is `min()`.
+
+**Answer 1: Flexbox.**
+
+```css
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+.backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / 0.5);
+  display: flex; justify-content: center; align-items: center;
+}
+.dialog { background: #fff; padding: 1.5rem; width: min(320px, 100% - 2rem); border-radius: 12px; }
+.dialog input, .dialog button { display: block; width: 100%; margin-top: 0.5rem; padding: 0.5rem; }
+```
+
+**Answer 2: Grid** (replace only the `.backdrop` rule). Fewer lines:
+
+```css
+.backdrop {
+  position: fixed; inset: 0; background: rgb(0 0 0 / 0.5);
+  display: grid; place-items: center;
+}
+```
+
+**Extra challenge (a very short screen).** With `align-items: center`, a dialog taller than the screen is cut off at the top and cannot be reached. The safe pattern is to let the *item* centre itself with auto margins and let the backdrop scroll:
+
+```css
+.backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.5); display: flex; overflow-y: auto; padding: 1rem; }
+.dialog   { margin: auto; background: #fff; padding: 1.5rem; width: min(320px, 100%); border-radius: 12px; }
+```
+
+When there is spare space `margin: auto` centres the dialog. When there is none, the margins become zero and the backdrop scrolls, so the whole dialog is reachable.
+
+**Interview answers.**
+- *Four ways to centre:* Flexbox (`justify-content` and `align-items`), Grid (`place-items: center`), auto margins on a flex or grid item, and `text-align: center` for text only. A fifth, older, is `position: absolute` with a `transform`. Use Flexbox or Grid for boxes, `text-align` for words.
+- *What `flex: 1` means:* `1 1 0%`. The item may grow and shrink and starts from zero, so the spare space is shared equally. Give it to the one item that should fill the rest of a row, like a text box next to a button.
+- *Why `margin: auto` works in a flex container:* auto margins soak up the free space on that side, so an item with auto margins on both sides sits in the middle. In normal text flow, auto only centres horizontally for a block with a width.
+- *What is wrong with the absolute-and-transform trick:* it works, but it takes the item out of the flow so the container cannot size to it, a `transform` creates a new stacking context (which can hide the popup, Part 6), and it needs more code than Grid's one line.
+
+**Common wrong answers.** Centring the *dialog* with `margin: 0 auto` (horizontal only); putting `align-items` on the dialog instead of the backdrop; forgetting the width limit, so the dialog touches the screen edge on a small phone.
+
+---
+
+## E2 - The button that stays blue
+
+**How to think.** First count: `#checkout .btn` has one id, one class, no types, so **1, 1, 0**. Yours, `.btn`, is **0, 1, 0**. Specificity is compared left to right, and the old rule has an id where yours has none, so it wins in the specificity round, *before* the order of the rules is looked at. Your rule coming later only helps in a tie.
+
+**Answer A: match the score, and come later.** Same specificity, so the later rule wins:
+
+```css
+/* old.css: untouched */
+#checkout .btn { background: blue; color: white; padding: 0.6rem 1rem; border: 0; }
+/* style.css: yours, later */
+#checkout .btn { background: #6b3f1d; }
+```
+
+**Answer B: cascade layers.** Put the old stylesheet in a *lower* layer. Layer order is decided before specificity, so your plain `.btn` wins. In a real project the old file stays exactly as it is:
+
+```css
+/* style.css */
+@import url("old.css") layer(legacy);
+@layer legacy, site;
+@layer site { .btn { background: #6b3f1d; } }
+```
+
+(In the single-file starter, you can show the same idea by placing the old rule in `@layer legacy { ... }`.)
+
+**Answer C: `!important`.** `.btn { background: #6b3f1d !important; }` also works, and it is the one to avoid: the next person needs `!important` to beat yours.
+
+**Interview answers.**
+- *Specificity of `#checkout .btn`, and of `.btn:hover`:* 1, 1, 0 and 0, 2, 0 (the class and the `:hover` pseudo-class).
+- *Why `!important` is risky, and when it is acceptable:* it skips the normal rules, so the only way to beat it is another `!important`, and CSS becomes unpredictable. It is acceptable for a deliberate utility such as a "hidden" helper class, or in your own emergency override, with a comment.
+- *What `:where()` does:* it always counts as zero specificity. A library wraps its defaults in `:where()` so that any rule you write, however simple, beats them.
+- *Same specificity, which wins?* The rule that comes later in the CSS.
+
+**Common wrong answers.** "Move my file after theirs" (it already was after); "use a longer selector" (works only if it beats 1, 1, 0); "delete the id from the HTML" (it breaks the other old rules).
+
+---
+
+## M1 - Menu cards that line up
+
+**How to think.** Three jobs: let the number of columns follow the screen (Grid with `auto-fit` and `minmax`), make the cards in a row equal height (Grid items stretch by default), and pin the button to the bottom (make the card a flex column and give the button `margin-top: auto`). Then check the smallest screen.
+
+**Answer.**
+
+```css
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem; }
+.card { display: flex; flex-direction: column; border: 1px solid #d9c9b6; border-radius: 12px; padding: 1rem; background: #fff8ee; }
+.card h3 { margin: 0 0 0.5rem; }
+.card .order { margin-top: auto; align-self: flex-start; background: #6b3f1d; color: #fff; border: 0; padding: 0.6rem 1rem; border-radius: 8px; }
+```
+
+**A different way.** Use `auto-fill` instead of `auto-fit`. With six cards you will not notice. It matters only when there are fewer cards than columns (the extra challenge).
+
+**Extra challenge answer.** With two cards on a wide screen: `auto-fill` keeps the empty columns, so the two cards stay at their minimum width and leave a gap on the right. `auto-fit` collapses the empty columns, so the two cards stretch to fill the whole row.
+
+**Interview answers.**
+- *`auto-fit` vs `auto-fill`:* both make as many columns as fit. With fewer items than columns, `auto-fill` keeps the empty columns and `auto-fit` collapses them so the items grow. Three cards in a 5-column space: `auto-fill` leaves two empty slots, `auto-fit` makes three wide cards.
+- *Why `border-box` matters:* with the default `content-box`, a card's padding and border are added to its width, so a card can be wider than its column and overflow. `border-box` keeps the card inside its column.
+- *Why `margin-top: auto` needs a flex column:* auto margins absorb free space. In a flex column the free space in the main (vertical) direction is the empty area under the text, so an auto top margin on the button pushes it to the bottom. In a normal block there is no free vertical space to absorb.
+- *Ellipsis for a long title:* give the title `overflow: hidden; white-space: nowrap; text-overflow: ellipsis;`. If the card ever sits in a flex row, also give it `min-width: 0` so it is allowed to shrink.
+
+**Common wrong answers.** Setting the same fixed `height` on every card (breaks when text changes); `position: absolute` on the button (takes it out of the card's height); using media queries for every screen size when `minmax` does it.
+
+---
+
+## M2 - The chat page that will not scroll
+
+**How to think.** Draw the height chain: the window, then `.chat` (fixed at the window height), then `.thread` (a flex item, `flex: 1`), then `.messages` (the scroller). `.messages` has `overflow-y: auto`, so it *can* scroll, but it is only ever limited if its parent is shorter than its content. `.thread` is a flex item with the default automatic minimum, so it refuses to be shorter than all forty messages. It grows, the list grows with it, nothing is limited, and the page scrolls. Let `.thread` shrink.
+
+**Answer.**
+
+```css
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+.chat { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.chat header { padding: 0.75rem 1rem; background: #6b3f1d; color: #fff; }
+.thread { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.messages { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; margin: 0; list-style: none; }
+.composer { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid #ccc; }
+.composer input { flex: 1; padding: 0.5rem; }
+```
+
+**A different way.** Skip the inner flex and put the scrolling on `.thread` itself: `.thread { flex: 1; overflow-y: auto; }` (and drop `overflow-y` from `.messages`). A flex item that is itself a scroll container has an automatic minimum of zero, so it can shrink and scroll in one declaration.
+
+**Interview answers.**
+- *Why a flex child refuses to scroll until `min-height: 0`:* a flex item's minimum height is, by default, its content's height, so it can never be shorter than its content and never needs to scroll. `min-height: 0` removes that minimum so the height limit from the container can reach the item.
+- *Is `min-width: 0` the same problem?* Yes, in the other direction. In a row, an item will not shrink below its content *width*, so a long unbroken string pushes the row wider. You need `min-width: 0` there.
+- *`overflow` values:* `hidden` cuts the extra off with no way to see it; `auto` shows a scrollbar only when needed; `scroll` always shows scrollbars.
+- *Why `100dvh` over `100vh`:* on a phone `100vh` is the height with the toolbars hidden, so it is taller than the visible area while they show. `100dvh` follows the real visible height.
+
+**Extra challenge answer.** `flex-direction: column-reverse` on the list makes the *newest* (last in the source) appear at the bottom and keeps the scroll at the bottom, but it also reverses the visual order against the reading order for keyboard and screen-reader users, so many teams avoid it and set the scroll position with JavaScript later in the course.
+
+**Common wrong answers.** `overflow: hidden` on the page (hides the composer instead of fixing it); a fixed `height: 500px` on the list (breaks on every other screen); adding `min-height: 0` to the scroller `.messages` only (it is not the item that is too tall).
+
+---
+
+## H1 - The staff board that works on a phone
+
+**How to think.** Two jobs. First, the scroll: draw the chain (window, `.shell`, grid row, `.board`, `.orders`). The link that refuses to shrink is the grid row written `1fr` (really `minmax(auto, 1fr)`). The columns have the same hidden minimum in the width direction, so fix the rows *and* the columns. Second, the phone: below 640 px make the shell one column, so the sidebar sits above the board, and show the `<summary>` so the "Menu" can be collapsed.
+
+**Answer.** Replace the `<style>` block with:
+
+```css
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #6b3f1d; color: #fff; }
+.topbar .spacer { flex: 1; }
+.sidebar { background: #f3e9dc; padding: 1rem; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a { display: block; padding: 0.4rem 0; }
+.drawer summary { display: none; }
+.board { display: flex; flex-direction: column; padding: 1rem; }
+.orders { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+.orders li { display: flex; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid #e5d8c8; }
+.orders .name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+@media (max-width: 640px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .drawer summary { display: block; font-weight: 700; cursor: pointer; }
+}
+```
+
+**Why each change.**
+- `minmax(0, 1fr)` on the **row** lets the content row shrink below its content, so the height limit continues down the chain. This is the fix for the scroll bug.
+- `minmax(0, 1fr)` on the **columns** stops a long, no-wrap order name from stretching the column wider than a phone. With plain `1fr` columns, the page scrolled sideways at 360 and at 600 pixels wide (we measured it).
+- `flex: 1; overflow-y: auto` on `.orders` makes it the one scroller. (An element with `overflow` set already has a zero automatic minimum, so it needs no `min-height: 0` of its own.)
+- `100dvh` replaces `100vh`, with `100vh` kept as the fallback line.
+- `overflow: hidden` plus the ellipsis stops a long name from pushing "Done" off the screen. The `min-width: 0` beside it is the explicit way to say "you may shrink"; either one would do on its own.
+- In the media query, one `minmax(0, 1fr)` column puts the sidebar above the board, and the summary appears so the drawer can be collapsed.
+
+**The justification table.**
+
+| Region | Tool | Why |
+|---|---|---|
+| the page shell | Grid | top bar, sidebar and board must line up as true rows and columns |
+| the top bar | Flexbox | one line of items, with a spacer pushing Help to the right |
+| the sidebar links | plain block links (a vertical list needs no layout tool) | each link is one full-width line |
+| the order rows | Flexbox | one line: the name takes the rest, the button keeps its size |
+| the Menu drawer | the native `<details>` | the browser already provides open and close, and the keyboard works |
+
+**A different way.** Keep the row as plain `1fr` and put `min-height: 0` on `.board` instead. We measured that this fixes the scroll too, so you need only one of the two. Do not use `overflow: hidden` on `.board` to get the same effect, because it can hide content you did not mean to hide.
+
+**Interview answers.**
+- *Why Grid for the shell and Flexbox for the rows:* the shell has two axes that must line up (rows *and* columns), which is Grid's job. A row of one name and one button has a single axis and should adapt to its content, which is Flexbox. The other way round, a Flexbox shell cannot make a sidebar and a content area line up in a clean two-column, two-row structure without hacks, and a Grid for each order row is more code for no gain.
+- *Why `1fr` needs `minmax(0, 1fr)`:* `1fr` means `minmax(auto, 1fr)`. The `auto` minimum is the content's height, so the row refuses to be shorter than thirty orders. `minmax(0, 1fr)` sets the minimum to zero. The same is true of a `1fr` *column*: with plain `1fr` columns, long no-wrap names stretched the column wider than a 360 or 600 pixel screen and the page scrolled sideways.
+- *Margin collapse and the heading:* it does not apply here. `.board` is a flex container, so the `<h1>` inside it is a flex item, and the margins of flex items do not collapse (neither with each other nor with the container). If `.board` were an ordinary block with no padding or border, the heading's top margin could escape through the top of the board and push the whole board down, which is the parent-and-child collapse from 2.1.
+- *The stacking problem with a drawer:* if the drawer were a popup positioned over the board, and an ancestor had a `transform` or `opacity` below 1, the drawer's `z-index` would only rank inside that ancestor's stacking context, and could end up behind the top bar. Keep overlays as direct children of `body`.
+- *`100vh` or `100dvh`:* `100dvh`, because on a phone `100vh` is taller than the visible area while the toolbar shows.
+
+**Extra challenge answer.** `.topbar { position: sticky; top: 0; z-index: 10; }`. A `z-index` on it only works against its *siblings in the same stacking context*, so if a later sibling or an ancestor creates its own context with a higher position, the number will not help. This is Part 6 again.
+
+**Common wrong answers.** Adding `overflow: auto` to `.shell` (the whole shell scrolls, the top bar goes with it); setting a pixel `height` on `.orders`; hiding the sidebar completely on a phone (Dev loses navigation); forgetting that the media query must also change the row template; leaving the columns as plain `1fr`, so long no-wrap names make the page scroll sideways.

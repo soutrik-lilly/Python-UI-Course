@@ -1,5 +1,7 @@
 # Day 1 - Exercises
 
+> **Terms in this file** (DNS, TTL, TLS, SNI, SAN, CORS and so on) are explained, with full forms, in the **Glossary at the end of `LESSON.md`**. Look them up there if you are unsure.
+
 Five exercises, easy to hard. Do **E1, M1 and H1** during the lab (about 70 minutes). **E2 and M2** are extra practice: they are also the kind of thing an interviewer asks about, so keep them.
 
 How to work: try it yourself first. If you are stuck, read **one hint at a time**. When you think you are done, check against `SOLUTIONS.md`. Then do the **extra challenge** without looking. Finally, say your answer out loud in about a minute, as if explaining it to a colleague.

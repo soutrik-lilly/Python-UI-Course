@@ -1,5 +1,7 @@
 # Day 1 - Solutions
 
+> **Terms in this file** (DNS, TTL, TLS, SNI, SAN, CORS and so on) are explained, with full forms, in the **Glossary at the end of `LESSON.md`**.
+
 **Do not read this until you have tried the exercise.** For each one: how to think about it, then the answer, then short answers to the interview questions. The answers show *how to reason*; do not memorise them word for word.
 
 ---

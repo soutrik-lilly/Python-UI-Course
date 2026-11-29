@@ -45,3 +45,67 @@
     curl: (7) Failed to connect to 127.0.0.1 port 9999 after 0 ms: Couldn't connect to server
     exit code: 7
     ```
+
+* trying to access http URL using https
+
+    ```
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % curl -sS https://127.0.0.1:8000/ ; echo "exit code: $?"
+
+    curl: (35) LibreSSL/3.3.6: error:1404B42E:SSL routines:ST_CONNECT:tlsv1 alert protocol version
+    exit code: 35
+    ```
+
+* nslookup or dig example.com
+
+    ```
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % dig example.com
+
+    ; <<>> DiG 9.10.6 <<>> example.com
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27135
+    ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 512
+    ;; QUESTION SECTION:
+    ;example.com.                   IN      A
+
+    ;; ANSWER SECTION:
+    example.com.            65      IN      A       172.66.147.243
+    example.com.            65      IN      A       104.20.23.154
+
+    ;; Query time: 11 msec
+    ;; SERVER: 100.64.0.1#53(100.64.0.1)
+    ;; WHEN: Sun Nov 29 14:05:51 IST 2026
+    ;; MSG SIZE  rcvd: 72
+
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % nslookup  example.com
+    Server:         100.64.0.1
+    Address:        100.64.0.1#53
+
+    Non-authoritative answer:
+    Name:   example.com
+    Address: 172.66.147.243
+    Name:   example.com
+    Address: 104.20.23.154
+
+    ```
+
+* check curl verbose output
+
+    ```
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % curl -v https://example.com/
+    ```
+
+* check headers
+
+    ```
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % curl -I https://example.com/
+    ```
+
+* check with -s and -i - silent and include headers
+
+    ```
+    (lkif-review-board) L108170@J46MWFHQCQ mysite % curl -s -i https://example.com/
+    ```

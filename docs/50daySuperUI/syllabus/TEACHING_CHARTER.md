@@ -13,6 +13,8 @@
 - This includes headings, tables and the opening summary. A diagram that uses a term needs a one-line key under it.
 - Plurals and variants count (APIs, CAs).
 - Every lesson ends with a **Glossary** (`# Glossary`): every term it introduced, as `**TERM** (Full Form): one-line meaning. First met in 1.2.` The course-wide `GLOSSARY.md` collects them; a term met on an earlier day is still expanded once in each new lesson.
+- `EXERCISES.md` and `SOLUTIONS.md` may use terms the same day's lesson defined, but each must say so at the top and point to the lesson's Glossary.
+- **Real output beats imagined output.** When the learner pastes their own output (as in `mywork.md`), compare it with the lesson. Where the learner's machine prints something different (for example a Mac's `LibreSSL` message versus Linux's `OpenSSL`), put the learner's real output into the lesson and say that the wording differs while the exit code or the step stays the same.
 
 **R3. Every concept gets a real-life scenario, not only a definition.** Each numbered concept section has an `**In real life:**` paragraph: a concrete situation with who, what and, where possible, a number, showing **what goes wrong without this idea**. Draw examples from the learner's world: a FastAPI service behind nginx, a React dev server calling an API, a Docker port mapping, a company intranet, a shop checkout. Two to four sentences each. A bullet saying 'where you will meet it' is not an example.
 
@@ -24,11 +26,40 @@
 
 **R5. A picture for every flow or structure.** Every journey, handshake, chain, tree or comparison has a plain-text diagram (it must render in any editor). Every Part has at least one.
 
-**R6. Everything the lesson tells you to run exists.** Any file the lesson names is printed in full in the lesson (or delivered in the learner's folder). No install steps unless the syllabus requires them and the company package rules allow them. Every command shown was run first, and the output shown was copied from that run.
+**R6. Everything the lesson tells you to run exists, and nothing shown as real output is invented.** Any file the lesson names is printed in full in the lesson (or delivered in the learner's folder). No install steps unless the syllabus requires them and the company package rules allow them. Code is checked in proportion to its risk (section 0B): simple code is checked by reading it, and only vital or complex code is run. Output shown as real must be real (captured from a run, or pasted by the learner). If a command was not run, do not show an output for it; describe in words what the learner should expect to see.
 
 **R7. Short and plain.** Sentences average 22 words or fewer; paragraphs are at most four sentences. Explain with an example **before** a table. Tables are for looking things up, not for first explanations.
 
-**R8. Checked twice before delivery.** `python3 lesson_lint.py LESSON.md` must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
+**R8. Checked before delivery.** `python3 lesson_lint.py LESSON.md` must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
+
+## 0B. Where the effort goes (added 29 Nov 2026: quality of the material first, testing second)
+
+**Why this section exists.** On Day 1 the author spent a large share of the time building test harnesses, a practice lab and validators for code that was simple enough to check by reading, and a smaller share on research, examples and applications. The learner's value comes from the material, not from how much of it was machine-tested. So the effort is now spent deliberately.
+
+**B1. The split.** Aim for roughly **70% on research and the material itself** (research, explanations, definitions, real examples, applications, exercises, solutions), **20% on reviewing the writing against the reader rules** (section 0A) and re-reading it as the learner would, and **no more than 10% on running code**.
+
+**B2. Run code only when it is vital or complex.** Run it when:
+- it is on the learner's critical path **and** is not trivial (roughly more than 30 lines, or anything with networking, concurrency, security, cryptography, build tooling, databases or a browser behaving in a way the author is not sure of);
+- a claim in the lesson depends on real behaviour the author cannot be confident about from reading or knowledge;
+- the output will be shown as real, so it has to be captured (see R6);
+- it could be destructive or unsafe.
+
+**B3. Check everything else by reading.** One-line commands, standard commands the author knows well, short HTML, CSS or JavaScript snippets, ordinary library calls and configuration files are checked by reading them carefully: right flags, right paths, right order, no typos, matches what the text says. Do not build a lab, a mock server, a test harness or a validator for material like this. When in doubt on a small snippet, a quick one-off run is fine; building infrastructure around it is not.
+
+**B4. Honest labelling still applies.** Not running something is allowed; presenting it as if it had been run is not. Unrun code is shown without invented output, and anything unverified is said plainly.
+
+**B5. Research is the main activity, and it is recorded.** Before writing a day, the author researches widely and writes a `RESEARCH_NOTES.md` (author-only, kept beside `DESIGN_NOTES.md`):
+1. **Primary sources first:** official docs, specifications and release notes, fetched on the day, with version and date.
+2. **At least three good articles or write-ups** from credible engineering blogs, documentation sites, conference talks and well-regarded articles (including Medium or dev.to when the author is credible), used for explanations, analogies and common mistakes. They are Tier 3: never the only source for a fact.
+3. **At least two real open-source projects or repositories** that use the topic in practice, studied to see how professionals actually apply it. Note the project, the file and what it shows. Summarise or write fresh code in the lesson's own style; copy no code beyond what its licence allows, and use no company code.
+4. **Real incidents or post-mortems** (public ones) that show the topic failing in the real world, used to build the story and the 'In real life' examples.
+5. **What was taken, what was rejected, and why**, per source. Note any disagreement between sources.
+
+**B6. Curate, arrange, templatize.** The research is not pasted in. It is curated (keep what is true, useful and clear), arranged (put it in the order that tells the story), and templatized: every concept section, exercise and example follows the templates in Appendix A, so quality is consistent from day to day. Reusable good examples go into the course's example bank (`EXAMPLE_BANK.md`) so later days can build on them.
+
+**B7. The applied part gets the most care.** For every concept the lesson answers: where is this used in real systems (name real products, frameworks or projects where possible), why was it designed this way, what breaks without it, what a professional does differently from a beginner, and what an interviewer might ask. Exercises are realistic situations, not drills (see section 9).
+
+**B8. Free the time on purpose.** Time saved by not testing small code is **spent on** more research, more and better examples, more realistic exercises and solutions, and a deeper applied section, not on more checking.
 
 ## 0. What changed, and why
 v2 gave every topic the same skeleton: the same headings, the same beats, and a C/W/A table as the structure. That tells you *what is covered*. It does not tell you *how to explain it, in what order, and in what form*, and that is what decides whether you understand. A request's journey across the internet, a CSS layout, a JavaScript closure, Express middleware and React rendering are different kinds of knowledge, so they cannot be taught with one shape.
@@ -218,13 +249,13 @@ At the end of each phase, mixed assignments from the bank form a **mock round** 
 ## 10. Evidence, sourcing and validation
 **Evidence labels:** V (executed by me), S (checked against a primary source), O (you run it). **I can run:** HTML, CSS, JavaScript and the DOM in real Chromium, Node core, the TypeScript compiler and the Python standard library. **I cannot run:** React, Vite, Tailwind, Next.js, Express, Electron, Vue, FastAPI and LangGraph (public package registries are prohibited by your organisation), so those lessons ship a `check/` command you run (O).
 **Sources:** Tier 1 (official docs, specifications, release notes, source code) for every API fact, fetched on the day with version and date; Tier 2 (maintainer posts) for reasons; Tier 3 (teaching sites) for explanations only; Tier 4 (forums) only after I reproduce the problem.
-**Gates before a lesson reaches you:** G1 facts traced to sources; G2 every V claim executed; **G3 the linter passes (`lesson_lint.py`)**; G4 an independent cold read; G5 every syllabus item placed in a layer and every core atom covered; **G6 the layer order reviewed by reading the layer questions alone**; G7 your dry run. The builder and validator are both me, so G2, G3 and G7 carry the weight.
+**Gates before a lesson reaches you:** G1 facts traced to sources; G2 every output shown as real was captured or pasted by the learner, and vital or complex code was run (section 0B; simple code is checked by reading); **G3 the linter passes (`lesson_lint.py`)**; G4 an independent cold read; G5 every syllabus item placed in a layer and every core atom covered; **G6 the layer order reviewed by reading the layer questions alone**; G7 your dry run; **G8 `RESEARCH_NOTES.md` exists and meets section 0B, B5**. The builder and validator are both me, so G3, G7 and G8 carry the weight.
 
 ## 11. How lessons are produced
 1. The author reads the day's syllabus block, this Charter (especially section 0A) and the design map, and writes `DESIGN_NOTES.md` (the design record, never shown to the learner).
 2. The author picks **one story** for the day and decides which part of it each topic advances.
-3. The author researches, then writes `LESSON.md` as the story, with every term defined at first use, a real-life example in every concept section, a diagram in every part and a glossary at the end. Then `EXERCISES.md` and `SOLUTIONS.md`.
-4. Every command is run first. `python3 lesson_lint.py LESSON.md` must pass. The author re-reads the openers and closers as a story.
+3. The author does the research (section 0B, B5: official docs, at least three good articles, at least two open-source projects, real incidents), records it in `RESEARCH_NOTES.md`, then writes `LESSON.md` as the story, with every term defined at first use, a real-life example in every concept section, a diagram in every part and a glossary at the end. Then `EXERCISES.md` and `SOLUTIONS.md`.
+4. Code is checked in proportion to its risk (section 0B): read the simple code, run only the vital or complex code. `python3 lesson_lint.py LESSON.md` must pass. The author re-reads the openers and closers as a story.
 5. Delivery goes straight into the learner's folder, with nothing the learner cannot run.
 6. The learner reads and reports. Each new kind of complaint becomes a new rule in section 0A, and the linter is extended to check it. The author never writes ahead of the learner.
 
@@ -240,3 +271,64 @@ At the end of each phase, mixed assignments from the bank form a **mock round** 
 - [ ] The twelve archetypes and spines are the right toolbox, or tell me what is missing
 - [ ] The assignment standard (section 9), including the honest time model, is what you want
 - [ ] The 50-day design in `LESSON_DESIGN_MAP.md` is the right plan for each day, or tell me which days to redesign
+
+## Appendix A. Reusable templates (section 0B, B6)
+Use these so every day has the same quality. They are shapes to fill with researched content, not text to copy.
+
+### A1. A concept section
+```
+## N.M Plain title (Full Form, if it is a term)
+What it is in 1 to 3 short sentences, with an everyday comparison.
+[diagram, if it is a flow or a structure, with a one-line key under it]
+**In real life:** who, what, a number; what goes wrong without this idea. Use the day's story and the learner's world.
+**Try it.** the command or snippet, and in words what to expect (show output only if it is real).
+**Watch out:** the classic mistake, named before the learner makes it.
+**Where it is used:** named real systems, frameworks or projects.  **Trade-off:** ...  **When not to use it:** ...
+**Interview angle:** one question an interviewer asks, and a one-line way to think about it.
+```
+
+### A2. An exercise (a realistic situation, not a drill)
+```
+## E1 - Short plain title (time)
+The situation: who, what is wrong, the constraint, the deadline.
+What to do: numbered steps.
+How you know you are right: things the learner can observe, not 'it works'.
+Hints: three, one at a time, each gives a little more.
+Questions an interviewer might ask next: at least three.
+Extra challenge: one harder twist.
+--- in SOLUTIONS.md ---
+How to think -> the answer -> one different way to do it -> answers to the interview questions -> common wrong answers.
+```
+
+### A3. The day's story
+```
+Characters: three or four named people with a role each.
+The trigger: one concrete event on the first screen (a message, an alert, a complaint).
+The mystery thread: planted early, parked in the middle, solved in the last part.
+Each part: advances one beat of the story and ends by handing the next question to the next part.
+```
+
+### A4. A part
+```
+# Part N - Plain title
+**Where we are:** 1 to 3 sentences.
+## N.1 ... (concept sections from A1)
+**What we know now:** what the story found.
+**Next question:** what we cannot explain yet, which the next part answers.
+```
+
+### A5. `RESEARCH_NOTES.md` (author only)
+```
+Day N research notes - date
+Primary sources:      source | version/date | what it settles
+Articles (3 or more): title | author | URL | what I took | what I rejected and why
+Open-source projects (2 or more): repo | file | what it shows | licence note
+Real incidents:       what happened | source | how it became an example
+Disagreements between sources and how I resolved them
+Candidate real-life examples, and candidate interview questions
+```
+
+### A6. An entry in `EXAMPLE_BANK.md`
+```
+Concept | scenario in one or two sentences | the learner's-world setting | the numbers | what breaks without it | days it was used
+```
