@@ -1,6 +1,35 @@
 # Teaching Charter v3 - How Every Lesson Is Designed
 **28 Nov 2026.** This version replaces the fixed lesson skeleton of v2. Companion files: `LESSON_DESIGN_MAP.md` (the design for all 50 days), `SYLLABUS_00..05` (each day page now opens with its design), `lesson_lint.py` (the checker), `DECISION_PLAYBOOK.md`, and `samples/assignment_pricing_cards/` (a worked, machine-checked assignment).
 
+## 0A. The reader rules (added 29 Nov 2026; these come first and override everything below)
+
+**Why this section exists.** Day 1 was rejected twice by its reader. The failures were measured, not just felt: of 38 acronyms used, **31 were never expanded**; there were about **7 example phrases in 8,000 words** (none at all in two parts); the running story was mentioned **3 times** after the introduction and **no part connected to the next**. Separately, my own design words (archetype, spine, hook, cracks, payoff) leaked into the lesson, because section 4 below told the lesson to carry them. The rules below fix each cause. `lesson_lint.py` (v4) checks them automatically, and a lesson that fails it is not delivered.
+
+**R1. Plain English. The author's design vocabulary never appears in the learner's files.** The words *archetype, spine, hook, blueprint, layer map, cracks, payoff, core insight, coverage map, interview surface, evidence labels (V, S, O)* and phrases like 'I ran it' are the author's tools. They live in `DESIGN_NOTES.md` and `VERIFICATION.md`, never in `LESSON.md`, `EXERCISES.md` or `SOLUTIONS.md`. When an idea matters to the learner, say it in plain words ('What we know now', 'Next question').
+
+**R2. Every term is defined where it first appears, with its full form.**
+- The **first** time any acronym or technical term appears, write the full form, what it means in plain words, and an everyday comparison, in that sentence or the next.
+  *Example:* 'DNS (Domain Name System) is the internet's phone book: it turns a name like `corner-cup.example.com` into the number a computer connects to.'
+- This includes headings, tables and the opening summary. A diagram that uses a term needs a one-line key under it.
+- Plurals and variants count (APIs, CAs).
+- Every lesson ends with a **Glossary** (`# Glossary`): every term it introduced, as `**TERM** (Full Form): one-line meaning. First met in 1.2.` The course-wide `GLOSSARY.md` collects them; a term met on an earlier day is still expanded once in each new lesson.
+
+**R3. Every concept gets a real-life scenario, not only a definition.** Each numbered concept section has an `**In real life:**` paragraph: a concrete situation with who, what and, where possible, a number, showing **what goes wrong without this idea**. Draw examples from the learner's world: a FastAPI service behind nginx, a React dev server calling an API, a Docker port mapping, a company intranet, a shop checkout. Two to four sentences each. A bullet saying 'where you will meet it' is not an example.
+
+**R4. One story runs through the whole day.** One scenario, one site, named people, introduced on the first screen (`**Characters:**` line), and used by every part.
+- Every Part opens with **`**Where we are:**`** (one to three sentences: what the story has found so far).
+- Every Part closes with **`**What we know now:**`** and **`**Next question:**`** (what we still cannot explain, which is exactly what the next part answers). The last Part closes with **`**The whole story:**`** instead.
+- The story's people and site appear inside each part's examples.
+- **The test:** read only the openers and closers of the parts; they must tell the whole story on their own.
+
+**R5. A picture for every flow or structure.** Every journey, handshake, chain, tree or comparison has a plain-text diagram (it must render in any editor). Every Part has at least one.
+
+**R6. Everything the lesson tells you to run exists.** Any file the lesson names is printed in full in the lesson (or delivered in the learner's folder). No install steps unless the syllabus requires them and the company package rules allow them. Every command shown was run first, and the output shown was copied from that run.
+
+**R7. Short and plain.** Sentences average 22 words or fewer; paragraphs are at most four sentences. Explain with an example **before** a table. Tables are for looking things up, not for first explanations.
+
+**R8. Checked twice before delivery.** `python3 lesson_lint.py LESSON.md` must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
+
 ## 0. What changed, and why
 v2 gave every topic the same skeleton: the same headings, the same beats, and a C/W/A table as the structure. That tells you *what is covered*. It does not tell you *how to explain it, in what order, and in what form*, and that is what decides whether you understand. A request's journey across the internet, a CSS layout, a JavaScript closure, Express middleware and React rendering are different kinds of knowledge, so they cannot be taught with one shape.
 
@@ -56,6 +85,8 @@ A layer is typically 10 to 35 minutes of learning plus its proof. A day has thre
 | 5 | **Proof placement**: what is run, traced, seen or broken in each layer, and where the Apply content and decision cards go | inside each layer |
 | 6 | **The assignment set and the interview surface**: what an interviewer could probe, and which assignment exercises each atom | `Assignments`, `Coverage map` |
 | 7 | **Review the order**: read only the layer questions top to bottom; does it flow? | pass or redesign |
+
+**Where these notes go (rule R1).** The 'Output' column is the author's design record. It is written to `DESIGN_NOTES.md`, which the learner does not read. In the learner's lesson, the same ideas appear as the running story, plain part titles, and the '**Where we are** / **What we know now** / **Next question**' links of rule R4. The word 'Cracks' means 'what we still cannot explain', and it appears to the learner only as the **Next question**.
 
 **A worked derivation (an illustration, not a template).** Topic: *CORS*. (1) Core insight: **CORS is the browser protecting a user from a server they did not mean to talk to; it does not protect your server.** (2) Archetype: protocol plus security. (3) Spine: failure-driven; hook: a red console error on a call that works in curl. (4) Layers: *Who blocked what?* (the request reached the server; the browser withheld the response) -> *Why does that rule exist?* (cookies and ambient authority; the threat model) -> *What is the handshake?* (simple vs preflighted requests, the headers) -> *How do I fix it on the server properly?* (allowed origins, credentials, why `*` is refused with credentials) -> *What are the alternatives, and what does CORS not do?* (a proxy or BFF; authorisation is still yours). The same method gives a completely different shape for CSS layout.
 
@@ -190,17 +221,21 @@ At the end of each phase, mixed assignments from the bank form a **mock round** 
 **Gates before a lesson reaches you:** G1 facts traced to sources; G2 every V claim executed; **G3 the linter passes (`lesson_lint.py`)**; G4 an independent cold read; G5 every syllabus item placed in a layer and every core atom covered; **G6 the layer order reviewed by reading the layer questions alone**; G7 your dry run. The builder and validator are both me, so G2, G3 and G7 carry the weight.
 
 ## 11. How lessons are produced
-1. The day's design (hook, layers, assignments, interview surface) already exists in `LESSON_DESIGN_MAP.md` and at the top of each syllabus day page. You can challenge it before I write.
-2. I research, then write the lesson **in layer order**, placing every syllabus item in a layer.
-3. I write the assignment bank, the solutions, the twists, the follow-ups and the checks.
-4. Lint, independent read, V-execution, then delivery as a folder: lesson, assignments, solutions, starter files, `check/`, verification notes.
-5. You run the checks and tell me what broke. I fix it before Day N+1. I never write ahead of you.
+1. The author reads the day's syllabus block, this Charter (especially section 0A) and the design map, and writes `DESIGN_NOTES.md` (the design record, never shown to the learner).
+2. The author picks **one story** for the day and decides which part of it each topic advances.
+3. The author researches, then writes `LESSON.md` as the story, with every term defined at first use, a real-life example in every concept section, a diagram in every part and a glossary at the end. Then `EXERCISES.md` and `SOLUTIONS.md`.
+4. Every command is run first. `python3 lesson_lint.py LESSON.md` must pass. The author re-reads the openers and closers as a story.
+5. Delivery goes straight into the learner's folder, with nothing the learner cannot run.
+6. The learner reads and reports. Each new kind of complaint becomes a new rule in section 0A, and the linter is extended to check it. The author never writes ahead of the learner.
 
 ## 12. What the linter enforces, and what it cannot
-**Enforced by `lesson_lint.py` (v3):** a blueprint (archetype, spine, core insight, hook, layer map); three to six layers each with a Question, a Payoff and (except the last) Cracks; Apply content in at least half the layers; an assignment bank with at least two E, two M and one H, each with scenario, task, acceptance, three hints, three or more interviewer follow-ups and covered atoms (and a twist for M and H); a coverage map where every core atom is covered and 80% of working atoms; pinned versions, sources and an evidence ledger; no TODOs; short paragraphs and a ceiling on prose.
+**Since 29 Nov 2026 `lesson_lint.py` is version 4 and checks the reader rules (section 0A): R1 no design words; R2 every term expanded at first use and listed in the Glossary; R3 a real-life example in every concept section; R4 the story (characters, 'Where we are', 'What we know now', 'Next question', 'The whole story'); R5 a diagram in every part; R6 nothing to install and every named .py file printed in full; R7 short sentences.** The old version-3 rules about blueprints, layers and coverage maps checked the author's design record, not what a learner needs; that linter is kept as `lesson_lint_v3_archived.py` and is no longer used on lessons. The paragraph below describes version 3 and is kept for the design record only.
+
+**Enforced by `lesson_lint.py` (v3, archived):** a blueprint (archetype, spine, core insight, hook, layer map); three to six layers each with a Question, a Payoff and (except the last) Cracks; Apply content in at least half the layers; an assignment bank with at least two E, two M and one H, each with scenario, task, acceptance, three hints, three or more interviewer follow-ups and covered atoms (and a twist for M and H); a coverage map where every core atom is covered and 80% of working atoms; pinned versions, sources and an evidence ledger; no TODOs; short paragraphs and a ceiling on prose.
 **Not enforceable by a tool:** whether the order truly flows, whether the hook is good, whether an explanation is clear. That is gate G6 and your reading.
 
 ## 13. Approval checklist
+- [ ] **The reader rules (section 0A) cover what you need from a lesson**, or tell me which rule is missing
 - [ ] The method (sections 3 to 5) matches how you want topics explained
 - [ ] The twelve archetypes and spines are the right toolbox, or tell me what is missing
 - [ ] The assignment standard (section 9), including the honest time model, is what you want

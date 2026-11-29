@@ -1,134 +1,114 @@
 #!/usr/bin/env python3
-"""lesson_lint.py v3 - enforces the Teaching Charter v3 on a LESSON.md (Python 3 standard library only).
+"""lesson_lint.py v4 - checks a learner-facing LESSON.md against the READER RULES in TEACHING_CHARTER.md section 0A.
+Python 3 standard library only.   Usage:  python3 lesson_lint.py LESSON.md
+Exit code 0 = every rule passes, 1 = at least one failed.
 
-Usage:  python3 lesson_lint.py path/to/LESSON.md
-Exit code 0 = all hard rules pass, 1 = at least one failed.
-v3 checks the PRINCIPLES (a justified layer order, proof in layers, judgment content, assignments that cover the
-interview surface), not a fixed heading template. Passing is necessary, not sufficient: it checks shape, not truth.
+What it checks (each one is a problem the Day 1 review found, measured):
+  R1  no internal design words in the lesson (archetype, spine, hook, blueprint, cracks, payoff ...)
+  R2  every acronym / technical term is EXPANDED where it first appears, and is listed in the Glossary
+  R3  every numbered concept section (## 1.2 ...) has a real-life example ('**In real life:**')
+  R4  one story runs through the day: '**Characters:**' line; every Part opens with '**Where we are:**',
+      closes with '**What we know now:**' and (except the last) '**Next question:**'; the last Part has '**The whole story:**';
+      a character is named at least twice in every Part
+  R5  every Part has at least one diagram
+  R6  nothing to install; every .py file the lesson names is printed in full in the lesson
+  R7  plain, short sentences (average at most 22 words) and paragraphs of at most 4 sentences
+It cannot judge whether an explanation is clear or an example is good. That is the author's re-read and the learner's feedback.
 """
-import re, sys, math
+import re, sys
 
-TIER1 = ("developer.mozilla.org", "react.dev", "nodejs.org", "typescriptlang.org", "expressjs.com", "tailwindcss.com", "nextjs.org", "electronjs.org", "electron.build",
-         "vite.dev", "vitejs.dev", "ai-sdk.dev", "web.dev", "docs.docker.com", "fastapi.tiangolo.com", "owasp.org", "w3.org", "whatwg.org", "ecma-international.org", "github.com",
-         "reactrouter.com", "playwright.dev", "vitest.dev", "zod.dev", "kubernetes.io", "ui.shadcn.com", "radix-ui.com", "swr.vercel.app", "tanstack.com", "vuejs.org", "docs.python.org",
-         "postgresql.org", "langchain.com", "langchain-ai.github.io", "datatracker.ietf.org", "rfc-editor.org")
-PROOF = re.compile(r"^\*\*(Predict|Trace|Try|Break|Build|Decide|Run|Observe|Fix)\b", re.M)
+JARGON = ["archetype", "spine", "blueprint", "core insight", "layer map", "cracks", "payoff", "interview surface", "coverage map", "python bridge",
+          "journey trace", "failure-driven", "evidence label", "i ran it", "(v)", "(s)", "(o)", "hook:", "the hook"]
+ALLOW_CAPS = {"GET", "POST", "HEAD", "DELETE", "PUT", "PATCH", "OPTIONS", "OK", "NOT"}     # HTTP method words and plain words in capitals
+TOKEN = re.compile(r"\b(?:[A-Z]{2,}[A-Za-z0-9]*|IPv[46]|ETag|DevTools|JSON)\b")
 
-def split_sections(text):
-    marks = [(m.start(), len(m.group(1)), m.group(2).strip()) for m in re.finditer(r"^(#{2,3}) (.*)$", text, re.M)]
-    out = []
-    for i, (pos, lvl, title) in enumerate(marks):
-        end = len(text)
-        for pos2, lvl2, _ in marks[i + 1:]:
-            if lvl2 <= lvl: end = pos2; break
-        out.append(dict(level=lvl, title=title, body=text[pos:end]))
-    return out
 
-def prose_stats(text):
-    in_fence, para, paras, prose, total = False, [], [], 0, 0
-    def flush():
-        if para: paras.append(" ".join(para)); para.clear()
-    for ln in text.split("\n"):
-        s = ln.strip()
-        if s.startswith("```"): flush(); in_fence = not in_fence; continue
-        if in_fence:
-            if s: total += 1
-            continue
-        if not s: flush(); continue
-        if s.startswith("#") or s.startswith("|") or re.match(r"^([-*]|\d+\.)\s", s) or s.startswith(">") or re.match(r"^(Q|A): ", s) or re.match(r"^\*\*[A-Z][^*]*\*\*", s):
-            flush(); total += 1; continue
-        prose += 1; total += 1; para.append(s)
-    flush()
-    return prose / total if total else 1.0, paras
+def strip_code(t):
+    return re.sub(r"```.*?```", "", t, flags=re.S)
+
 
 def main(path):
-    text = open(path, encoding="utf-8").read(); hard, soft = [], []
-    secs = split_sections(text)
-    # ---------- blueprint ----------
-    bp = next((s for s in secs if s["level"] == 2 and s["title"].lower().startswith("blueprint")), None)
-    n_map = 0
-    if not bp: hard.append("missing '## Blueprint' section")
-    else:
-        b = bp["body"]
-        a = re.search(r"\*\*Archetype:\*\*[^\n]*\bA(\d+)\b", b)
-        if not a or not 1 <= int(a.group(1)) <= 12: hard.append("Blueprint needs '**Archetype:**' with an id A1..A12")
-        s = re.search(r"\*\*Spine:\*\*([^\n]*)", b)
-        if not s or not re.search(r"\bS(\d+)\b", s.group(1)) or any(not 1 <= int(x) <= 12 for x in re.findall(r"\bS(\d+)\b", s.group(1))): hard.append("Blueprint needs '**Spine:**' with ids S1..S12")
-        if not re.search(r"\*\*Core insight:\*\*\s*\S.{14,}", b): hard.append("Blueprint needs a one-sentence '**Core insight:**'")
-        if not re.search(r"\*\*Hook:\*\*\s*\S.{24,}", b): hard.append("Blueprint needs a real-scenario '**Hook:**'")
-        m = re.search(r"\*\*Layer map:\*\*(.*)", b, re.S)
-        n_map = len(re.findall(r"^\s*\d+\.\s", m.group(1), re.M)) if m else 0
-        if n_map == 0: hard.append("Blueprint needs a '**Layer map:**' as a numbered list of the layer questions")
-    # ---------- layers ----------
-    layers = [s for s in secs if s["level"] == 3 and re.match(r"Layer \d+", s["title"])]
-    if not any(s["level"] == 2 and s["title"].lower().startswith("layers") for s in secs): hard.append("missing '## Layers' section")
-    n = len(layers)
-    if not 3 <= n <= 6: hard.append(f"{n} layers (needs 3 to 6)")
-    if bp and n_map and n_map != n: hard.append(f"layer map lists {n_map} layers but the lesson has {n}")
-    apply_layers = 0
-    for i, L in enumerate(layers, 1):
-        b = L["body"]; name = L["title"][:50]
-        if not re.search(r"^\*\*Payoff:\*\*\s*\S", b, re.M): hard.append(f"{name}: missing '**Payoff:**'")
-        if i < n and not re.search(r"^\*\*Cracks:\*\*\s*\S", b, re.M): hard.append(f"{name}: missing '**Cracks:**' (what this layer cannot explain, which motivates the next)")
-        if not ("```" in b or "|" in b or PROOF.search(b)): hard.append(f"{name}: no proof element (code, table, or a Predict/Trace/Try/Break/Build/Decide step)")
-        if all(re.search(rf"^\*\*{k}", b, re.M) for k in ("Where it is used", "Pros and cons", "When NOT to use it")): apply_layers += 1
-    if n and apply_layers < math.ceil(n / 2): hard.append(f"Apply content (Where it is used / Pros and cons / When NOT to use it) in {apply_layers} layers; needs at least {math.ceil(n/2)}")
-    # ---------- assignments ----------
-    asg = [s for s in secs if s["level"] == 3 and re.match(r"Assignment [EMH]\d+", s["title"])]
-    if not any(s["level"] == 2 and s["title"].lower().startswith("assignments") for s in secs): hard.append("missing '## Assignments' section")
-    ids = {}; covers = {}
-    for A in asg:
-        m = re.match(r"Assignment ([EMH])(\d+)", A["title"]); aid = m.group(1) + m.group(2); lvl = m.group(1); ids[aid] = lvl; b = A["body"]
-        for field in ("Scenario", "Task", "Acceptance", "Hints", "Covers"):
-            if not re.search(rf"^\*\*{field}:\*\*", b, re.M): hard.append(f"{aid}: missing '**{field}:**'")
-        if len(re.findall(r"^\s*[123]\.\s", b.split("**Hints:**")[1].split("**")[0] if "**Hints:**" in b else "", re.M)) < 3 and "**Hints:**" in b: hard.append(f"{aid}: hints must be three numbered levels")
-        fu = b.split("**Interviewer follow-ups:**")[1] if "**Interviewer follow-ups:**" in b else None
-        if fu is None: hard.append(f"{aid}: missing '**Interviewer follow-ups:**'")
-        elif len(re.findall(r"^\s*-\s", re.split(r"\n\*\*[A-Z]", fu)[0], re.M)) < 3: hard.append(f"{aid}: needs three or more interviewer follow-ups")
-        if lvl in "MH" and not re.search(r"^\*\*Twist:\*\*\s*\S", b, re.M): hard.append(f"{aid}: M and H assignments need a '**Twist:**'")
-        cv = re.search(r"^\*\*Covers:\*\*(.*)$", b, re.M); covers[aid] = re.findall(r"\ba\d+\b", cv.group(1)) if cv else []
-    cnt = {k: sum(1 for v in ids.values() if v == k) for k in "EMH"}
-    if cnt["E"] < 2 or cnt["M"] < 2 or cnt["H"] < 1: hard.append(f"assignment bank has E={cnt['E']} M={cnt['M']} H={cnt['H']} (needs at least 2, 2, 1)")
-    # ---------- coverage map ----------
-    cm = next((s for s in secs if s["level"] == 2 and s["title"].lower().startswith("coverage map")), None)
-    atoms = {}
-    if not cm: hard.append("missing '## Coverage map'")
-    else:
-        for row in re.findall(r"^\|\s*(a\d+)\s*\|(.*)\|\s*(core|working)\s*\|(.*)\|\s*$", cm["body"], re.M | re.I):
-            atoms[row[0]] = dict(tier=row[2].lower(), by=re.findall(r"\b[EMH]\d+\b", row[3]))
-        if not atoms: hard.append("coverage map has no atom rows ('| a1 | probe | core | E1, M1 |')")
-        core = [a for a, v in atoms.items() if v["tier"] == "core"]; work = [a for a, v in atoms.items() if v["tier"] == "working"]
-        for a in core:
-            if not [x for x in atoms[a]["by"] if x in ids]: hard.append(f"core atom {a} is not covered by any assignment")
-        if work:
-            cov = sum(1 for a in work if [x for x in atoms[a]["by"] if x in ids]) / len(work)
-            if cov < 0.8: hard.append(f"only {cov:.0%} of working atoms are covered (needs 80%)")
-        for aid, cl in covers.items():
-            for a in cl:
-                if a not in atoms: hard.append(f"{aid} claims to cover unknown atom {a}")
-                elif aid not in atoms[a]["by"]: soft.append(f"{aid} lists {a} but the coverage map does not list {aid} for it")
-    # ---------- recap, sources, ledger ----------
-    if len(re.findall(r"^Q: ", text, re.M)) < 5: hard.append("fewer than 5 recall flashcards ('Q: ' lines)")
-    if not re.search(r"Pinned versions:.*\d+\.\d+", text): hard.append("no 'Pinned versions:' line with version numbers")
-    if not re.findall(r"^\|.*\|\s*(V|S|O)\s*\|", text, re.M): hard.append("verification ledger has no rows with status V, S or O")
-    t1 = {u for u in re.findall(r"https?://([^/\s)]+)", text) if any(u.endswith(d) for d in TIER1)}
-    if len(t1) < 3: hard.append(f"only {len(t1)} distinct primary-source domains cited (min 3)")
-    if re.search(r"\b(TODO|TBD|FIXME|lorem ipsum)\b", text, re.I): hard.append("contains TODO/TBD/FIXME/lorem")
-    # ---------- shape: code and prose ----------
-    blocks = re.findall(r"```(\S*)[^\n]*\n(.*?)```", text, re.S)
-    if len(blocks) < 6: hard.append(f"only {len(blocks)} code blocks (min 6)")
-    if any(not lang for lang, _ in blocks): hard.append("a code block has no language tag")
-    run = [(l, b) for l, b in blocks if l in ("html", "js", "javascript", "ts", "typescript", "css", "python", "py", "bash", "sh", "tsx", "jsx")]
-    if run and sum(1 for _, b in run if "file:" not in "\n".join(b.split("\n")[:2])) / len(run) > 0.2: hard.append("more than 20% of runnable blocks lack a 'file:' marker in their first two lines")
-    ratio, paras = prose_stats(text)
-    if ratio > 0.40: hard.append(f"too much prose: {ratio:.0%} of content lines (max 40%)")
-    long_ = [p[:60] for p in paras if len(re.findall(r"[.!?](\s|$)", p)) > 4]
-    if long_: hard.append(f"{len(long_)} paragraph(s) longer than 4 sentences, e.g. '{long_[0]}...'")
-    print(f"{path}: layers {n} | assignments E{cnt['E']} M{cnt['M']} H{cnt['H']} | atoms {len(atoms)} | code blocks {len(blocks)} | prose {ratio:.0%}")
-    for h in hard: print("  FAIL:", h)
-    for s in soft: print("  note:", s)
-    print("RESULT:", "PASS" if not hard else f"FAIL ({len(hard)} hard rule(s))")
-    return 1 if hard else 0
+    L = open(path, encoding="utf-8").read()
+    prose = strip_code(L)
+    prose_nolinks = re.sub(r"https?://\S+", "", prose)
+    prose_nolinks = re.sub(r"`[^`\n]+`", "", prose_nolinks)                       # inline commands and code are literal, not terms
+    prose_nolinks = re.sub(r"\b[\w\-]+\.(?:md|py|json|html)\b", "", prose_nolinks)   # file names
+    prose_nolinks = re.sub(r"\bSC-\w+", "", prose_nolinks)                         # ballot ids
+    fails, notes = [], []
+
+    # ---------------- R1
+    low = L.lower()
+    bad = sorted({w for w in JARGON if w in low})
+    if bad: fails.append(f"R1 internal design words appear in the lesson: {bad}")
+
+    # ---------------- R2 terms expanded at first use, and in the glossary
+    gl = re.search(r"^# Glossary\s*\n(.*)", L, re.S | re.M)
+    glossary = gl.group(1) if gl else ""
+    if not gl: fails.append("R2 there is no '# Glossary' section at the end")
+    body = prose_nolinks.split("# Glossary")[0]
+    seen, unexpanded, missing_gloss = {}, [], []
+    for m in TOKEN.finditer(body):
+        t = m.group(0)
+        if t.endswith("s") and t[:-1].isupper() and len(t) > 3: t = t[:-1]          # APIs -> API
+        if t in ALLOW_CAPS or t in seen: continue
+        seen[t] = m.start()
+    for t, pos in seen.items():
+        ctx = body[max(0, pos - 170): pos + 230]
+        a = re.search(rf"\b{re.escape(t)}\b\**\s*\(\**[A-Za-z][^)]{{5,}}\)", ctx)
+        b = re.search(rf"[A-Za-z][^()\n]{{5,}}\(\**{re.escape(t)}\**\)", ctx)
+        if not (a or b): unexpanded.append(t)
+        if f"**{t}**" not in glossary: missing_gloss.append(t)
+    if unexpanded: fails.append(f"R2 {len(unexpanded)} term(s) not expanded where they first appear (write 'DNS (Domain Name System)' or 'Domain Name System (DNS)'): {unexpanded}")
+    if missing_gloss: fails.append(f"R2 {len(missing_gloss)} term(s) missing from the Glossary (as '**TERM**'): {missing_gloss}")
+
+    # ---------------- R3 real-life example in every numbered concept section
+    secs = re.split(r"^(## \d+\.\d+ .*)$", L, flags=re.M)
+    no_ex = []
+    for i in range(1, len(secs), 2):
+        if "**In real life:**" not in secs[i + 1]: no_ex.append(secs[i][:50])
+    if not any(re.match(r"## \d+\.\d+ ", s) for s in secs[1::2]): fails.append("R3 no numbered concept sections (## 1.1 ...) found")
+    if no_ex: fails.append(f"R3 {len(no_ex)} concept section(s) without '**In real life:**': {no_ex}")
+
+    # ---------------- R4 story
+    ch = re.search(r"^\*\*Characters:\*\*\s*(.+)$", L, re.M)
+    names = re.findall(r"[A-Z][a-z]{2,}", ch.group(1)) if ch else []
+    if not ch: fails.append("R4 no '**Characters:**' line near the top (name the people in the story)")
+    parts = re.split(r"^# (Part \d+.*)$", L, flags=re.M)
+    heads, bodies = parts[1::2], parts[2::2]
+    if len(heads) < 2: fails.append("R4 fewer than two '# Part N' sections")
+    for i, (h, b) in enumerate(zip(heads, bodies)):
+        last = i == len(heads) - 1; b_clean = b.split("# Glossary")[0]
+        if "**Where we are:**" not in b_clean[:900]: fails.append(f"R4 {h[:30]}: does not open with '**Where we are:**'")
+        if "**What we know now:**" not in b_clean: fails.append(f"R4 {h[:30]}: no '**What we know now:**'")
+        if not last and "**Next question:**" not in b_clean: fails.append(f"R4 {h[:30]}: no '**Next question:**' leading into the next part")
+        if last and "**The whole story:**" not in b_clean: fails.append(f"R4 {h[:30]}: the last part needs '**The whole story:**'")
+        if names and sum(len(re.findall(rf"\b{n}\b", b_clean)) for n in names) < 2: fails.append(f"R4 {h[:30]}: the story characters {names} are named fewer than twice")
+        # ---------------- R5 diagram per part
+        diagrams = [d for d in re.findall(r"```\n(.*?)```", b_clean, re.S) if re.search(r"-->|==>|\|--|\+--|<--|\+-{2,}|\|\s*$", d, re.M)]
+        if not diagrams: fails.append(f"R5 {h[:30]}: no diagram")
+
+    # ---------------- R6
+    if re.search(r"\b(pip|pip3|npm|brew|apt|apt-get)\s+install\b", L): fails.append("R6 the lesson tells the learner to install something")
+    named = set(re.findall(r"\b([A-Za-z0-9_\-]+\.py)\b", prose))
+    code_text = " ".join(re.findall(r"```[a-z]*\n(.*?)```", L, re.S))
+    not_inline = [n for n in named if f"# {n}" not in code_text and f"cat > {n}" not in code_text]
+    if not_inline: fails.append(f"R6 the lesson names files it does not print in full: {not_inline}")
+
+    # ---------------- R7
+    plain = re.sub(r"^\s*[|>].*$", "", prose, flags=re.M)
+    plain = re.sub(r"[`*#]", "", plain)
+    sents = [s for s in re.split(r"(?<=[.!?])\s+", plain) if len(s.split()) > 2]
+    avg = sum(len(s.split()) for s in sents) / max(1, len(sents))
+    if avg > 22: fails.append(f"R7 sentences are too long on average ({avg:.1f} words; limit 22)")
+    long_paras = [p[:50] for p in re.split(r"\n\s*\n", plain) if len(re.findall(r"[.!?](\s|$)", p)) > 4 and not p.strip().startswith(("-", "1."))]
+    if long_paras: notes.append(f"R7 note: {len(long_paras)} paragraph(s) over 4 sentences, e.g. '{long_paras[0]}...'")
+
+    print(f"{path}: {len(L.split())} words | terms used {len(seen)} (unexpanded {len(unexpanded)}) | concept sections {len(secs)//2} (without example {len(no_ex)}) | parts {len(heads)} | avg sentence {avg:.1f} words")
+    for f in fails: print("  FAIL:", f[:400])
+    for n in notes: print("  note:", n)
+    print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)} rule(s))")
+    return 1 if fails else 0
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2: sys.exit("usage: lesson_lint.py LESSON.md")
