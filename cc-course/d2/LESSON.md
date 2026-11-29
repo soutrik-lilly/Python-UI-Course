@@ -29,7 +29,7 @@ By the end of today you will be able to:
 2. **Build any layout with Flexbox or Grid, and say why** you chose that tool.
 3. **Make one region of a page scroll correctly,** without the whole page scrolling.
 
-**What you need:** the Day 2 starter folder `d2/start`. It holds `index.html` (Corner Cup's page, with no styling of your own), `old.css` (a leftover from the old site, which you must not edit) and an empty `style.css` (yours). You do not need your Day 1 files. You also need a text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, which you open with Cmd+Option+I. Double-click `index.html` to open it. You install nothing.
+**What you need:** the Day 2 starter folder `d2/start`. It is your Day 1 project (the four pages in `d1/assignments`), tidied so the pages agree with each other: `index.html`, a `pages` folder with `menu.html`, `recipe.html` and `login.html`, a leftover `old.css`, and an empty `style.css` (yours). One file has to be copied by you: copy `lemon-pasta.jpg` from `d1/assignments/images` into a new folder `d2/start/images`. You also need a text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, which you open with Cmd+Option+I. Double-click `index.html` to open it, then click through the four pages. You install nothing.
 
 > **About time.** The syllabus gives Flexbox and Grid nine minutes each. That is not enough for what they contain, so Parts 3 and 4 will take longer than their share. Part 0 (the foundations) is new and is not in the syllabus's 113 minutes: it comes out of the day's 52 minutes of slack. The lab is where the practice happens.
 
@@ -81,7 +81,7 @@ Then a hands-on lab (2 hours), a self-test, and the exercises in `EXERCISES.md`.
 
 **Where we are:** Dev is reading over your shoulder. He has run the kitchen's order board for years but has never opened a stylesheet. "You keep saying selector, rule, class," he says. "Show me what the page is made of first."
 
-He is right to ask. Day 1 gave you the page's structure and meaning, but it did not cover `span`, `class`, or how a box takes part in layout. So before we fix a single screenshot, we build the picture from the ground up: what HTML is, what CSS is, and how the two connect. Open `start/index.html` in your browser now. It is Corner Cup's page with no CSS of your own.
+He is right to ask. Day 1 gave you the page's structure and meaning, but it did not cover `span`, `class`, or how a box takes part in layout. So before we fix a single screenshot, we build the picture from the ground up: what HTML is, what CSS is, and how the two connect. Open `start/index.html` in your browser now and click through the four pages in the menu. It is Corner Cup's whole site, with no CSS of your own.
 
 ## 0.1 HTML in ten minutes: elements, attributes, the tree, div and span
 
@@ -89,7 +89,7 @@ He is right to ask. Day 1 gave you the page's structure and meaning, but it did 
 
 ```
       opening tag            content        closing tag
-   <a href="#menu">         Our menu           </a>
+   <a href="pages/menu.html">   Our menu    </a>
       |
       +-- an attribute:  name = "value"
 
@@ -114,22 +114,24 @@ Elements sit inside other elements. This is called **nesting**. Close tags in th
 The result is a tree, and it has its own words. An element directly inside another is its **child**, and the outer one is its **parent**. Two children of the same parent are **siblings**. Anything inside an element, at any depth, is its **descendant**. Here is the tree of the page you just opened:
 
 ```
-   html
-   +-- head ........ title, link (old.css), link (style.css)
+   html   (this is index.html; the other three pages have the same header and footer)
+   +-- head ........ title, meta, link (old.css), link (style.css)
    +-- body
         +-- header.site-header
         |     +-- a.logo
         |     +-- nav ... ul ... li x4 ... a
         |     +-- button.btn.order
         +-- main
-        |     +-- section.hero ........... h1, p, button
-        |     +-- section#menu ........... h2, div.cards ... article.card x6
+        |     +-- section.hero ........... h1, p (with a link), button
+        |     +-- section#specials ....... h2, div.cards ... article.card x6
         |     +-- section#checkout ....... h2, p, button
-        |     +-- section#about .......... h2, p
-        +-- footer#visit ... p
+        |     +-- section#hours .......... h2, p x3
+        |     +-- article#espresso ....... h2, h3, ul, ol, p
+        |     +-- section#visit .......... h2, p x3
+        +-- footer ... p
 ```
 
-*Key: `.logo` means "has the class logo", and `#menu` means "has the id menu". CSS uses the same dot and hash.*
+*Key: `.logo` means "has the class logo", and `#hours` means "has the id hours". CSS uses the same dot and hash.*
 
 The browser reads your HTML and builds this tree in memory. The tree is called the **DOM (Document Object Model)**. CSS rules attach to elements of this tree, and the DevTools **Elements** tab shows it to you.
 
@@ -161,13 +163,13 @@ Use a meaningful element first (`header`, `nav`, `main`, `section`, `article`, `
 **class and id.** These two attributes are the handles that CSS uses.
 
 - `class="card featured"` gives an element one or more **class names**, separated by spaces. Many elements can share a class. CSS picks them with a dot: `.card`. Name classes by *purpose*, not looks: `.order-button` survives a rebrand, while `.brown-button` becomes a lie.
-- `id="checkout"` gives one element a unique name. No two elements on a page may share an id. CSS picks it with a hash: `#checkout`. The page's nav also uses ids as link targets: `href="#menu"` jumps to the element with `id="menu"`.
+- `id="checkout"` gives one element a unique name. No two elements on a page may share an id. CSS picks it with a hash: `#checkout`. The home page also uses ids as link targets: `href="#hours"` (the link in the hero) jumps to the element with `id="hours"`.
 - Use classes for styling. Keep ids for link targets and, later, for scripts.
 
 **In real life:** Priya's old designer built the page from forty nested `div` elements named `box1`, `box2` and `red-box`. When the brand changed from red to brown, `red-box` was brown: the name lied, and nobody dared rename it. The new page says what things *are*: `header`, `nav`, `article.card`, `span.price`. A screen-reader user also gets the `nav` as a landmark (Day 1), which a `div class="nav"` never gives.
 
 **Try it.**
-1. Open `start/index.html`.
+1. Open `start/index.html` and click through all four pages in the nav.
 2. Right-click the header's Order button and choose **Inspect**.
 3. In the **Elements** tab, expand the nodes and match them to the tree above. Hover a node and watch the page highlight its box.
 4. Find `div.cards` and count the `article` elements inside it. There are six.
@@ -383,6 +385,16 @@ nav li { display: inline-block; margin-right: 1rem; }
 `main` is now at most 960 px wide and centred by `margin: 0 auto`: at a 1000 px window its left edge sits at 20 px. The nav list loses its bullets and indent, and `inline-block` puts the four links in one row. That row trick works, but it is a hack: Part 3 shows the right tool.
 
 **Step 7: look at the result.** Drag the window narrower, down to 360 px. At the moment everything still fits, and there is no sideways scroll. That will change as you add fixed widths and fancier layouts in the next Parts, which is exactly how the six problems in Priya's screenshots arise.
+
+**Step 8: one stylesheet for the whole site.** Open `pages/menu.html` in the browser. It has the same header and footer as the home page, but no styling, because it does not link to `style.css` yet. In the `<head>` of `menu.html`, `recipe.html` and `login.html`, add this line (a comment there reminds you):
+
+```html
+<link rel="stylesheet" href="../style.css">
+```
+
+Reload each page. All four pages now share one look, with no new CSS. The path starts with `../` because these pages live in the `pages` folder, one level *below* `style.css`, and `..` means "the folder above this one". From `index.html`, which sits next to `style.css`, the path is just `style.css`. A wrong path gives the same `404` you found in 0.2.
+
+A **relative path** is a file location written from the page that uses it. Measured on this site: after the link, the header's Order button on every inner page is brown, and the "Place order" button is blue only on the home page, because only the home page links `old.css`.
 
 | | Before (browser defaults) | After (your `style.css`) |
 |---|---|---|
@@ -1454,20 +1466,20 @@ On your wide, tall laptop screen every one of those happened to look fine. On a 
 
 # Hands-on lab (about 2 hours)
 
-Use the starter folder `d2/start` (personal practice content only, nothing from work). The story continues: Priya wants Corner Cup's real page styled today. The four layouts you build below are exactly where the exercises land, so you do each exercise **inside** the layout it belongs to, rather than doing two separate jobs.
+Use the starter folder `d2/start` (personal practice content only, nothing from work). The story continues: Priya wants Corner Cup's whole site styled today. The brief, with a clean-up checklist and what to hand in, is in `ASSIGNMENT.md`. The four layouts you build below are exactly where the exercises land, so you do each exercise **inside** the layout it belongs to, rather than doing two separate jobs.
 
 ## Setup (about 10 minutes)
-1. Keep working in your `style.css` from Part 0. If you did not finish Part 0, Step 4, do Steps 2 to 6 now. Open `start/index.html` by double-clicking it; you do not need a server.
+1. Keep working in your `style.css` from Part 0. If you did not finish it, do Steps 2 to 8 now, so all four pages are linked to it. Open `start/index.html` by double-clicking it; you do not need a server.
 2. Open the page with DevTools' device toolbar (Cmd+Shift+M) and test at **360 px** and **1440 px** wide.
 
 ## Warm-up: exercise E0 (about 15 minutes)
 Do **E0** in `EXERCISES.md`. It checks the basics from Part 0 (elements, attributes, `div` and `span`, `class`, selectors and properties) on a fresh page, with no steps to follow.
 
 ## Layout 1: the nav bar with Flexbox (build, about 15 minutes)
-On `index.html`, style the header so the logo, the links and the Order button sit in one row, wrap on a narrow screen, and have the Order button pushed to the right (3.1). Replace the `inline-block` nav rule from Part 0, Step 6 with Flexbox. Check at 360 px.
+On `index.html`, style the header so the logo, the links and the Order button sit in one row, wrap on a narrow screen, and have the Order button pushed to the right (3.1). Replace the `inline-block` nav rule from Part 0, Step 6 with Flexbox. Because all four pages share `style.css` and the same header, check that the change shows up on every page, not just the home page. Check at 360 px.
 
-## Layout 2: the centred sign-in popup (exercise E1, about 10 minutes)
-Do **E1** in `EXERCISES.md`.
+## Layout 2: the centred sign-in card (exercise E1, about 15 minutes)
+Do **E1** in `EXERCISES.md` (a popup on a page of its own). Then do the same job on the real page: on `pages/login.html`, make `form.signin` a card (a maximum width, padding, border and rounded corners), centred in the page, with the labels and fields in two aligned columns using Grid. The form's children are label, input, label, input, button, so the button needs `grid-column: 1 / -1`.
 
 ## Layout 3: the menu card gallery with Grid (exercise M1, about 20 minutes)
 Your `index.html` already has the six cards in `div.cards`, so do **M1** there: an `auto-fit` grid of cards with equal heights and Order buttons lined up at the bottom. (`M1` in `EXERCISES.md` also has the same six cards as a clean sandbox file.)
@@ -1475,10 +1487,32 @@ Your `index.html` already has the six cards in `div.cards`, so do **M1** there: 
 ## Layout 4: the staff app shell, with the planted bug (exercise H1, about 40 minutes)
 Do **H1**. The starter file contains the bug where the order list will not scroll. Find the broken link in the height chain with DevTools, fix it, then make the shell work on a phone.
 
+## Pages tour (stretch, about 20 minutes)
+Two pages still look plain. On `pages/menu.html`, give the table `border-collapse: collapse`, light borders, a striped look with `tbody tr:nth-child(even)`, and right-aligned prices with `td:last-child`. On `pages/recipe.html`, make `.recipe-body` a Grid so the image and the text sit side by side when there is room and stack when there is not, with no media query (use `auto-fit` and `minmax` from 4.2, written as `minmax(min(14rem, 100%), 1fr)`), and give the image `max-width: 100%` and `height: auto` so it never overflows a phone. Look closely at the top of the two columns: the browser gives `figure` a default margin of 16 px above and below and 40 px at the sides (measured), which leaves the image 16 px lower than the text. This is Part 0's browser default styles again, and `.recipe figure { margin: 0; }` fixes it.
+
 ## Finish (about 25 minutes)
 Resize each page from 1440 px down to 320 px and back. Press Tab through each page and check the focus ring is visible. Write one sentence per region naming its layout tool and why (this is your done-when).
 
 **Done when:** four layouts survive resizing, and you can name the layout tool for any region without hesitating.
+
+---
+
+# Where this fits in the Corner Cup platform
+
+Corner Cup is not a practice page. Over the next 48 days it grows into a complete online coffee shop: customers order and track drinks, baristas run a live queue, managers run the back office, and an assistant answers questions about the business. The whole picture is in `NORTH_STAR.md`, and each day's place in it is in the day-by-day plan in the same folder.
+
+**Today's increment.** Yesterday the site was four linked pages with no styling. After today the storefront looks right on a phone and on a laptop, and you have the first layout of the staff's order board. This is what each thing you built today becomes later:
+
+| What you built today | What it becomes |
+|---|---|
+| one shared `style.css` for four pages | Day 3: mobile-first with a dark theme. Day 5: rebuilt in Tailwind. Day 6: a token file |
+| the navigation bar | Day 9: a mobile menu with a button that opens and closes it |
+| the drink gallery | Day 8: cart functions. Day 9: search. Day 14: drinks loaded from an API (an application programming interface, a way for one program to ask another for data) |
+| the sign-in card | Day 9: a validated form. Day 24: real sign-in with sessions |
+| the staff order board (the scroll bug) | Day 10: a drag-and-drop barista board. Day 15: live order status. Day 22: the staff console |
+| the leftover `old.css` | Day 4: moved into a cascade layer, the clean fix |
+
+Keep your finished folder tidy, because tomorrow's work starts from it.
 
 ---
 
@@ -1528,6 +1562,9 @@ The first is 10 px top and bottom, and 20 px left and right. The second centres 
 **14. Why do the headings take the page's colour and font from `body`, but a button does not take its font?**
 Text properties such as `color`, `font-family` and `line-height` inherit from parent to child. Form controls such as buttons have their own default font, so they need `font: inherit`. Box properties such as `border` and `margin` never inherit.
 
+**15. `pages/menu.html` must use `style.css`, which sits one folder up. What do you write, and why?**
+`<link rel="stylesheet" href="../style.css">`. A relative path is written from the page that uses the file, and `..` means "the folder above". From `index.html`, next to `style.css`, the path is just `style.css`.
+
 ## The two classic mistakes
 
 - **`height: 100vh` on mobile.** It is taller than the visible area. Use `100dvh`, with `100vh` only as a fallback.
@@ -1561,6 +1598,7 @@ Every term this lesson introduced, in alphabetical order.
 
 - **AA** (the usual middle level of WCAG conformance): the level most laws and standards require. First met in 1.3.
 - **AI** (artificial intelligence): software that does tasks that normally need human judgement. First met in 5.2.
+- **API** (application programming interface): a way for one program to ask another program for data. First met in the platform section.
 - **CSS** (Cascading Style Sheets): the language that says how HTML looks and is laid out. First met in the opening.
 - **DevTools** (developer tools): the inspection tools built into Chrome and Edge. First met in the opening.
 - **DOM** (Document Object Model): the tree of elements the browser builds from your HTML. First met in 0.1.
@@ -1583,6 +1621,7 @@ Other words, in plain terms:
 - **class** and **id**: a group name many elements can share; a unique name for one element.
 - **rule**: a selector followed by declarations in curly braces.
 - **shorthand**: one property that sets several things, such as `margin: 10px 20px`.
+- **relative path**: a file location written from the page that uses it, such as `style.css` or `../style.css` (`..` means the folder above).
 - **selector list**: several selectors separated by commas, sharing one rule.
 - **browser default styles**: the look the browser gives a page before any of your CSS.
 - **cascade**: the process the browser uses to pick one rule when several disagree.

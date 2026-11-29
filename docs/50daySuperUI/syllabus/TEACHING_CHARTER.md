@@ -38,6 +38,8 @@
 
 **R11. Every number printed in a lesson was measured on the files the learner has.** If a Try it quotes a width or a count, it was measured on the learner's own starter files, at the sizes named. Numbers that depend on the learner's font or machine are not printed; say what to look for instead. Starter files named in the lesson exist in the learner's folder.
 
+**R12. Every day is a step on one product (the north star).** The course builds one platform, the Corner Cup Platform, described in `NORTH_STAR.md` and mapped day by day in `PROJECT_SPINE.md`. Before writing a day: read both files and `PLATFORM_LEDGER.md`, and read the previous day's finished work. Every lesson ends with a section called 'Where this fits in the Corner Cup platform' that says what the platform can do now that it could not do yesterday, and a line is added to the ledger. The day's lab is the increment: only its scenario changes to fit the product, never the skill taught. If a lab genuinely cannot fit, say so in the spine instead of forcing it. Assignments for E, M and H exercises stay as sandbox files but each says where it lands in the platform.
+
 ## 0B. Where the effort goes (added 29 Nov 2026: quality of the material first, testing second)
 
 **Why this section exists.** On Day 1 the author spent a large share of the time building test harnesses, a practice lab and validators for code that was simple enough to check by reading, and a smaller share on research, examples and applications. The learner's value comes from the material, not from how much of it was machine-tested. So the effort is now spent deliberately.

@@ -186,9 +186,9 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
     <article class="card"><h3>Espresso</h3><p>Short and strong.</p><button class="order">Order</button></article>
     <article class="card"><h3>Flat white</h3><p>Velvety milk over a double shot, finished with a small wobble for a leaf shape.</p><button class="order">Order</button></article>
     <article class="card"><h3>Cinnamon Oat Flat White with Salted Caramel and Extra Shot</h3><p>Our sweetest drink.</p><button class="order">Order</button></article>
-    <article class="card"><h3>Cortado</h3><p>Equal parts espresso and warm milk.</p><button class="order">Order</button></article>
-    <article class="card"><h3>Iced latte</h3><p>Cold milk, ice and a double shot. Refreshing on a warm afternoon, and easy to take with you if you are in a hurry.</p><button class="order">Order</button></article>
-    <article class="card"><h3>Hot chocolate</h3><p>Rich and thick.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Cappuccino</h3><p>Espresso with steamed milk and a thick layer of foam.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Iced coffee</h3><p>Cold coffee over ice. Refreshing on a warm afternoon, and easy to take with you if you are in a hurry.</p><button class="order">Order</button></article>
+    <article class="card"><h3>Mocha</h3><p>Espresso, chocolate and steamed milk.</p><button class="order">Order</button></article>
   </section>
 </body>
 </html>
