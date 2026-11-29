@@ -32,6 +32,12 @@
 
 **R8. Checked before delivery.** `python3 lesson_lint.py LESSON.md` must pass, and the author re-reads the openers and closers as a story. The learner's feedback after each day is the final test, and any new class of complaint becomes a new rule here.
 
+**R9. Every concept section is complete (added after the Day 2 review).** Each numbered section has the parts of template A1: a definition with an everyday comparison, an 'In real life' example, a hands-on 'Try it' the learner can do on files they have, a 'Watch out', 'Where it is used', an 'Interview angle', and at least one code example or diagram. 'When not to use it' is added for every core topic. The linter enforces this, because the first Day 2 draft passed the linter with one snippet per topic and only four hands-on steps in seventeen sections.
+
+**R10. Foundations come first.** A day that introduces a new language or tool begins with a Part that teaches what it is, how it connects to what the learner already knows, the basic vocabulary, a catalogue of the main properties or commands, how mistakes behave, and one complete example built step by step with before and after. For CSS that meant: HTML elements, attributes, `div` and `span`, block and inline, `class` and `id`; what CSS is and how a selector connects it to the tree; a property catalogue; and a first styled page. Never assume the previous day covered it: check the previous lesson's text, not the syllabus's intentions.
+
+**R11. Every number printed in a lesson was measured on the files the learner has.** If a Try it quotes a width or a count, it was measured on the learner's own starter files, at the sizes named. Numbers that depend on the learner's font or machine are not printed; say what to look for instead. Starter files named in the lesson exist in the learner's folder.
+
 ## 0B. Where the effort goes (added 29 Nov 2026: quality of the material first, testing second)
 
 **Why this section exists.** On Day 1 the author spent a large share of the time building test harnesses, a practice lab and validators for code that was simple enough to check by reading, and a smaller share on research, examples and applications. The learner's value comes from the material, not from how much of it was machine-tested. So the effort is now spent deliberately.
@@ -60,6 +66,8 @@
 **B7. The applied part gets the most care.** For every concept the lesson answers: where is this used in real systems (name real products, frameworks or projects where possible), why was it designed this way, what breaks without it, what a professional does differently from a beginner, and what an interviewer might ask. Exercises are realistic situations, not drills (see section 9).
 
 **B8. Free the time on purpose.** Time saved by not testing small code is **spent on** more research, more and better examples, more realistic exercises and solutions, and a deeper applied section, not on more checking.
+
+**B9. Re-read the live file before editing it.** A file on the learner's drive can change while the author works (another session, the learner, a sync). Before any edit batch, copy the file again and compare it with the last copy. During Day 2 the lesson grew from 11,402 to 19,817 words under the author, and the edits that followed created duplicates in 14 sections that had to be merged by hand. Edit from the current text, never from a remembered one.
 
 ## 0. What changed, and why
 v2 gave every topic the same skeleton: the same headings, the same beats, and a C/W/A table as the structure. That tells you *what is covered*. It does not tell you *how to explain it, in what order, and in what form*, and that is what decides whether you understand. A request's journey across the internet, a CSS layout, a JavaScript closure, Express middleware and React rendering are different kinds of knowledge, so they cannot be taught with one shape.

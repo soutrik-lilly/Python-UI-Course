@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lesson_lint.py v4 - checks a learner-facing LESSON.md against the READER RULES in TEACHING_CHARTER.md section 0A.
+"""lesson_lint.py v5 - checks a learner-facing LESSON.md against the READER RULES in TEACHING_CHARTER.md section 0A.
 Python 3 standard library only.   Usage:  python3 lesson_lint.py LESSON.md
 Exit code 0 = every rule passes, 1 = at least one failed.
 
@@ -13,6 +13,9 @@ What it checks (each one is a problem the Day 1 review found, measured):
   R5  every Part has at least one diagram
   R6  nothing to install; every .py file the lesson names is printed in full in the lesson
   R7  plain, short sentences (average at most 22 words) and paragraphs of at most 4 sentences
+  R9  every numbered concept section has the parts of Charter template A1: a hands-on step ('**Try it', or '**Step 1' for a guided build),
+      '**Watch out:**', '**Where it is used:**', '**Interview angle:**', and at least one code example or diagram
+      (added after the Day 2 review found sections with one snippet and no hands-on step)
 It cannot judge whether an explanation is clear or an example is good. That is the author's re-read and the learner's feedback.
 """
 import re, sys
@@ -68,6 +71,19 @@ def main(path):
         if "**In real life:**" not in secs[i + 1]: no_ex.append(secs[i][:50])
     if not any(re.match(r"## \d+\.\d+ ", s) for s in secs[1::2]): fails.append("R3 no numbered concept sections (## 1.1 ...) found")
     if no_ex: fails.append(f"R3 {len(no_ex)} concept section(s) without '**In real life:**': {no_ex}")
+
+    # ---------------- R9 template parts in every numbered concept section
+    incomplete = []
+    for i in range(1, len(secs), 2):
+        body = secs[i + 1].split("\n---")[0]
+        miss = []
+        if "**Try it" not in body and not re.search(r"\*\*Step 1", body): miss.append("hands-on step")
+        if "**Watch out:**" not in body: miss.append("Watch out")
+        if "**Where it is used:**" not in body and "is used in real life" not in body: miss.append("Where it is used")
+        if "**Interview angle:**" not in body: miss.append("Interview angle")
+        if body.count("```") < 2: miss.append("code example or diagram")
+        if miss: incomplete.append(f"{secs[i][3:40]}: {', '.join(miss)}")
+    if incomplete: fails.append(f"R9 {len(incomplete)} concept section(s) missing template parts: {incomplete}")
 
     # ---------------- R4 story
     ch = re.search(r"^\*\*Characters:\*\*\s*(.+)$", L, re.M)

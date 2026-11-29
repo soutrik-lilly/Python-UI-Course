@@ -55,6 +55,7 @@ Every term the course has introduced, with its full form and a plain meaning. Ea
 | **AI** | artificial intelligence | software that does tasks that normally need human judgement | 5.2 |
 | **CSS** | Cascading Style Sheets | the language that says how HTML looks and is laid out | opening |
 | **DevTools** | developer tools | the inspection tools built into Chrome and Edge | opening |
+| **DOM** | Document Object Model | the tree of elements the browser builds from your HTML | 0.1 |
 | **HSL** | hue, saturation, lightness | a way to write a colour as an angle, a vividness and a lightness | 1.3 |
 | **HTML** | HyperText Markup Language | the text that says what is on a page | opening |
 | **MDN** | Mozilla Developer Network | a free reference for web technologies | 1.2 |

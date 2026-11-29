@@ -2,11 +2,55 @@
 
 > **Terms in this file** (CSS, UI, DevTools and so on) are explained in the **Glossary at the end of `LESSON.md`**. Look them up there if you are unsure.
 
-Five exercises, easy to hard. Do **E1, M1 and H1** in the lab (about 70 minutes): each one is a layout you build in the lab, so there is no separate extra work. **E2 and M2** are extra practice, and they are also what an interviewer asks about, so keep them.
+Six exercises, easy to hard. **E0** is the warm-up that checks Part 0 (the basics). Do **E0, E1, M1 and H1** in the lab: each one is a layout or a skill you use in the lab, so there is no separate extra work. **E2 and M2** are extra practice, and they are also what an interviewer asks about, so keep them.
 
 How to work: save each starter as a file and open it in Chrome. Try it yourself first. If you are stuck, read **one hint at a time**. When you think you are done, check yourself by **resizing the window** (DevTools device toolbar, Cmd+Shift+M, at 360 and 1440 pixels wide) and then compare with `SOLUTIONS.md`. Then do the **extra challenge**, and say your answer aloud in about a minute.
 
 You install nothing. Each starter is one HTML file with its CSS inside a `<style>` block, so you can test it by opening the file directly.
+
+---
+
+## E0 - Coffee of the day: a first page from nothing (15 minutes)
+
+**The situation.** Dev wants a tiny page for the counter tablet that shows today's special. You will write it from nothing, in two files: `e0.html` and `e0.css`. There is no starter code and there are no steps. This checks that the basics from Part 0 have landed.
+
+**What to do.**
+
+*The HTML (use exactly these elements, classes and ids so the checks below work):*
+1. The page skeleton from Day 1: `<!doctype html>`, `<html lang="en">`, a `<head>` with `meta charset`, a `meta viewport`, a `<title>`, and a `<link>` to `e0.css`.
+2. In the `<body>`: one `<main>` containing one `<article>` with `class="special"` and `id="special"`.
+3. Inside the article, in this order: an `<h1>` saying "Coffee of the day"; a `<p>` with the text "From " and then a `<span>` with `class="origin"` holding "Ethiopia Yirgacheffe"; a `<p class="notes">` saying "Blueberry, jasmine and a clean, tea-like finish."; a `<p class="price">` with the text "Only " and then a `<span>` with `class="amount"` holding "4.20"; and a `<button class="btn" type="button">` saying "Order".
+
+*The CSS (in `e0.css`; no inline styles, no `!important`, and no id selectors):*
+1. Every element: `box-sizing: border-box`.
+2. `body`: no margin, the device's sans-serif font, line height 1.5, text colour `#2b1d12`, background `#fff8ee`.
+3. `main`: `2rem` of padding above and below, `1rem` at the sides.
+4. `.special`: at most `24rem` wide and **centred horizontally**, `1.5rem` padding, a 1 px border `#d9c9b6`, 12 px rounded corners, a white background, and a soft shadow.
+5. `h1`: colour `#6b3f1d`, line height 1.2.
+6. `.origin`: bold. `.amount`: bold and `1.5rem`.
+7. `.btn`: background `#6b3f1d`, white text, no border, 8 px radius, padding `0.6rem 1rem`, a pointer cursor, the same font as the page, and a darker `#4f2d12` on hover.
+
+**How you know you are right.**
+- In the DevTools **Elements** tab the tree reads: `main` contains `article.special#special`, which contains `h1`, `p` (with `span.origin`), `p.notes`, `p.price` (with `span.amount`) and `button.btn`.
+- At 1200 px wide the card is exactly 384 px wide (24 rem) and centred: the gap on its left equals the gap on its right.
+- At 320 px wide the card fits, with a gap on each side and no sideways scroll.
+- In the colour picker, the text on white and the button text on brown both show a contrast ratio of 4.5 or more.
+- Press Tab: the button shows a visible focus ring.
+
+**Hints.**
+1. Write the HTML first and open it with no CSS. It should already be readable.
+2. Select the card with `.special`, not `#special`. Why? (Think about what you would do with a second card.)
+3. A block with a `max-width` and `margin: 0 auto` centres itself.
+4. A button does not inherit the page font on its own. One declaration fixes it.
+
+**Questions an interviewer might ask next:**
+- What is the difference between a `div` and a `span`? Where on this page did you use a `span`, and why did the page not need a `div`?
+- What is the difference between `class` and `id`? Why did you select `.special`?
+- What does `margin: 0 auto` need in order to centre a box?
+- What inherited from `body` on this page, and what did not?
+- What happens to this page if `e0.css` fails to load?
+
+**Extra challenge.** Add a second `<article class="special">` with a different drink. What changed automatically, and what would have broken if you had used `#special` in the CSS? Then add a currency sign before the amount with `.amount::before`, and say why that sign is only decoration.
 
 ---
 

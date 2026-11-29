@@ -143,7 +143,7 @@ Use a meaningful element first (`header`, `nav`, `main`, `section`, `article`, `
 |---|---|---|---|
 | starts on a new line? | yes | no, it flows in a line of text | no |
 | width | the full width of its parent | only as wide as its content | as you set it |
-| accepts `width` and `height`? | yes | **no** (a `span` given 300 px by 80 px stayed 29 by 17) | yes (it became 300 by 80) |
+| accepts `width` and `height`? | yes | **no** (a `span` given 300 px by 80 px stayed only as big as its text) | yes (it became 300 by 80) |
 | examples | `div`, `p`, `h1`, `section`, `article`, `header`, `nav`, `main`, `footer` | `a`, `span` | `button` |
 
 (`li` is a variant called `list-item`: a block that also draws a bullet.)
@@ -226,7 +226,7 @@ Here is what the browser does with the two files:
 
 When you save the CSS and reload, the browser repeats these steps.
 
-**In real life:** Priya wants a Christmas look for December. All the styling is in `style.css`, so you write `christmas.css`, change one `href`, and the same HTML looks different. The other direction matters too. If `style.css` fails to load (a wrong path gives a `404`, from Day 1), the page still reads: the headings, links and buttons all still work, only plainer. That is the payoff for the meaningful HTML of Day 1.
+**In real life:** Priya wants a Christmas look for December. All the styling is in `style.css`, so you write `christmas.css`, change one `href`, and the same HTML looks different. The other direction matters too. If `style.css` fails to load (a wrong path gives a `404`, from Day 1), the page still reads: the headings, links and buttons all still work, only plainer. That is the benefit of the meaningful HTML from Day 1.
 
 **Try it.**
 1. Open `start/style.css` (it is empty). Add `h1 { color: brown; }`, save, and reload `index.html`. The heading changes colour.
@@ -300,6 +300,14 @@ There are hundreds of properties, but a small group does most of the work. Here 
 - A property name or value that does not exist is skipped (`colour: red`).
 - A **missing semicolon** joins two declarations into one broken one. Measured: `color: red background: yellow;` lost both the colour and the background, while the next declaration survived.
 - A number needs a unit, except zero. In a page that starts with `<!doctype html>`, `margin: 10` is ignored (measured: 0 px) and `margin: 10px` works. Without that first line, the browser falls into an old "quirks mode" that tolerates `margin: 10`, which is one more reason Day 1's skeleton begins with it.
+
+Here are the three classic mistakes, with what Chrome did with each (measured):
+
+```css
+.a { colour: red; background: yellow; }   /* typo: colour is ignored, background still applies */
+.b { color: red background: yellow; font-weight: 700; }   /* missing semicolon: the first line is lost, font-weight survives */
+.c { margin: 10; }   /* no unit: ignored, so the margin stays 0 (with <!doctype html>) */
+```
 
 **In real life:** A new teammate adds `margin: 10` and nothing moves. With the `doctype` line in place, the browser ignores it, so the Styles pane shows the declaration as invalid, and the fix is `10px`. The same tool, the Styles pane, also shows declarations that were overridden or that do not apply, which is how you separate "my typo" from "another rule won".
 
@@ -415,6 +423,16 @@ In Part 0 you wrote rules and attached them. Now we need the tool that answers o
 
 The **Computed** tab lists the *final* value of every property. Tick **Show All** to include the values the element inherited. The Styles pane also has a **box model diagram** (2.1), and a `:hov` button that forces `:hover` and other states on, so you can style a hover without holding the mouse still. Edit a value by double-clicking it. Changes last only until you reload, so copy the good ones into `style.css`.
 
+Here is what the Styles pane shows for the blue "Place order" button after Part 0 (the file names and line numbers will differ on your machine):
+
+```
+   element.style { }                          <-- inline styles on this one element (none here)
+   #checkout .btn          old.css:2          <-- background: blue;       (the winner)
+   .order                  style.css:24       <-- background: #6b3f1d;   (crossed out: it lost)
+   .btn                    style.css:20       <-- font, cursor, border, padding ...
+   button                  user agent stylesheet   <-- the browser's own defaults
+```
+
 **In real life:** Corner Cup's old designer pasted `style="background: blue"` straight onto one button. In the Styles pane it shows at the very top under `element.style`, so you find the culprit in seconds, instead of hunting through three stylesheets. The same technique is the first move for every problem in this lesson: look, do not guess.
 
 **Try it.** On your page, right-click the blue "Place order" button and choose **Inspect**. In the Styles pane, find the rule from `old.css` that sets `background: blue`. Find your `.order` rule from `style.css` and see the line through its `background`. Hover each selector and read the tooltip. Do not fix it yet: 1.2 explains why it loses.
@@ -501,8 +519,6 @@ The tempting fourth fix is `!important`, and it is a trap: the next person needs
 
 **When not to use it:** do not raise specificity just to win a fight: no ids in selectors, no long chains, no `!important`. And do not count on inheritance for box properties such as `margin` or `border`; set those on the element that needs them.
 
-**Try it.** Put the blue-button example in a page. In DevTools click the button and find the crossed-out `background: brown`. Then change your selector to `#checkout .btn` and watch it win.
-
 **Try it.** Predict first, then check. For each selector, write the three numbers (ids, classes, types) on paper before you look at the answer:
 
 | Selector | Answer (ids, classes, types) |
@@ -574,15 +590,12 @@ Another day, you grey out the sold-out menu card with `opacity: 0.5`. It also fa
 
 **Interview angle:** "What is the difference between `opacity: 0.5` and `rgb(0 0 0 / 0.5)`?" (Opacity fades the whole element and its children; the colour fades only itself.) "What contrast does normal text need?" (4.5 : 1 at level AA.)
 
-**Try it.** Type `#999999` on white and `#767676` on white into a contrast checker, such as the one on the WebAIM site, and compare the results with the table above.
-
 **Try it.**
 1. At the top of `style.css`, add `:root { --brand: #6b3f1d; }`. Change the `.order` rule to `background: var(--brand);` and the headings rule to `color: var(--brand);`.
 2. Now change the one value of `--brand` to `#2f6b3a` and reload. Every brand-coloured thing turns green at once. Change it back.
 3. In DevTools, click a `.order` button. In the Styles pane, click the small colour square next to `color: #fff`. The colour picker shows a **contrast ratio** against the background (the Chrome documentation says it appears only for `color` values). Check that it reads 4.5 or more.
 4. Give a card `opacity: 0.5` in the Styles pane, and watch the text *and* the button inside it fade together. Remove it.
-
-**Interview angle:** "What is the difference between `opacity: 0.5` and a colour like `rgb(0 0 0 / 0.5)`?" (Opacity fades the whole element and everything inside it. A transparent colour fades only that one colour.) "How would you build a dark mode?" (Redefine the custom properties under a different selector.) "What contrast do you need for body text?" (4.5 : 1.)
+5. Type `#999999` on white and `#767676` on white into a contrast checker, such as the one on the WebAIM site, and compare the results with the table in this section.
 
 ## 1.4 Pseudo-classes and pseudo-elements (working knowledge)
 
@@ -682,9 +695,7 @@ A second, smaller case: your heading has `margin-bottom: 24px` and the paragraph
 
 **When not to use it:** do not give a box a fixed `height` if its text can grow, because the text will spill out of the bottom. Do not use `inline-block` to lay out a whole page. Do not fake spacing with empty elements or repeated margins when `padding` or `gap` says what you mean.
 
-**Interview angle:** "What does `box-sizing: border-box` change?" (The width then includes the padding and border.) "When do margins collapse, and when do they not?" (Vertical margins of adjacent blocks collapse, and so can a parent's with its first or last child. Flex items, grid items, floats and absolutely positioned boxes never collapse.)
-
-**Try it.** In DevTools click a card and open the **Computed** tab: it draws the box model with real numbers. In the Styles pane, untick `box-sizing: border-box` and watch the card's width change from 340 to 374.
+**Interview angle:** "What does `box-sizing: border-box` change?" (The width then includes the padding and border.) "When do margins collapse, and when do they not?" (Vertical margins of adjacent blocks collapse, and so can a parent's with its first or last child. Flex items, grid items, floats and absolutely positioned boxes never collapse.) "Block, inline and inline-block?" (See 0.1.)
 
 **Try it.**
 1. In `style.css`, comment out the first rule from Part 0, Step 2 (put `/*` before it and `*/` after it). Then add `.card { width: 340px; }` at the end.
@@ -692,8 +703,6 @@ A second, smaller case: your heading has `margin-bottom: 24px` and the paragraph
 3. Drag the window down to 360 px. The card pokes out past the right edge, and the page scrolls sideways.
 4. Put the reset back. The card is now 340 px, and fits.
 5. On `nav li`, switch `display` between `inline-block`, `block` and `inline`, and watch how the links react.
-
-**Interview angle:** "What does `box-sizing: border-box` change?" (`width` includes padding and border.) "When do margins collapse, and when not?" (Vertical margins of block siblings, parent and first or last child, and empty blocks; never for floats, absolutely positioned elements, or flex and grid items.) "Block, inline and inline-block?" (See 0.1.)
 
 ## 2.2 Units
 
@@ -732,16 +741,10 @@ Separately, a card with a fixed `width: 340px` breaks on a 320 px phone. Using `
 
 **When not to use it:** do not use `vh` for a full-height layout on a phone. Do not use `px` for text if you want it to follow the user's chosen text size. Do not use `em` for font sizes in nested elements, because the sizes multiply.
 
-**Interview angle:** "`vh` or `dvh` on a phone?" (`dvh`.) "`rem` or `em`?" (`rem` is relative to the root, so it is predictable. `em` is relative to the element's own font size, so it suits padding that should grow with its text.)
-
-**Try it.** Give a paragraph `max-width: 65ch` and drag the window wider and narrower. The lines stay a comfortable length.
-
 **Try it.**
 1. Add `html { font-size: 20px; }` to `style.css`. Everything sized in `rem` grows: a card's padding of `1rem` becomes 20 px (measured). Remove the rule.
 2. Add `.hero p { max-width: 65ch; }` and resize the window. The paragraph keeps a readable line length instead of stretching across a wide screen.
 3. Compare `.hero { height: 100vh; }` with `.hero { height: 100dvh; }` using the DevTools device toolbar on a phone preset. (`dvh` matters on a real phone, where the address bar moves; on a desktop they match.)
-
-**Where it is used:** `rem` for font sizes and spacing in design systems, so they respect the user's text-size setting; `dvh` for full-height app shells and splash screens on phones; `ch` for the line length of articles; `%` and `max-width: 100%` for images and cards.
 
 **Interview angle:** "`rem` versus `em` versus `px`?" (Root-relative, element-relative, and fixed.) "`vh` versus `dvh`?" (`vh` ignores the moving browser toolbars on a phone; `dvh` follows them.) "Why not size everything in `px`?" (It does not scale with the user's chosen text size, and breaks at small widths.)
 
@@ -781,20 +784,14 @@ The `-webkit-line-clamp` form works in all current browsers despite its prefix. 
 
 **Watch out:** an ellipsis on text inside a flex or grid item may need `min-width: 0` on that item too (see 3.2).
 
-**Where it is used:** every page's body text and headings. App interfaces often use `system-ui` so nothing has to download, design systems define a type scale, and ellipsis rules appear in lists, tables and cards.
+**Where it is used:** every page's body text and headings. App interfaces often use `system-ui` so nothing has to download, design systems define a type scale, and ellipsis rules appear in lists, tables and cards. Also: product titles in listings and tables, notification lines, and card blurbs clamped to two or three lines in shops and news lists.
 
 **When not to use it:** do not clip text with an ellipsis when people need all of it, such as an address or an allergy warning. Do not give body text a `line-height` with units. Do not mix many font families.
-
-**Interview angle:** "Why a unitless `line-height`?" (A plain number is multiplied by each element's own font size, so it scales. A fixed length is inherited as that fixed value, so a bigger child ends up with cramped lines.)
-
-**Try it.** On `menu.html` change the body's `line-height` from `1` to `1.5` and compare how easy a long paragraph is to read.
 
 **Try it.**
 1. Set `body { font-family: Georgia, serif; }` and see the whole page change typeface, then set it back to `system-ui, sans-serif`.
 2. Change the body `line-height` from `1.5` to `1` and read a paragraph. Then try `2`. Pick the value that reads best (usually 1.4 to 1.6).
 3. Make the cards narrow with `.card { max-width: 14rem; }`, then add `.card h3 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }`. The long drink name is cut off with an ellipsis (measured: clipped). Remove the `max-width` afterwards.
-
-**Where it is used:** product titles in listings and tables, notification lines, and card blurbs clamped to two or three lines in shops and news lists.
 
 **Interview angle:** "How do you truncate text with an ellipsis, and why does it take three properties?" (`overflow: hidden` to clip, `white-space: nowrap` to stop wrapping, `text-overflow: ellipsis` to draw the dots.) "Why a unitless `line-height`?" (A plain number is inherited as a ratio, so each child works from its own font size.)
 
@@ -913,8 +910,6 @@ Ahmad Shadeed, a well-known CSS author, uses exactly this input-plus-button patt
 
 **When not to use it:** do not use Flexbox to build a whole page of columns whose rows must line up. That is Grid's job (Part 4).
 
-**Interview angle:** "How does `justify-content` differ from `align-items`?" (The first places items along the main axis, the second across the cross axis.) "What happens when you change `flex-direction`?" (The two axes swap, so the same properties now work in the other direction.)
-
 **Interview angle:** "What is the difference between `justify-content` and `align-items`?" (The first places items along the main axis, the second across it.) "Why is `gap` better than margins between items?" (It adds space only *between* items, so there is no extra space at the ends and no special case for the last one.) "What changes when you set `flex-direction: column`?" (The main and cross axes swap, so `justify-content` now works vertically.)
 
 ## 3.2 Centring, and the `min-width: 0` trap
@@ -966,8 +961,6 @@ The same trap shows up in a column as `min-height: 0`, and you will meet it in P
 
 **When not to use it:** do not centre long paragraphs with `text-align: center`, because they are hard to read. Do not add `min-width: 0` to every flex item "just in case", since that can hide a real overflow problem. Do not clip text that people must read in full.
 
-**Try it.** Build the `.order-row` with a long no-wrap title and a Done button. Remove `min-width: 0` and `overflow: hidden` one at a time and watch what happens to the button.
-
 **Try it.**
 1. Centre the hero. Add `.hero { display: flex; flex-direction: column; align-items: center; text-align: center; }`. Change `align-items` to `flex-start`, then `flex-end`, and watch where the heading, text and button go.
 2. See the trap yourself. Save this as `trap.html` and open it:
@@ -997,9 +990,7 @@ The same trap shows up in a column as `min-height: 0`, and you will meet it in P
 </html>
 ```
 
-In row A the title will not shrink, so it grows to about 515 px and pushes the **Done** button out of the 320 px row. In row B it shrinks, but the text spills over the button. In row C it shrinks and shows an ellipsis. (We measured these results in Chrome.)
-
-**Where it is used:** rows with a name and an action (orders, files, messages, table rows), and any text next to a fixed-size button or icon.
+In row A the title will not shrink, so it grows wider than the whole row and pushes the **Done** button out of the 320 px row. (For this string it measured 466 px on our test machine; your number depends on your font.) In row B it shrinks, but the text spills over the button. In row C it shrinks and shows an ellipsis. (We measured these results in Chrome.)
 
 **What we know now:** The header wraps neatly because it is a flex container with `flex-wrap`, `gap` and an auto margin. We also know why a flex item can refuse to shrink and how to allow it. Flexbox handles one line at a time.
 
@@ -1069,19 +1060,13 @@ Like Part 3, this part will run longer than its plan budget.
 
 **When not to use it:** do not use Grid for a single row of buttons or a small toolbar, because Flexbox is shorter and adapts to its content. Do not build a grid just to space two items.
 
-**Interview angle:** "What does `fr` mean?" (A share of the leftover space.) "What is the difference between `1fr` and `minmax(0, 1fr)`?" (`1fr` will not go below its content size; `minmax(0, 1fr)` will.)
-
-**Try it.** Make a container with `grid-template-columns: repeat(3, 1fr)` and six boxes. Then give one box `grid-column: 1 / -1` and watch it span the whole row.
+**Interview angle:** "What does `fr` mean?" (A share of the leftover space.) "What is the difference between `1fr` and `minmax(0, 1fr)`?" (`1fr` will not go below its content size; `minmax(0, 1fr)` will.) "What is `grid-template-areas` good for?" (Drawing a page layout as named regions, almost like a picture.) "How do you make one item span several columns?" (`grid-column: span 2`, or `1 / -1` for all of them.)
 
 **Try it.**
-1. Turn the gallery into a three-column grid: `.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }`. At a 1000 px window the columns are about 317 px each (measured).
-2. Make the first card span the whole row: `.card:first-child { grid-column: 1 / -1; }`. It becomes 984 px wide (measured).
-3. Change the columns to `200px 1fr 2fr` and watch the widths: a fixed first column, then a third and two thirds of the rest.
+1. Turn the gallery into a three-column grid: `.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }`. At a 1000 px window the columns are about 299 px each (measured on your styled page: 928 px of content, minus two 16 px gaps, divided by three).
+2. Make the first card span the whole row: `.card:first-child { grid-column: 1 / -1; }`. It becomes 928 px wide, the full width of the gallery (measured).
+3. Change the columns to `200px 1fr 2fr` and watch the widths: a fixed first column, then a third and two thirds of the rest (measured at 1000 px: 200, 232 and 464 px).
 4. In the Elements tab, find the small **grid** badge next to `div.cards`. Click it, and DevTools overlays the grid lines on the page.
-
-**Where it is used:** whole-page shells, dashboards of tiles, photo galleries, pricing tables whose rows must line up, and forms with labels and fields in two aligned columns.
-
-**Interview angle:** "What is `fr`?" (A fraction of the leftover space in the grid.) "What is `grid-template-areas` good for?" (Drawing a page layout as named regions, almost like a picture.) "How do you make one item span several columns?" (`grid-column: span 2`, or `1 / -1` for all of them.)
 
 ## 4.2 Responsive galleries with `auto-fit` and `minmax`
 
@@ -1132,16 +1117,12 @@ Second, a column that must be at least 220 px breaks on a 200 px screen. A safe 
 
 **When not to use it:** do not use it when the columns must follow an exact design grid, or when cards need very different sizes (place those items explicitly instead). If you need exactly three columns at a certain width, write `repeat(3, 1fr)`.
 
-**Try it.** In exercise M1, change `auto-fit` to `auto-fill`, delete four of the cards, and compare the two. Predict what you will see first.
-
 **Try it.**
-1. Replace the gallery rule with `.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }`. Drag the window from 1200 px down to 360 px and watch the columns change from five to one. (Add `.card { margin-bottom: 0; }` if the cards sit too far apart.)
+1. Replace the gallery rule with `.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }`. Drag the window from 1200 px down to 360 px and watch the columns change from four (measured at 1000 and 1200 px) to two (at 700 px) to one (at 360 px). (Add `.card { margin-bottom: 0; }` if the cards sit too far apart.)
 2. Make the cards equal in height with aligned buttons: `.card { display: flex; flex-direction: column; }` and `.card .order { margin-top: auto; }`.
-3. Delete four of the six cards in `index.html` and *predict* what `auto-fit` will do. Then change `auto-fit` to `auto-fill` and compare. (We measured two cards stretching to 576 px with `auto-fit`, and staying 221 px with `auto-fill`.)
+3. Delete four of the six cards in `index.html` and *predict* what `auto-fit` will do. Then change `auto-fit` to `auto-fill` and compare. (On your styled page at 1000 px we measured the two cards stretching to 456 px each with `auto-fit`, and staying 220 px each with `auto-fill`.)
 
 **Watch out:** a column minimum bigger than the screen overflows it. `minmax(300px, 1fr)` on a 280 px phone is too wide, so write `minmax(min(300px, 100%), 1fr)`.
-
-**Where it is used:** product listings, photo galleries and dashboards of tiles, anywhere the number of columns should follow the screen.
 
 **What we know now:** The menu now works on every width because Grid builds the columns from a minimum card size, and `auto-fit` shares out the rest. We have two layout tools, each with a clear job.
 
@@ -1213,13 +1194,9 @@ Here is how Corner Cup's regions come out:
 
 **Interview angle:** "Flexbox or Grid for a nav bar, a gallery and a page shell?" (Flexbox, Grid, Grid, with Flexbox inside the shell's components.) "How would you justify the choice to a teammate?" (Name the axes: one axis that adapts to its content is Flexbox, and two axes that must line up is Grid.)
 
-**Try it.** Cover the "Tool" column of the table above. Decide each region for yourself, say why, then uncover it and compare.
-
-**Try it.** On paper, list five regions of the Corner Cup page: the header's links, the hero, the menu gallery, the inside of one card, and the footer. For each, write the tool you would use and one reason, using the table above. Then build the header with Flexbox and the gallery with Grid, and compare with your table.
+**Try it.** On paper, list five regions of the Corner Cup page: the header's links, the hero, the menu gallery, the inside of one card, and the footer. For each, write the tool you would use and one reason, using the table above. Then build the header with Flexbox and the gallery with Grid, and compare with your table. Then cover the **Tool** column of the decision table above, decide each region yourself, say why, and uncover it to compare.
 
 **Watch out:** do not force one tool onto the whole page. Nesting is normal: Grid for the page, Flexbox inside each component. Do not use Grid for a single row of buttons, and do not fake columns with wrapping Flexbox.
-
-**Interview angle:** "Flexbox or Grid for a navigation bar? For a dashboard? For the inside of a card?" (Flexbox, Grid, Flexbox.) "How do you decide in one sentence?" (One axis, Flexbox; rows and columns that must line up, Grid.)
 
 ## 5.2 Overflow, scroll containers and the height chain
 
@@ -1280,8 +1257,6 @@ On Corner Cup's board, with 30 orders, Dev scrolled the page and lost the header
 
 **When not to use it:** do not put a scroll area inside another scroll area on a phone if the page itself could simply scroll, because that is awkward to use. Do not use `overflow: hidden` to cover up a layout bug.
 
-**Where it is used:** chat windows (a fixed header, a scrolling message list and a pinned composer), dashboards with a fixed top bar and a scrolling table, mail clients, sidebars with long lists, and modal windows with a scrolling body.
-
 **What we know now:** To pick a layout tool, ask "one axis or two?" and remember to nest Grid for the page and Flexbox for components. For a region to scroll, a height limit must reach it through every ancestor, and each flex or grid item on the way needs `min-height: 0` (or `minmax(0, 1fr)`) so it can shrink. Dev's order list scrolls.
 
 **Next question:** One screenshot is left, and it is about depth instead of size: the sign-in popup appears *behind* the page. Which element sits on top of which, and why does `z-index: 9999` sometimes do nothing?
@@ -1333,10 +1308,6 @@ Raising the number does nothing. The fix is structural: put the popup as a direc
 
 **When not to use it:** do not use `absolute` to lay out a whole page. Do not invent huge `z-index` numbers; keep a small, named scale such as 10, 20 and 30. Do not use `fixed` for something that should simply flow with the page.
 
-**Interview angle:** "Why does `z-index: 9999` do nothing?" (The element is inside a stacking context, and its number only ranks there.) "What does `position: sticky` do?" (It scrolls normally until it reaches an edge, then sticks.)
-
-**Try it.** Build the picture above: a sticky header with `z-index: 10`, and a card containing a popup with `z-index: 9999` that overlaps the header. In Chrome the header covers the popup while the card has `transform: scale(1)` or an `opacity` below 1, and the popup comes to the front when you remove them.
-
 **Try it.**
 1. In `index.html`, add `<span class="badge">New</span>` as the first child of one `article`. Then add:
 
@@ -1348,6 +1319,7 @@ Raising the number does nothing. The fix is structural: put the popup as a direc
 
 2. Scroll the page. The header stays at the top (measured: its top edge stays at 0), and the badge sits 8 px from the card's top and right edges. Without `position: relative` on the card, the badge would be placed against the page instead.
 3. Add `transform: scale(1)` to `.card`, then give the badge a `z-index` of 9999. Notice that a `z-index` still cannot lift it out of its card's stacking context.
+4. Reproduce the popup problem from the picture above. Give the sticky header `z-index: 10`, put a popup with `z-index: 9999` inside a card, and overlap them. While the card has `transform: scale(1)` or an `opacity` below 1, the header covers the popup. Remove either one and the popup comes to the front.
 
 **Interview angle:** "`static`, `relative`, `absolute`, `fixed` and `sticky`?" (See the table above.) "Why does `z-index` sometimes do nothing?" (The element is inside a stacking context, and its `z-index` only ranks within it.) "What creates a stacking context?" (`position` with a `z-index`, `opacity` below 1, `transform`, and `filter`, among others.)
 
@@ -1453,6 +1425,10 @@ Here is each tool in one short snippet. They all ran in Chrome; the notes say wh
 
 What we saw: in the layer test the *later* layer won; the `:has()` rule drew a dashed border on a card containing a `.sold-out` element; in a 600 px container the title grew to 24 px; with `subgrid` the buttons of neighbouring cards sat at the same height; and `margin-inline: auto` centred a box.
 
+**Watch out:** these tools are new enough that an older device may not support them. Priya's old phone is exactly that case, so check the support information for your audience (MDN and web.dev publish it), and design so that a missing feature leaves a plain but working page: a `:has()` rule that fails simply leaves the card looking normal.
+
+**Where it is used:** container queries and `:has()` in component libraries; `subgrid` in card grids where titles and buttons must line up; `@layer` in design systems and when mixing third-party CSS with your own; logical properties on sites that must work in right-to-left languages.
+
 **Try it.**
 1. Add `<span class="sold-out">Sold out</span>` inside one card and add the `:has()` rule. Only that card changes.
 2. Add the container rule and widen and narrow the window past the 40rem line (640 px of gallery width). The card titles change size.
@@ -1478,20 +1454,23 @@ On your wide, tall laptop screen every one of those happened to look fine. On a 
 
 # Hands-on lab (about 2 hours)
 
-Use your Day 1 folder `~/day1/mysite`, personal practice content only, nothing from work. The story continues: Priya wants Corner Cup's real pages styled today. The four layouts you build below are exactly where the exercises land, so you do each exercise **inside** the layout it belongs to, rather than doing two separate jobs.
+Use the starter folder `d2/start` (personal practice content only, nothing from work). The story continues: Priya wants Corner Cup's real page styled today. The four layouts you build below are exactly where the exercises land, so you do each exercise **inside** the layout it belongs to, rather than doing two separate jobs.
 
 ## Setup (about 10 minutes)
-1. Link `style.css` from `index.html` and `menu.html` (1.1). Start your Python server from Day 1: `python3 -m http.server --bind 127.0.0.1 8000` in `~/day1/mysite`.
-2. Add the reset from 2.1 and a body font from 2.3 at the top of `style.css`. Open the pages with DevTools' device toolbar (Cmd+Shift+M) and test at **360 px** and **1440 px** wide.
+1. Keep working in your `style.css` from Part 0. If you did not finish Part 0, Step 4, do Steps 2 to 6 now. Open `start/index.html` by double-clicking it; you do not need a server.
+2. Open the page with DevTools' device toolbar (Cmd+Shift+M) and test at **360 px** and **1440 px** wide.
+
+## Warm-up: exercise E0 (about 15 minutes)
+Do **E0** in `EXERCISES.md`. It checks the basics from Part 0 (elements, attributes, `div` and `span`, `class`, selectors and properties) on a fresh page, with no steps to follow.
 
 ## Layout 1: the nav bar with Flexbox (build, about 15 minutes)
-On your own `index.html`, style the header from Day 1 so the logo, the links and the search sit in one row and wrap on a narrow screen, with the Order link pushed to the right (3.1). Check at 360 px.
+On `index.html`, style the header so the logo, the links and the Order button sit in one row, wrap on a narrow screen, and have the Order button pushed to the right (3.1). Replace the `inline-block` nav rule from Part 0, Step 6 with Flexbox. Check at 360 px.
 
 ## Layout 2: the centred sign-in popup (exercise E1, about 10 minutes)
 Do **E1** in `EXERCISES.md`.
 
 ## Layout 3: the menu card gallery with Grid (exercise M1, about 20 minutes)
-Add the card markup from **M1** to `menu.html` and do the exercise: an `auto-fit` grid of cards with equal heights and Order buttons lined up at the bottom.
+Your `index.html` already has the six cards in `div.cards`, so do **M1** there: an `auto-fit` grid of cards with equal heights and Order buttons lined up at the bottom. (`M1` in `EXERCISES.md` also has the same six cards as a clean sandbox file.)
 
 ## Layout 4: the staff app shell, with the planted bug (exercise H1, about 40 minutes)
 Do **H1**. The starter file contains the bug where the order list will not scroll. Find the broken link in the height chain with DevTools, fix it, then make the shell work on a phone.
@@ -1503,7 +1482,7 @@ Resize each page from 1440 px down to 320 px and back. Press Tab through each pa
 
 ---
 
-# Check yourself (closed book, 15 minutes)
+# Check yourself (closed book, 20 minutes)
 
 Say the answer out loud first, then check.
 
@@ -1530,6 +1509,24 @@ The element is inside a stacking context (made by `transform`, `opacity` below 1
 
 **8. Two margins meet: 24 px below a heading and 16 px above a paragraph. What is the gap?**
 24 px. The vertical margins collapse into the larger one.
+
+**9. What is the difference between a `div` and a `span`?**
+Both are blank containers with no meaning, there to give CSS something to grab. A `div` is a block: it starts a new line and takes the full width. A `span` is inline: it flows inside a line of text and ignores `width` and `height`.
+
+**10. What is the difference between `class` and `id`?**
+Many elements can share a class, and CSS picks them with a dot (`.card`). An id names one element only, and CSS picks it with a hash (`#checkout`). Style with classes. Keep ids for link targets.
+
+**11. How do HTML and CSS connect, and in how many ways can you attach CSS?**
+A selector in a CSS rule points at elements in the HTML tree, and the rule's declarations apply to every element it matches. You attach CSS three ways: an external file with `<link rel="stylesheet" href="style.css">` (the one to use), a `<style>` block, or an inline `style` attribute.
+
+**12. You write `colour: red;` and `margin: 10;`. What happens?**
+Nothing, and no error message. An unknown property is skipped, and a number without a unit is ignored in a page that starts with `<!doctype html>`. The Styles pane in DevTools marks both as invalid.
+
+**13. What does `margin: 10px 20px` mean, and what does `margin: 0 auto` do?**
+The first is 10 px top and bottom, and 20 px left and right. The second centres a block that has a set width, horizontally, by sharing the leftover space equally.
+
+**14. Why do the headings take the page's colour and font from `body`, but a button does not take its font?**
+Text properties such as `color`, `font-family` and `line-height` inherit from parent to child. Form controls such as buttons have their own default font, so they need `font: inherit`. Box properties such as `border` and `margin` never inherit.
 
 ## The two classic mistakes
 
@@ -1566,6 +1563,7 @@ Every term this lesson introduced, in alphabetical order.
 - **AI** (artificial intelligence): software that does tasks that normally need human judgement. First met in 5.2.
 - **CSS** (Cascading Style Sheets): the language that says how HTML looks and is laid out. First met in the opening.
 - **DevTools** (developer tools): the inspection tools built into Chrome and Edge. First met in the opening.
+- **DOM** (Document Object Model): the tree of elements the browser builds from your HTML. First met in 0.1.
 - **HSL** (hue, saturation, lightness): a way to write a colour as an angle, a vividness and a lightness. First met in 1.3.
 - **HTML** (HyperText Markup Language): the text that says what is on a page. First met in the opening.
 - **MDN** (Mozilla Developer Network): a free reference for web technologies. First met in 1.2.
@@ -1577,6 +1575,16 @@ Every term this lesson introduced, in alphabetical order.
 
 Other words, in plain terms:
 
+- **element**: one part of an HTML page: an opening tag, its content, and a closing tag. A **tag** is the `<p>` or `</p>` marker.
+- **attribute**: extra information inside an opening tag, written `name="value"`, such as `href` or `class`.
+- **nesting**, **parent**, **child**, **sibling**, **descendant**: elements inside elements; the outer element, the inner one, two inner ones side by side, and anything inside at any depth.
+- **div** and **span**: a blank block container and a blank inline container.
+- **block**, **inline**, **inline-block**: starts a new line and takes full width; flows inside a line of text; flows in a line but accepts width and height.
+- **class** and **id**: a group name many elements can share; a unique name for one element.
+- **rule**: a selector followed by declarations in curly braces.
+- **shorthand**: one property that sets several things, such as `margin: 10px 20px`.
+- **selector list**: several selectors separated by commas, sharing one rule.
+- **browser default styles**: the look the browser gives a page before any of your CSS.
 - **cascade**: the process the browser uses to pick one rule when several disagree.
 - **specificity**: a score for how precisely a selector points at an element.
 - **selector**: the part of a rule that says which elements it applies to.

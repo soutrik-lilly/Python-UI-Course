@@ -58,3 +58,33 @@ These were all in the first draft. Reading the code had not caught them.
 - The linter checks structure and terms, not clarity. Part 5 (Card 1 plus the height chain) is the densest and most likely to lose a reader.
 - No independent sub-agent audit was possible in this chat. The plan review and the final review were both done by the author; the browser tests were the strongest independent check.
 - The time estimates (for the learner's real pace) have not been measured.
+
+---
+
+# Revision 2 (after the learner's review: 'you are cutting corners; where are the basics?')
+
+## The review was right. What was missing, measured
+- **Day 1 never taught `span`, block versus inline, or `class` and `id` as the handles CSS uses.** Counts in the Day 1 lesson: `<span` 0 mentions, `inline` 0, `class=` 3, `id=` 2. Day 2's first draft then defined CSS in one sentence, never taught `div` or `span`, showed zero complete pages, and had no catalogue of properties.
+- **Template A1 (the Charter's own standard) was met in few sections.** Of 17 concept sections: 4 had a hands-on step, 5 had 'Where it is used', 4 had an 'Interview angle'. The linter only checked 'In real life', so it passed.
+- **The lab told the learner to edit `menu.html`, which does not exist.** The learner's `mysite/index.html` is five lines (one heading and one paragraph), so 'style the header from Day 1' had nothing to style.
+- **Printed numbers were measured on a different page** than the one the learner would use (317 px, 984 px, 576/221 px, 'five columns'); on the learner's styled page they are 299, 928, 456/220 and four.
+
+## What changed
+1. **New Part 0** (about 4,100 words): HTML elements, attributes, nesting and the tree, `div` and `span`, block and inline (measured), `class` and `id`; what CSS is and how a selector connects it to the tree; the three ways to attach it; a catalogue of about 28 properties with where each is taught; value kinds, shorthand order, and how mistakes behave (measured, including quirks mode); and a **7-step first styled page** with a before and after table. Sources: MDN HTML basics, MDN HTML reference, Chrome and Edge DevTools documentation.
+2. **Starter files now exist** in `d2/start/`: `index.html` (a complete unstyled Corner Cup page), `old.css` (the leftover rule that makes 'Place order' blue) and an empty `style.css`. The blue-button bug reproduces on the learner's own screen at Part 0, Step 5, which is the hook into Part 1.
+3. **1.1 rewritten** as the DevTools Styles pane (its rule-anatomy and attach-methods content moved into Part 0).
+4. **Every concept section brought up to template A1:** a hands-on 'Try it' on the starter page, 'Watch out', 'Where it is used', 'Interview angle', and a code example or diagram.
+5. **New exercise E0** (a first page from nothing, no steps) with solution; the lab uses the starter folder and has a warm-up step.
+6. **Linter v5, rule R9,** fails any concept section missing a template part. **Charter R9, R10, R11 and B9** record the rules: complete sections; foundations first; printed numbers measured on the learner's files; re-read the live file before editing.
+
+## A concurrency problem found and handled
+Mid-session, the lesson on the learner's drive grew from 11,402 to 19,817 words with content the author did not write: ten 'When not to use it' paragraphs, one-line 'Try it' steps (one referring to the non-existent `menu.html`), and extra 'Interview angle' lines in about ten sections. The author's edits then duplicated those items in 14 sections. They were reconciled by rule: one of each label per section; every 'When not to use it' paragraph kept; where two items overlapped, the author's hands-on version on the real starter page was kept and the other's unique ideas were folded in. The source of the other edits is unknown.
+
+## Verification of Revision 2
+- Linter v5 passes on the live file. 33 paragraphs still exceed four sentences (reported as a note; many are lists).
+- **26 of 26 claims extracted from the lesson text** pass in real Chromium: Part 0.4's steps including the 'Place order' hook, the 1.2 fix, `trap.html`, subgrid on the real four-child cards, `:has()` and container queries on the real page, the 2.1 box-model numbers, the 4.1 and 4.2 numbers, and the E0 solution at 1200 and 320 px with a visible focus ring.
+- The earlier 18 exercise checks (E1 to H1) still pass.
+- **Not run:** DevTools interface behaviour (the `element.style` section, colour-picker contrast, arrow-key increments, the grid badge, the `:hov` toggle) is taken from the Chrome and Edge documentation. The `prefers-reduced-motion` setting was tested as syntax and computed values only.
+
+## Time, honestly
+The syllabus budget was 113 minutes of learning, a 120-minute lab, 15 minutes of self-test and 52 of slack (5 hours). The day now holds the 113 minutes of content, about 45 minutes of Part 0, a lab of 120 minutes plus 15 for E0, and the self-test: about 308 minutes before Parts 3 and 4 overrun their 9-minute budgets. Plan for roughly 5.5 hours, or move 6.2 and 6.3 to Day 3. Decision for the learner.

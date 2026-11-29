@@ -6,6 +6,78 @@
 
 ---
 
+## E0 - Coffee of the day: a first page from nothing
+
+**How to think.** Start from the *tree*, not the colours. The page is one `main`, holding one `article`, holding a heading, three paragraphs and a button. Two of the paragraphs have a word or number that needs its own style (the origin and the amount), and that is exactly what `span` is for: a small piece of text inside a sentence. No `div` is needed, because every part has a meaning already (`main`, `article`, `h1`, `p`, `button`). Then go through the CSS list one rule at a time, reload after each, and check it in the Styles pane.
+
+**Answer: `e0.html`.**
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee of the day</title>
+  <link rel="stylesheet" href="e0.css">
+</head>
+<body>
+  <main>
+    <article class="special" id="special">
+      <h1>Coffee of the day</h1>
+      <p>From <span class="origin">Ethiopia Yirgacheffe</span></p>
+      <p class="notes">Blueberry, jasmine and a clean, tea-like finish.</p>
+      <p class="price">Only <span class="amount">4.20</span></p>
+      <button class="btn" type="button">Order</button>
+    </article>
+  </main>
+</body>
+</html>
+```
+
+**Answer: `e0.css`.**
+
+```css
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: #2b1d12; background: #fff8ee; }
+main { padding: 2rem 1rem; }
+.special {
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #d9c9b6;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+}
+h1 { color: #6b3f1d; line-height: 1.2; }
+.origin { font-weight: 700; }
+.amount { font-weight: 700; font-size: 1.5rem; }
+.btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 0.6rem 1rem; background: #6b3f1d; color: #fff; }
+.btn:hover { background: #4f2d12; }
+```
+
+**Why it works.**
+- `.special` is a block, so it fills the width of `main` up to its `max-width` of 24 rem (384 px). `margin: 0 auto` then splits the leftover space equally on both sides, which centres it. That trick needs a block with a limited width.
+- `font: inherit` on `.btn` is needed because buttons do not take the page font on their own.
+- Selecting with `.special` (a class) means a second card with the same class gets the same style for free. An id is for one element only.
+- The text colours pass the 4.5 : 1 rule: brown on white and white on brown both come out above 8 : 1.
+
+**A different way.** Use `width: min(24rem, 100%)` with `margin-inline: auto`. It centres in the same way and also never exceeds the screen. Both are fine; the version above is the simplest.
+
+**Interview answers.**
+- *`div` versus `span`:* both are blank containers with no meaning. A `div` is a block, so it starts a new line and takes the full width. A `span` is inline, so it flows inside a line of text. This page used `span` for the origin and the amount, because they sit inside sentences. It needed no `div`, because every other part already has a meaningful element.
+- *`class` versus `id`:* many elements can share a class, and only one element can have a given id. Style with classes. The `id="special"` is only a link target here, for example `href="#special"`.
+- *What `margin: 0 auto` needs:* a block-level box whose width is less than its container's width (set by `width` or `max-width`). Auto margins then share the leftover space.
+- *What inherited:* `color`, `font-family` and `line-height` passed from `body` to the headings and paragraphs. The button did not take the font on its own (hence `font: inherit`), and `background`, `margin`, `padding` and `border` never inherit.
+- *If `e0.css` fails to load:* the browser shows the page with its default styles: black serif text, a grey button, no card. It is plain, but it is readable and the button works, because the HTML is meaningful.
+
+**Extra challenge answer.** A second `<article class="special">` gets the full style with no new CSS. If the rules had used `#special`, the second card would be unstyled, and two elements with the same id would be invalid HTML. For the currency sign, `.amount::before { content: "$"; }` works, but text added with `content:` is not reliably read by every screen reader, so a price that people must hear should be in the HTML itself.
+
+**Common wrong answers.** Using a `div` for the price instead of a `span` (it breaks the sentence onto a new line); selecting `#special`; setting `width: 24rem` instead of `max-width` (the card then overflows a 320 px phone); forgetting `font: inherit` so the button looks different; and writing `margin: 0 auto` on the `span`s.
+
+---
+
 ## E1 - The sign-in popup stuck in the corner
 
 **How to think.** The thing doing the centring is always the **container**, not the item being centred. The backdrop covers the whole screen and holds one child, so make the backdrop a flex container (or a grid container) and let it place its child. For the width, you want "320 px, but never wider than the screen minus a gap", which is `min()`.

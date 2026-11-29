@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in - Lab Coffee</title>
+  </head>
+  <body>
+    <header>
+      <p>Lab Coffee</p>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="recipe.html">Recipe</a></li>
+          <li><a href="login.html" aria-current="page">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Sign in to see your orders</h1>
+      <form action="/login" method="post">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+        />
+        <button type="submit">Log in</button>
+      </form>
+    </main>
+    <footer>
+      <p>&copy; 2026 Lab Coffee</p>
+    </footer>
+  </body>
+</html>

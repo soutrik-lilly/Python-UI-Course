@@ -35,6 +35,13 @@ The Day 1 story world: **Corner Cup**, a small coffee shop with a new ordering w
 | Visible focus ring | a designer removed `outline` and Rahul cannot see where he is | keyboard users | 3 : 1 for the ring | keyboard users are lost | 2 |
 | Flexbox wrap and gap | the header's logo, links and Order button on a narrow phone | nav bar | `flex-wrap`, `gap`, `margin-left: auto` | three messy lines | 2 |
 | Flex minimum size | an order row whose name cannot wrap pushes the Done button off screen | order board | text set to `nowrap` | the button cannot be tapped | 2 |
-| Grid `auto-fit` and `minmax` | the menu gallery, one column on a phone and five at 1200 px, with no breakpoints | gallery | measured: 1 at 360, 2 at 700, 5 at 1200 | fixed widths overflow on phones and leave gaps on tablets | 2 |
+| Grid `auto-fit` and `minmax` | the menu gallery, one column on a phone and four on a laptop, with no breakpoints | gallery | measured on the styled page: 1 at 360, 2 at 700, 4 at 1000 and 1200 | fixed widths overflow on phones and leave gaps on tablets | 2 |
 | `1fr` hidden minimum | the staff board's list will not scroll, and its columns stretch wider than the phone | grid shell | `minmax(0, 1fr)` rows and columns | the page scrolls instead of the list, and sideways | 2 |
 | Stacking context | the sign-in popup is trapped behind the header by a card's `transform` | popup | `z-index: 9999` against 10 | raising the number never helps | 2 |
+| Meaningful elements | a page built from forty nested `div`s named `box1`, `red-box` | old designer's page | 40 `div`s | the name lies after a rebrand; a `div class="nav"` gives no landmark to screen readers | 2 |
+| `span` and inline | `<span class="price">` wraps one number inside a sentence | menu card | an inline `span` ignores `width` and `height` | restyling the price means touching the words around it | 2 |
+| `class` and `id` | six cards share `.card`; `#checkout` is one unique section | page structure | 6 cards, 1 checkout | an id used for styling cannot be reused for a second card | 2 |
+| Stylesheet fails to load | a misspelt `href` returns a 404 and the page falls back to browser defaults | `style.css` | 404 | an unreadable page if the HTML is not meaningful; readable if it is | 2 |
+| CSS silently ignores mistakes | `colour: red` and a missing semicolon | typos | measured: bad line skipped, next line survives | a style that never applies and no error message | 2 |
+| Quirks mode | `margin: 10` ignored with `<!doctype html>`, accepted without it | page skeleton | 0 px against 10 px | different results on pages that look the same | 2 |
+| Browser default styles | with no CSS: 8 px page margin, 32 px bold `h1`, blue underlined links, grey buttons | the unstyled page | measured | forgetting the browser styles things before you do | 2 |
