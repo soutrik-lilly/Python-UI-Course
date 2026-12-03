@@ -414,7 +414,7 @@ The wire-level difference in three lines.
 - **useState** - a form field, a toggle, a local draft.
 - **Context** - rarely changing app-wide values: theme, session, config.
 - **Zustand (or Jotai)** - client-only state shared across distant components: sidebar open, selection, wizard progress.
-- **SWR / TanStack Query** - anything that lives on the server: lists, details, user profile (with caching, revalidation, optimistic updates).
+- **TanStack Query** (the one this course teaches in depth; SWR is a simpler alternative you will see in existing code) - anything that lives on the server: lists, details, user profile (with caching, revalidation, optimistic updates).
 - **The URL** - filters, sort, pagination, selected tab: shareable and restorable.
 
 **Why you would choose it:**
@@ -422,7 +422,7 @@ The wire-level difference in three lines.
 
 **How (the smallest example):**
 ```text
-server data      -> useSWR('/api/chats')            (cache + revalidate)
+server data      -> useQuery({ queryKey: ['chats'], queryFn: fetchChats })   (cache + revalidate)
 filters/page     -> /chats?status=open&page=2        (URL)
 theme/session    -> Context
 sidebar open     -> useState (local) or Zustand (shared)

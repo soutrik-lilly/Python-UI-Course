@@ -256,7 +256,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | # | Tier | Topic |
 |---|---|---|
 | 26.1 | C | React Router (v7 library mode): routes, nested layouts, params, search params, navigation, 404, redirects |
-| 26.2 | C | Server-state libraries: SWR or TanStack Query - keys, cache, revalidation, mutations, optimistic updates, infinite lists. Learn one deeply, know the other |
+| 26.2 | C | Server-state libraries: **TanStack Query in depth** - keys, cache, revalidation, mutations, optimistic updates, infinite lists. SWR at recognition level only (it does the same job more simply, and it is what the learner's work codebase uses) |
 | 26.3 | C | URL as state: filters and pagination in the query string |
 | 26.4 | C | Client auth: login flow, 401/403 handling, protected routes (UX, not security) |
 | 26.5 | C | File upload to FastAPI (multipart) with progress; download and export |

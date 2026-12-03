@@ -1,59 +1,62 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lemon Pasta - Corner Cup</title>
-  <meta property="og:title" content="Lemon pasta - Corner Cup">
-  <!-- Day 2: this page is one folder down, so the path to style.css starts with ../ (you add the link in Part 0, Step 8) -->
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lemon Pasta - Corner Cup</title>
+    <meta property="og:title" content="Lemon pasta - Corner Cup" />
+    <!-- Day 2: this page is one folder down, so the path to style.css starts with ../ (you add the link in Part 0, Step 8) -->
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="../index.html">Corner Cup</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="recipe.html" aria-current="page">Recipe</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+      <button class="btn order" type="button">Order</button>
+    </header>
 
-  <header class="site-header">
-    <a class="logo" href="../index.html">Corner Cup</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="recipe.html" aria-current="page">Recipe</a></li>
-        <li><a href="login.html">Login</a></li>
-      </ul>
-    </nav>
-    <button class="btn order" type="button">Order</button>
-  </header>
-
-  <main>
-    <article class="recipe">
-      <h1>Lemon pasta</h1>
-      <p>Serves two. Twenty minutes.</p>
-      <div class="recipe-body">
-        <figure>
-          <img src="../images/lemon-pasta.jpg" alt="A plate of spaghetti with green herbs and a basil leaf on top" width="180" height="168">
-          <figcaption>Lemon pasta, ready in twenty minutes.</figcaption>
-        </figure>
-        <div class="recipe-text">
-          <h2>Ingredients</h2>
-          <ul>
-            <li>200 g spaghetti</li>
-            <li>1 lemon, zested and juiced</li>
-            <li>30 g butter</li>
-          </ul>
-          <h2>Method</h2>
-          <ol>
-            <li>Boil the spaghetti until just tender.</li>
-            <li>Melt the butter, add the lemon zest and juice.</li>
-            <li>
-              Toss the pasta in the sauce with a splash of the cooking water.
-            </li>
-          </ol>
+    <main>
+      <article class="recipe">
+        <h1>Lemon pasta</h1>
+        <p>Serves two. Twenty minutes.</p>
+        <div class="recipe-body">
+          <figure>
+            <img
+              src="../images/lemon-pasta.jpg"
+              alt="A plate of spaghetti with green herbs and a basil leaf on top"
+              width="180"
+              height="168"
+            />
+            <figcaption>Lemon pasta, ready in twenty minutes.</figcaption>
+          </figure>
+          <div class="recipe-text">
+            <h2>Ingredients</h2>
+            <ul>
+              <li>200 g spaghetti</li>
+              <li>1 lemon, zested and juiced</li>
+              <li>30 g butter</li>
+            </ul>
+            <h2>Method</h2>
+            <ol>
+              <li>Boil the spaghetti until just tender.</li>
+              <li>Melt the butter, add the lemon zest and juice.</li>
+              <li>
+                Toss the pasta in the sauce with a splash of the cooking water.
+              </li>
+            </ol>
+          </div>
         </div>
-      </div>
-    </article>
-  </main>
+      </article>
+    </main>
 
-  <footer>
-    <p>&copy; 2026 Corner Cup. All rights reserved.</p>
-  </footer>
-
-</body>
+    <footer>
+      <p>&copy; 2026 Corner Cup. All rights reserved.</p>
+    </footer>
+  </body>
 </html>

@@ -1,3 +1,8 @@
 /* style.css - YOURS. This file starts empty on purpose.
    You will fill it in step by step while you read the lesson (Part 0 onwards).
    Save it, then reload index.html in the browser to see each change. */
+
+/* Basic reset */
+h1 {
+  color: teal;
+}

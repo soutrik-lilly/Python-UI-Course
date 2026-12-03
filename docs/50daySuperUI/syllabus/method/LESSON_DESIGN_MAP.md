@@ -683,14 +683,14 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 
 **Layers (outer shell to core; each answers one question and its cracks lead to the next):**
 1. How does the URL drive the screen? (routes, nesting, params, search params)
-2. Who owns server data? (SWR or TanStack Query: keys, cache, revalidation)
+2. Who owns server data? (TanStack Query in depth, SWR recognised: keys, cache, revalidation)
 3. How do I change data safely? (mutations, optimistic updates, rollback)
 4. How do I handle files and sessions? (upload with progress, 401 and 403, guards)
 5. Where does each piece of state live? (the placement table)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: Support wants links to a single ticket: add a ticket route with params and a 404 page
-- E2: Fetch with SWR and display loading and error
+- E2: Fetch with TanStack Query and display loading and error
 - M1: Filters and pagination in the URL that survive a reload
 - M2: An optimistic delete with undo and rollback
 - H1: A job console with nested routes, an infinite list, an upload with progress and a session-expiry flow

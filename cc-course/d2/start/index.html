@@ -1,121 +1,126 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home - Corner Cup</title>
-  <meta property="og:title" content="Corner Cup">
-  <!-- old.css is left over from the old site. style.css is yours. Order matters: yours loads second. -->
-  <link rel="stylesheet" href="old.css">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home - Corner Cup</title>
+    <meta property="og:title" content="Corner Cup" />
+    <!-- old.css is left over from the old site. style.css is yours. Order matters: yours loads second. -->
+    <link rel="stylesheet" href="css/old.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">Corner Cup</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/menu.html">Menu</a></li>
+          <li><a href="pages/recipe.html">Recipe</a></li>
+          <li><a href="pages/login.html">Login</a></li>
+        </ul>
+      </nav>
+      <button class="btn order" type="button">Order</button>
+    </header>
 
-  <header class="site-header">
-    <a class="logo" href="index.html">Corner Cup</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="pages/menu.html">Menu</a></li>
-        <li><a href="pages/recipe.html">Recipe</a></li>
-        <li><a href="pages/login.html">Login</a></li>
-      </ul>
-    </nav>
-    <button class="btn order" type="button">Order</button>
-  </header>
+    <main>
+      <section class="hero">
+        <h1>Welcome to Corner Cup</h1>
+        <p>
+          Small-batch coffee, brewed on the corner.
+          <a href="#hours">See our opening hours</a>.
+        </p>
+        <button class="btn order" type="button">Order now</button>
+      </section>
 
-  <main>
+      <section id="specials">
+        <h2>Today's drinks</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Espresso</h3>
+            <p>Short and strong.</p>
+            <p class="meta">From <span class="price">2.50</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+          <article class="card">
+            <h3>Flat white</h3>
+            <p>
+              Velvety milk over a double shot, finished with a small wobble for
+              a leaf shape.
+            </p>
+            <p class="meta">From <span class="price">4.25</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+          <article class="card">
+            <h3>Cinnamon Oat Flat White with Salted Caramel and Extra Shot</h3>
+            <p>Our sweetest drink.</p>
+            <p class="meta">From <span class="price">5.80</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+          <article class="card">
+            <h3>Cappuccino</h3>
+            <p>Espresso with steamed milk and a thick layer of foam.</p>
+            <p class="meta">From <span class="price">4.00</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+          <article class="card">
+            <h3>Iced coffee</h3>
+            <p>
+              Cold coffee over ice. Refreshing on a warm afternoon, and easy to
+              take with you if you are in a hurry.
+            </p>
+            <p class="meta">From <span class="price">3.50</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+          <article class="card">
+            <h3>Mocha</h3>
+            <p>Espresso, chocolate and steamed milk.</p>
+            <p class="meta">From <span class="price">4.75</span></p>
+            <button class="btn order" type="button">Order</button>
+          </article>
+        </div>
+      </section>
 
-    <section class="hero">
-      <h1>Welcome to Corner Cup</h1>
-      <p>Small-batch coffee, brewed on the corner. <a href="#hours">See our opening hours</a>.</p>
-      <button class="btn order" type="button">Order now</button>
-    </section>
+      <section id="checkout">
+        <h2>Your order</h2>
+        <p>One flat white, ready in about five minutes.</p>
+        <button class="btn order" type="button">Place order</button>
+      </section>
 
-    <section id="specials">
-      <h2>Today's drinks</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Espresso</h3>
-          <p>Short and strong.</p>
-          <p class="meta">From <span class="price">2.50</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-        <article class="card">
-          <h3>Flat white</h3>
-          <p>Velvety milk over a double shot, finished with a small wobble for a leaf shape.</p>
-          <p class="meta">From <span class="price">4.25</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-        <article class="card">
-          <h3>Cinnamon Oat Flat White with Salted Caramel and Extra Shot</h3>
-          <p>Our sweetest drink.</p>
-          <p class="meta">From <span class="price">5.80</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-        <article class="card">
-          <h3>Cappuccino</h3>
-          <p>Espresso with steamed milk and a thick layer of foam.</p>
-          <p class="meta">From <span class="price">4.00</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-        <article class="card">
-          <h3>Iced coffee</h3>
-          <p>Cold coffee over ice. Refreshing on a warm afternoon, and easy to take with you if you are in a hurry.</p>
-          <p class="meta">From <span class="price">3.50</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-        <article class="card">
-          <h3>Mocha</h3>
-          <p>Espresso, chocolate and steamed milk.</p>
-          <p class="meta">From <span class="price">4.75</span></p>
-          <button class="btn order" type="button">Order</button>
-        </article>
-      </div>
-    </section>
+      <section id="hours">
+        <h2>Opening Hours</h2>
+        <p>Monday - Friday: 7:00 AM - 6:00 PM</p>
+        <p>Saturday: 8:00 AM - 7:00 PM</p>
+        <p>Sunday: 8:00 AM - 5:00 PM</p>
+      </section>
 
-    <section id="checkout">
-      <h2>Your order</h2>
-      <p>One flat white, ready in about five minutes.</p>
-      <button class="btn order" type="button">Place order</button>
-    </section>
+      <article id="espresso">
+        <h2>How we make our espresso</h2>
+        <h3>Classic Espresso</h3>
+        <ul>
+          <li>1 oz freshly ground espresso</li>
+          <li>2 oz hot water</li>
+        </ul>
+        <ol>
+          <li>Preheat the espresso machine</li>
+          <li>Grind coffee beans finely</li>
+          <li>Tamp the grounds into the portafilter</li>
+          <li>Extract the espresso for 25-30 seconds</li>
+          <li>Serve immediately</li>
+        </ol>
+        <p><a href="pages/recipe.html">More recipes</a></p>
+      </article>
 
-    <section id="hours">
-      <h2>Opening Hours</h2>
-      <p>Monday - Friday: 7:00 AM - 6:00 PM</p>
-      <p>Saturday: 8:00 AM - 7:00 PM</p>
-      <p>Sunday: 8:00 AM - 5:00 PM</p>
-    </section>
+      <section id="visit">
+        <h2>Visit Us</h2>
+        <p>123 Main Street, Coffee Town, CA 90210</p>
+        <p>Phone: (555) 123-4567</p>
+        <p>Email: info@cornercup.example</p>
+      </section>
+    </main>
 
-    <article id="espresso">
-      <h2>How we make our espresso</h2>
-      <h3>Classic Espresso</h3>
-      <ul>
-        <li>1 oz freshly ground espresso</li>
-        <li>2 oz hot water</li>
-      </ul>
-      <ol>
-        <li>Preheat the espresso machine</li>
-        <li>Grind coffee beans finely</li>
-        <li>Tamp the grounds into the portafilter</li>
-        <li>Extract the espresso for 25-30 seconds</li>
-        <li>Serve immediately</li>
-      </ol>
-      <p><a href="pages/recipe.html">More recipes</a></p>
-    </article>
-
-    <section id="visit">
-      <h2>Visit Us</h2>
-      <p>123 Main Street, Coffee Town, CA 90210</p>
-      <p>Phone: (555) 123-4567</p>
-      <p>Email: info@cornercup.example</p>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Corner Cup. All rights reserved.</p>
-  </footer>
-
-</body>
+    <footer>
+      <p>&copy; 2026 Corner Cup. All rights reserved.</p>
+    </footer>
+  </body>
 </html>
