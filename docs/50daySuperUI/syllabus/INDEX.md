@@ -29,6 +29,7 @@
 | `platform/` | `PROJECT_SPINE.md` | every day mapped onto the product, plus back-end side-quests | yes |
 | `platform/` | `PLATFORM_LEDGER.md` | what the product can actually do, one line per finished day | yes, every day |
 | `platform/` | `NORTH_STAR_APPENDIX_TIME_AND_CONCURRENCY.md` | the real per-day time budget, a time check of the side-quests, the concurrency patterns | supporting analysis |
+| `platform/` | `AGENTDESK_TARGET_AND_GAPS.md` | the end goal: build an AgentDesk-class console without a coding assistant. What the bootcamp already teaches, the gaps, and the proposed additions with their time cost. **Internal: do not share outside the company** | proposal awaiting approval |
 | `tools/` | `lesson_lint.py` | the lesson checker (version 5). Run from the course root: `python3 docs/50daySuperUI/syllabus/tools/lesson_lint.py cc-course/dN/LESSON.md` | yes |
 | `reports/` | `COVERAGE_AUDIT.md` | coverage per technology and the thin pages (a 28 Nov snapshot; its generator is not in the project) | snapshot |
 | `reports/` | `VALIDATION_REPORT.md` | structural checks of the plan (28 Nov), with a re-verification dated 30 Nov | snapshot plus re-check |
