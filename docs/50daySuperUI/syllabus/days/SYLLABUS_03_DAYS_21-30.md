@@ -7,7 +7,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 ## Day 21 - Node.js and Express deep dive: the remaining official pages
 **Fri 18 Dec 2026 | 3 h | Phase 4 - Node, security and deployment | Project: B6-B7**
 
-**Time plan:** Learn 58 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 52 min
+**Time plan:** Learn 80 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 30 min
 **Why today:** Day 20 gave you the runtime and Express in depth; this day dedicates a focused item to each remaining official page of both.
 **Needs first:** Days 19, 20
 
@@ -29,8 +29,11 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | 21.5 | C | Express: Debugging Express - read the official page, build one small example, and write its Apply card [docs: guide/debugging] |
 | 21.6 | C | Express: Using template engines with Express - read the official page, build one small example, and write its Apply card [docs: guide/using-template-engines] |
 | 21.7 | W | Retrieval: rebuild the notes API from memory in 30 minutes |
+| 21.8 | C | BFF identity pass-through: read the identity headers an authenticating proxy injects; forward the caller's own token upstream unchanged; a development fallback from `.env` that is ignored in production and in Kubernetes; no token gives 401; roles from the upstream's "who am I" route, cached per person. The BFF does not verify the token: the upstream does |
+| 21.9 | C | An upstream client for a BFF: timeouts with AbortController; one retry on 429 or 503 honouring Retry-After; a semaphore that caps concurrent upstream calls; fan-out with Promise.all under the cap; a per-person TTL cache; upstream failures mapped to one plain sentence with a trace id |
+| 21.10 | W | Testing a BFF with no network: a fake upstream HTTP server started inside node:test, contract tests against captured responses, and a route-inventory test |
 
-**Lab:** Extend B7 (the Notes API): add static file serving, a template-rendered status page, correct proxy settings, debug logging, and a test using Node's runner. Write the Apply cards.
+**Lab:** Extend B7 (the Notes API): add static file serving, a template-rendered status page, correct proxy settings, debug logging, and a test using Node's runner. Then put the identity middleware (21.8) and the upstream client (21.9) in front of a fake upstream, and test both with no network (21.10). Write the Apply cards.
 **Deliverable / done-when:** The API passes its tests behind a local reverse proxy and your decision journal has one card per page.
 
 **Self-test (closed book):**
@@ -47,7 +50,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 ## Day 22 - React I: the rendering model, components, state and forms
 **Sat 19 Dec 2026 (weekend) | 5 h | Phase 5 - React, UI system, motion, testing and reliability | Project: Pulse**
 
-**Time plan:** Learn 127 min of 165 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 120 min | Self-test and retrieval 15 min | Slack 38 min
+**Time plan:** Learn 131 min of 165 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 120 min | Self-test and retrieval 15 min | Slack 34 min
 **Why today:** React is a way of thinking (UI as a function of state); getting the model right prevents most bugs.
 **Needs first:** Days 7-9, 16-18
 
@@ -78,6 +81,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | 22.14 | W | Typed props and event handlers; useId |
 | 22.15 | W | React 19 notes: ref as a prop, use(), Actions; React Compiler 1.0 stable |
 | 22.16 | A | Server Components (preview for Day 34) |
+| 22.17 | W | TanStack Form: fields, validation with a Zod schema, submit and error state; how it differs from React Hook Form (a real React project may use either) |
 
 **Lab:** Pulse (the Ops Console) skeleton: job list, job form, status badges; reducer-driven; two planted bugs (index keys, state mutation).
 **Deliverable / done-when:** Pulse UI renders from state; no document.querySelector anywhere.
@@ -240,7 +244,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 ## Day 26 - React III: routing, server-state data layer, uploads and client auth
 **Wed 23 Dec 2026 | 3 h | Phase 5 - React, UI system, motion, testing and reliability | Project: Pulse**
 
-**Time plan:** Learn 81 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 29 min
+**Time plan:** Learn 100 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 10 min
 **Why today:** Real apps have URLs and cached server data; getting these right removes most hand-written loading and sync code.
 **Needs first:** Days 22-23, 24
 
@@ -249,14 +253,14 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 - Cache and mutate server data
 - Handle login, errors and uploads
 
-**Decision cards today:** Card 11: State: useState vs Context vs Zustand vs server-state (SWR/TanStack Query) vs the URL
+**Decision cards today:** Card 11: State: useState vs Context vs Zustand vs server-state (SWR/TanStack Query) vs the URL; Card 26: Routing: React Router vs TanStack Router
 
 **Syllabus** (C = master it, D = decision card, W = working knowledge with docs open, A = aware it exists; every C item ships with an Apply line: where it is used, why, when NOT)
 
 | # | Tier | Topic |
 |---|---|---|
 | 26.1 | C | React Router (v7 library mode): routes, nested layouts, params, search params, navigation, 404, redirects |
-| 26.2 | C | Server-state libraries: **TanStack Query in depth** - keys, cache, revalidation, mutations, optimistic updates, infinite lists. SWR at recognition level only (it does the same job more simply, and it is what the learner's work codebase uses) |
+| 26.2 | C | Server-state libraries: **TanStack Query in depth** - keys, cache, revalidation, mutations, optimistic updates, infinite lists. SWR at recognition level only (it does the same job more simply, and it is what the learner's work codebase uses). Includes polling with `refetchInterval` and `refetchIntervalInBackground: false`, query keys built from the URL's search params, and `invalidateQueries` after a mutation |
 | 26.3 | C | URL as state: filters and pagination in the query string |
 | 26.4 | C | Client auth: login flow, 401/403 handling, protected routes (UX, not security) |
 | 26.5 | C | File upload to FastAPI (multipart) with progress; download and export |
@@ -267,8 +271,10 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | 26.10 | W | GraphQL concepts and when to choose it over REST |
 | 26.11 | W | Pagination patterns: cursor, infinite scroll, virtualised lists |
 | 26.12 | A | React Router data APIs (loaders/actions) vs query libraries |
+| 26.13 | C | TanStack Router, taught as deeply as React Router: file-based routes and the generated route tree (never edit `routeTree.gen.ts`); the root layout and `Outlet`; `basepath` for an app served under a sub-path; typed search params with `validateSearch` and a Zod schema; `beforeLoad` guards that throw `redirect`; typed `Link` and params |
+| 26.14 | D | Decision card 26: Routing: React Router vs TanStack Router (full card in DECISION_PLAYBOOK.md) |
 
-**Lab:** Pulse routes /jobs, /jobs/:id, /settings; filterable table with URL state; create-job form; file upload with progress; optimistic cancel.
+**Lab:** Pulse routes /jobs, /jobs/:id, /settings; filterable table with URL state; create-job form; file upload with progress; optimistic cancel. (These routes use React Router; on Day 31 the same kind of routes are built with TanStack Router.)
 **Deliverable / done-when:** Reloading any URL restores the exact view; cancelling a job updates instantly and rolls back on failure.
 
 **Self-test (closed book):**
@@ -332,7 +338,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 ## Day 28 - Quality: testing, UX states and accessibility
 **Fri 25 Dec 2026 | 3 h | Phase 5 - React, UI system, motion, testing and reliability | Project: Pulse**
 
-**Time plan:** Learn 67 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 43 min
+**Time plan:** Learn 72 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 38 min
 **Why today:** Tests let you change streaming and desktop code without fear, and are how you verify any AI-written change.
 **Needs first:** Days 14-15, 22-27
 
@@ -357,6 +363,8 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | 28.8 | W | Why tests flake; coverage as a signal not a goal |
 | 28.9 | W | Performance budgets in CI: Lighthouse CI and web-vitals reporting |
 | 28.10 | A | Visual regression; contract testing |
+| 28.11 | W | Decision and destructive actions: typed confirmation before an irreversible action, a reason dialog, role-aware navigation, and disabled actions that say why, each covered by a test |
+| 28.12 | A | oxlint: a fast Rust-based linter; how it differs from ESLint and Biome |
 
 **Lab:** Pulse: 6 component tests, 1 MSW stream test, 1 Playwright flow, and a written accessibility audit.
 **Deliverable / done-when:** A deliberate regression turns a test red. Checkpoint 2: Pulse v1 complete.

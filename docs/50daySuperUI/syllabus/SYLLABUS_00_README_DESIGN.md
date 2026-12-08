@@ -5,7 +5,7 @@
 | Item | Result |
 |---|---|
 | Length | **50 days: Sat 28 Nov 2026 to Sat 16 Jan 2027**, 180 hours (3 h weekdays, 5 h weekends - my assumption) |
-| Judgment layer | **25 decision cards** taught on named days (section 6) and an **Apply line on every core item** (where it is used, why, when NOT). Checked by `lesson_lint.py` for "Where it is used" in every concept section (the "When NOT" line is required by the Charter, rule R9, but is not machine-checked) |
+| Judgment layer | **26 decision cards** taught on named days (section 6) and an **Apply line on every core item** (where it is used, why, when NOT). Checked by `lesson_lint.py` for "Where it is used" in every concept section (the "When NOT" line is required by the Charter, rule R9, but is not machine-checked) |
 | 70% rule | Re-audited with **exact documentation links** per item: every counted technology is at or above 70% depth-adjusted (section 4) |
 | New modules | UI craft (Day 6), Motion (Day 33), Reliability and performance (Day 30) and six deep-dive days (JavaScript, Node/Express, Vitest, Next.js, Vue, plus a React/UI consolidation build) |
 | Corrections | (1) **My Option C estimate was too low**: the Apply lines and cards cost more than I priced. (2) **React is 19.3**, not 19.2 (released 9 Sep 2026). (3) **Next.js is 16.4** and recommends Cache Components. (4) **Vue's stable line is 3.5.x**; Vapor Mode (3.6) is still in release-candidate. (5) Two sources claiming Vapor is stable were rejected in favour of dated primary sources |
@@ -23,17 +23,19 @@
 | Not re-verified today | Tailwind v4 and Vitest minor versions: each lesson pins and states the exact version on the day it is written |
 
 ## 3. The honest budget (and the correction)
-**Time available:** 180 h. **Model effort for everything:** 148.8 h (core item 9 min including the Apply line, decision card 10, working 4, aware 1, plus labs and tests). **Every one of the 50 days individually fits its slot** (checked by the generator). The question is pace:
+*Updated 8 Dec 2026: 12 items were added for the AgentDesk target (`platform/AGENTDESK_TARGET_AND_GAPS.md`), adding 63 learning minutes on Days 21, 22, 26, 28 and 31. The figures below include them.*
+
+**Time available:** 180 h. **Model effort for everything:** 149.9 h (core item 9 min including the Apply line, decision card 10, working 4, aware 1, plus labs and tests). **Every one of the 50 days individually fits its slot** (re-checked on 8 Dec 2026). The question is pace:
 
 | Your pace vs the model | Hours needed | Share of your 180 h | Result |
 |---|---|---|---|
-| 1.0x | 149 h | 83% | fits |
-| 1.1x | 164 h | 91% | fits |
-| 1.2x | 179 h | 99% | fits |
-| 1.3x | 193 h | 107% | **over by 13 h** |
+| 1.0x | 150 h | 83% | fits |
+| 1.1x | 165 h | 92% | fits |
+| 1.2x | 180 h | 100% | fits, with no margin |
+| 1.3x | 195 h | 108% | **over by 15 h** |
 
-**I said Option C would end on 16 Jan and fit. That was optimistic.** My pricing missed part of the Apply-line cost. The plan fits if you run **up to about 20% slower than the model**; at the 30% I assumed in earlier versions you would be about 13 h short. You have three valves, in this order:
-1. **Skip working and aware reading** (122 working + 41 aware items): gives back about 11 h at a 1.3x pace, which brings the 1.3x case to 182 h (101%).
+**I said Option C would end on 16 Jan and fit. That was optimistic.** My pricing missed part of the Apply-line cost. The plan fits if you run **up to about 20% slower than the model**; at the 30% I assumed in earlier versions you would be about 15 h short. You have three valves, in this order:
+1. **Skip working and aware reading** (126 working + 42 aware items): gives back about 12 h at a 1.3x pace, which brings the 1.3x case to 183 h (102%).
 2. **The capstone days absorb overruns:** Days 48-50 are mostly open building time; they have about 4.5 h of unused slot.
 3. **Extend by up to four days** (to about Wed 20 Jan) if you want the full 1.3x safety margin. Say so and I will rebuild.
 **Two holidays:** 25 Dec and 1 Jan are counted as working days; if you take them off, valve 3 becomes necessary.
@@ -81,7 +83,7 @@ Method: for 13 technologies, the official learning-path pages (collected live fr
 - [Agentic UX] Trust UX: citations, confidence, traces, feedback
 - [Architecture] Component library architecture, tokens, Storybook
 
-## 6. The 25 decision cards (full text in `DECISION_PLAYBOOK.md`)
+## 6. The 26 decision cards (full text in `DECISION_PLAYBOOK.md`)
 | # | Decision | Taught on |
 |---|---|---|
 | 1 | Flexbox vs Grid | Day 2 |
@@ -109,6 +111,7 @@ Method: for 13 technologies, the official learning-path pages (collected live fr
 | 23 | Error monitoring: hosted service vs self-hosted vs logs only | Day 30 |
 | 24 | Feature flags: configuration vs a flag service vs build-time switches | Day 30 |
 | 25 | Performance: what to try first | Day 30 |
+| 26 | Routing: React Router vs TanStack Router | Day 26 |
 
 ## 7. The Build Ladder
 | Build | Stack added | You build | Where |
@@ -141,7 +144,7 @@ Method: for 13 technologies, the official learning-path pages (collected live fr
 | **Tauri** | Requires Rust (verified in its docs) | After this plan, once you have time for Rust |
 | **E3 Hyper-functional components** (comboboxes, rich text, undo/redo, search, maps, collaboration, state machines) | Not in Option C | Quarter-1 module, written on demand |
 | **E6 Product readiness** (payments, email, analytics, privacy, CMS) | Not in Option C | Quarter-1 module |
-| **E7 Stack decision workshop** | Not in Option C; the 25 cards carry the core of it | Quarter-1 module |
+| **E7 Stack decision workshop** | Not in Option C; the 26 cards carry the core of it | Quarter-1 module |
 | Vue Vapor Mode as a stable feature | Release-candidate only | After Vue 3.6 is stable |
 | Node-API, native addons, Next.js and Vitest advanced pages, Electron native code, store submission, GraphQL, Svelte, React Native, WebGL | Hyper-advanced or out of scope | Later |
 
@@ -204,17 +207,17 @@ Every day now opens with **how it is taught**, derived from the nature of the to
 | 18 | Tue 15 Dec | 3 h | TypeScript III: tooling, monorepos and typed clients generated from FastAPI | Backend Kit | 9 / 1 / 4 / 1 |
 | 19 | Wed 16 Dec | 3 h | Node.js runtime and server-side JavaScript - including supervising a child process | Desk | 6 / 1 / 2 / 1 |
 | 20 | Thu 17 Dec | 3 h | Node.js and Express in depth | B6-B7 | 11 / 0 / 1 / 0 |
-| 21 | Fri 18 Dec | 3 h | Node.js and Express deep dive: the remaining official pages | B6-B7 | 6 / 0 / 1 / 0 |
-| 22 | Sat 19 Dec | 5 h | React I: the rendering model, components, state and forms | Pulse | 12 / 1 / 2 / 1 |
+| 21 | Fri 18 Dec | 3 h | Node.js and Express deep dive: the remaining official pages | B6-B7 | 8 / 0 / 2 / 0 |
+| 22 | Sat 19 Dec | 5 h | React I: the rendering model, components, state and forms | Pulse | 12 / 1 / 3 / 1 |
 | 23 | Sun 20 Dec | 5 h | React II: effects, refs, custom hooks, context and performance | Pulse | 11 / 0 / 3 / 1 |
 | 24 | Mon 21 Dec | 3 h | BFF, authentication and web security | Backend Kit | 7 / 2 / 4 / 1 |
 | 25 | Tue 22 Dec | 3 h | Docker, compose, reverse proxies and the deployment landscape | Pulse | 7 / 1 / 6 / 2 |
-| 26 | Wed 23 Dec | 3 h | React III: routing, server-state data layer, uploads and client auth | Pulse | 6 / 1 / 4 / 1 |
+| 26 | Wed 23 Dec | 3 h | React III: routing, server-state data layer, uploads and client auth | Pulse | 7 / 2 / 4 / 1 |
 | 27 | Thu 24 Dec | 3 h | The UI system: Tailwind v4, Radix/shadcn, data tables and charts | Pulse | 7 / 2 / 3 / 2 |
-| 28 | Fri 25 Dec | 3 h | Quality: testing, UX states and accessibility | Pulse | 6 / 0 / 3 / 1 |
+| 28 | Fri 25 Dec | 3 h | Quality: testing, UX states and accessibility | Pulse | 6 / 0 / 4 / 2 |
 | 29 | Sat 26 Dec | 5 h | Vite and Vitest in depth | Pulse | 14 / 0 / 9 / 0 |
 | 30 | Sun 27 Dec | 5 h | Reliability, performance and safe releases | Pulse | 10 / 4 / 1 / 1 |
-| 31 | Mon 28 Dec | 3 h | React and UI consolidation: ship the Support-ticket console | Pulse | 6 / 0 / 1 / 0 |
+| 31 | Mon 28 Dec | 3 h | React and UI consolidation: ship the Support-ticket console | Pulse | 7 / 0 / 2 / 0 |
 | 32 | Tue 29 Dec | 3 h | Vitest deep dive: the remaining guide pages | Pulse | 11 / 1 / 0 / 0 |
 | 33 | Wed 30 Dec | 3 h | Motion and micro-interactions | Pulse | 8 / 1 / 1 / 1 |
 | 34 | Thu 31 Dec | 3 h | Next.js: websites with server rendering, SEO and a FastAPI back end | Atlas | 8 / 1 / 4 / 1 |

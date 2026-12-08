@@ -332,7 +332,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 |---|---|---|
 | 48.1 | C | Capstone workflow: write a one-page spec and a rubric; cut scope to what fits ten hours |
 | 48.2 | C | Choose ONE: (A) Desktop assistant: Electron + FastAPI sidecar + agent chat + notification + packaged build |
-| 48.3 | C | (B) Web ops console: auth + jobs + realtime logs + table + chart + Docker compose + tests |
+| 48.3 | C | (B) Web ops console, AgentDesk-class: auth + jobs + realtime logs + table + chart + Docker compose + tests, built from the six patterns (31.8) with React, TanStack Router, Query and Table, Tailwind, and an Express BFF with identity pass-through (21.8) |
 | 48.4 | C | (C) Agent workspace website: Next.js shell + streaming chat + structured results + SEO + deployment |
 | 48.5 | C | Build order: data and contract first, then static UI, then interactivity, then realtime, then polish |
 | 48.6 | C | Commit discipline: small commits, a README that gets a stranger to a running app in one command |

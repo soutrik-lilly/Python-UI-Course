@@ -561,6 +561,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 2. How do I render pages on the server? (template engines)
 3. How do I run safely behind proxies?
 4. How do I debug it?
+5. How does a BFF stand between a browser and a service? (identity pass-through: forward the caller's token, never verify it; a capped, cached, retrying upstream client; tests against a fake upstream)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: Run a .ts file natively and with tsx and compare
@@ -569,7 +570,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 - M2: Prepare a publish-ready package.json for a TypeScript library
 - H1: Production-harden the Notes API: debug logging, proxy settings, a template page and tests
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
-**Interview surface (what an interviewer can probe):** tsx vs native type stripping; template engines; proxy headers; debugging with the inspector.
+**Interview surface (what an interviewer can probe):** tsx vs native type stripping; template engines; proxy headers; debugging with the inspector; forwarding a token vs verifying it; why a BFF caps its own concurrency; retry with Retry-After; testing with a fake upstream.
 
 ---
 
@@ -587,6 +588,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 4. How do I hold and change data? (state, events, immutability, reducers)
 5. How do forms and derived data work? (controlled inputs, React Hook Form with Zod)
 6. Where do I draw boundaries? (lifting state, composition)
+7. Which form library? (React Hook Form in depth; TanStack Form at working level, with the same Zod schema)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: Turn a static card into a component with props
@@ -682,8 +684,8 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 **Hook:** Reload the page and lose everything. Build an app that restores itself from the URL.
 
 **Layers (outer shell to core; each answers one question and its cracks lead to the next):**
-1. How does the URL drive the screen? (routes, nesting, params, search params)
-2. Who owns server data? (TanStack Query in depth, SWR recognised: keys, cache, revalidation)
+1. How does the URL drive the screen? (routes, nesting, params, search params; React Router and TanStack Router side by side, both in depth, with Decision card 26)
+2. Who owns server data? (TanStack Query in depth, SWR recognised: keys from the URL, cache, revalidation, polling with `refetchInterval`)
 3. How do I change data safely? (mutations, optimistic updates, rollback)
 4. How do I handle files and sessions? (upload with progress, 401 and 403, guards)
 5. Where does each piece of state live? (the placement table)
@@ -695,7 +697,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 - M2: An optimistic delete with undo and rollback
 - H1: A job console with nested routes, an infinite list, an upload with progress and a session-expiry flow
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
-**Interview surface (what an interviewer can probe):** Client-side routing; state placement; cache keys and invalidation; optimistic updates; stale-while-revalidate; route guards are not security; pagination strategies.
+**Interview surface (what an interviewer can probe):** Client-side routing; React Router vs TanStack Router; typed search params; state placement; cache keys and invalidation; polling without hammering a server; optimistic updates; stale-while-revalidate; route guards are not security; pagination strategies.
 
 ---
 
@@ -737,6 +739,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 3. How do I fake the network, including streams? (MSW)
 4. How do I test whole journeys? (Playwright)
 5. What states must every screen have, and is it accessible? (empty, loading, error, offline; axe, keyboard, screen reader)
+6. How do I make a dangerous action safe? (typed confirmation, a reason dialog, role-aware navigation, disabled actions that say why; oxlint recognised)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: Write a component test that queries by role
@@ -812,6 +815,8 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 3. Can everyone use it? (accessibility and keyboard pass)
 4. Would I approve this pull request? (self-review checklist)
 5. How do I show it? (README, architecture note, demo)
+6. How do 14 screens come from six patterns? (a pattern catalogue, config-driven screens, vertical slices on both sides, an id-to-name layer; routes rebuilt in TanStack Router)
+7. How does it ship as one image? (three stages, a build secret for the registry, the CA certificate, non-root, a health check, the UI served under a sub-path)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: Write the README run steps and verify them from a clean clone
@@ -820,7 +825,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 - M2: Profile the busiest screen and make one fix
 - H1: Present B10 to a 'stakeholder': demo, trade-offs and known limits
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
-**Interview surface (what an interviewer can probe):** Explain your architecture; state placement; how you test; trade-offs; what you would change at 1,000 users.
+**Interview surface (what an interviewer can probe):** Explain your architecture; state placement; how you test; trade-offs; what you would change at 1,000 users; how six patterns build many screens; how the image keeps secrets out of its layers.
 
 ---
 
@@ -1237,6 +1242,7 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 3. What is the build order? (static UI, behaviour, realtime)
 4. How do storage and auth fit?
 5. How do I keep it shippable? (commits, README)
+6. Could I build an AgentDesk-class console alone? (option B: the six patterns, TanStack Router, Query and Table, an Express BFF with identity pass-through, from an empty folder, no coding assistant)
 
 **Assignment bank** (scenario seeds; each is written in full, with solution, twist, interviewer follow-ups and a check, when the lesson is written):
 - E1: A stakeholder gives a vague brief: write a one-page spec and a cut list that fit ten hours

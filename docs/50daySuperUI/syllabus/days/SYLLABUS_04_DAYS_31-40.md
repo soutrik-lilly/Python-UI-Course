@@ -7,7 +7,7 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 ## Day 31 - React and UI consolidation: ship the Support-ticket console
 **Mon 28 Dec 2026 | 3 h | Phase 5 - React, UI system, motion, testing and reliability | Project: Pulse**
 
-**Time plan:** Learn 58 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 52 min
+**Time plan:** Learn 71 min of 110 (core items count 9 min each, including the Apply line; decision cards 10) | Lab 60 min | Self-test and retrieval 10 min | Slack 39 min
 **Why today:** A phase review: you have learned React, routing, server state, the UI system and testing in separate days; this day assembles them into one finished, reviewed app (Build B10).
 **Needs first:** Days 22-23, 26-27, 29
 
@@ -29,8 +29,10 @@ Read `SYLLABUS_00_README_DESIGN.md` first (decisions, budget, coverage, rubric).
 | 31.5 | C | Self-review with a checklist: types, error paths, authorisation, effects, keys, tests, duplication |
 | 31.6 | C | Quick performance check: React Profiler on the busiest screen, one fix, one measurement |
 | 31.7 | W | Decision journal review: reread your Apply cards for Days 22-23, 26-27 and fix any you cannot defend |
+| 31.8 | C | Many screens from few patterns: a pattern catalogue (who am I, count things, list with controls, open one, act with a reason, combine several answers), config-driven screens, vertical slices with matching folders on the BFF and the UI, and an id-to-name translation layer in the BFF |
+| 31.9 | W | Ship the console as one hardened image: three stages (UI build, BFF build, runtime); a BuildKit secret that writes `.npmrc` only for `npm ci`; the corporate CA certificate in every stage; non-root; a health check on a ping route; Express serving the UI under a sub-path with an `index.html` fallback (Vite `base`, the router's `basepath`) |
 
-**Lab:** Finish B10 (Support-ticket console) and self-review it against the checklist; record a three-minute demo.
+**Lab:** Finish B10 (Support-ticket console) with its routes in TanStack Router (file-based routes, typed search params, a `beforeLoad` guard) and its screens built from the patterns of 31.8; ship it as the image of 31.9; self-review it against the checklist; record a three-minute demo.
 **Deliverable / done-when:** B10 runs from the README in one command, passes its tests, and has a written self-review.
 
 **Self-test (closed book):**

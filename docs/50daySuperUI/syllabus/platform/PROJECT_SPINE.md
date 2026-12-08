@@ -35,17 +35,17 @@
 | **18** | workspace with a generated, typed API client | A typed client: rename a field on the server and the client stops compiling | FIT |
 | **19** | Node supervisor for Backend Kit | A dev supervisor for the Core API (restart with backoff): the seed of the Desk sidecar | RESKIN |
 | **20** | B6 organiser CLI; B7 Express notes API | B6 = **supplier-receipts organiser** (watch a folder, sort by supplier and month). B7 = **Kitchen Notes API** (prep and recipe notes: the learner's own "Kitchen Notes" brand) | RESKIN (supporting tools) |
-| **21** | extend B7: static files, status page, proxy | The Kitchen Notes status page behind the proxy | RESKIN |
+| **21** | extend B7: static files, status page, proxy; **identity pass-through and an upstream client in front of a fake upstream** (21.8 to 21.10) | The Kitchen Notes status page behind the proxy; **the BFF core: identity middleware and a capped, cached, retrying upstream client** (the heart of AgentDesk's BFF) | RESKIN |
 | **22** | Pulse skeleton: job list, form, badges; two planted bugs | **Staff console v0:** order list, new-order form, status badges | FIT |
 | **23** | hooks; live log viewer; profile 5,000 lines | A live order-event viewer with measured render counts | FIT |
 | **24** | BFF with cookie sessions and SSE passthrough; **user A cannot see user B**; CSRF | **The multi-user core:** customer and staff sessions; the isolation test. **S3** | FIT (**Checkpoint, Day 24**) |
 | **25** | `docker compose`: API, BFF, Postgres, Redis behind nginx; GitHub Action | **The whole platform in one command.** **S1 is required here**, S8 and S9 optional | FIT |
-| **26** | routes; URL-state table; upload with progress; optimistic cancel | Orders table with filters; order detail route; menu-image upload; optimistic cancel | FIT |
+| **26** | routes (**React Router and TanStack Router, both in depth; Decision card 26**); URL-state table; upload with progress; optimistic cancel | Orders table with filters; order detail route; menu-image upload; optimistic cancel | FIT |
 | **27** | Tailwind and shadcn restyle; sortable table; chart; command palette | A prep-time and sales chart; a command palette that jumps to an order. **S6** | FIT |
 | **28** | component tests, MSW stream test, Playwright flow, a11y audit; **Checkpoint** | **Staff console v1** | FIT |
 | **29** | Vite and Vitest in depth on one app | The tooling pass on the console | FIT |
 | **30** | error capture, Web Vitals, backoff and circuit breaker, feature flag, runbook | A flag `online-ordering` with a kill switch; the runbook "orders are not arriving" | FIT |
-| **31** | ship B10, the support-ticket console; **Checkpoint** | **Customer support console:** complaints, wrong orders, refund requests | RESKIN (**Checkpoint, Day 31**) |
+| **31** | ship B10, the support-ticket console, **with TanStack Router routes, screens from the six patterns, and one hardened image** (31.8, 31.9); **Checkpoint** | **Customer support console:** complaints, wrong orders, refund requests, built the AgentDesk way | RESKIN (**Checkpoint, Day 31**) |
 | **32** | Vitest deep dive on the SSE parser and job board | A full suite for the order-event parser and the board | FIT |
 | **33** | B-motion: animated list, drag reorder, ViewTransition, skeletons | Queue reordering (priority); list-to-order-detail transition; skeletons | FIT |
 | **34** | Atlas: 4-page site, markdown blog, contact form to FastAPI | **Public website v2** (server-rendered): home, menu, stories, contact | FIT |
@@ -62,7 +62,7 @@
 | **45** | Vue: flashcards trainer and habit tracker | A **barista recipe trainer** and an **opening and closing checklist** | RESKIN |
 | **46** | port the Pulse jobs table with filters and live logs to Vue | The orders table in Vue | FIT |
 | **47** | port another view; write the comparison | Order detail in Vue; the React versus Vue comparison | FIT |
-| **48** | Capstone I: 70 percent, a vertical slice | **The launch slice:** order, pay, fulfil, report. **S4 and S13 required** | FIT |
+| **48** | Capstone I: 70 percent, a vertical slice (**option B is now an AgentDesk-class console**, 48.3) | **The launch slice:** order, pay, fulfil, report. **S4 and S13 required** | FIT |
 | **49** | finish features, states, tests, security, accessibility | All empty, loading and error states; the security checklist | FIT |
 | **50** | ship, demo, score; rubric 80+ | **R9: launch** | FIT |
 
@@ -105,7 +105,8 @@ Days 48 to 50 have about 4.5 hours of unused slot (README), which is where S4 an
 2. **The README ladder and the day files differ in detail.** The ladder says "B11 RAG Q&A on Day 41" and "B13 Document OCR as the capstone menu", while the Day 41 and Day 48 blocks describe a stub-chat Agent Console and a capstone you choose. I followed the day files and treat B11 to B13 as options inside them.
 3. **Day 4 asks for a video with captions.** The learner may not have a clip. Decide on a practice clip, or swap that item.
 4. **Backend Kit v0 has not been read.** Days 14 to 18 and 24 assume its `items` and `jobs`. I will check its real shape on Day 14 and adjust Days 14 to 18.
-5. **Days 20 and 21** (a folder organiser CLI and a Notes API) are the weakest fit. They are reskinned as supporting tools rather than forced onto the critical path.
+5. **Days 20 and 21** (a folder organiser CLI and a Notes API) are the weakest fit. They are reskinned as supporting tools rather than forced onto the critical path. *Update, 8 Dec 2026:* Day 21 now also carries the BFF's identity pass-through and upstream client (items 21.8 to 21.10), the core of AgentDesk's BFF, so Day 21 is on the critical path after all.
+6. **The work target** (added 8 Dec 2026). The learner's real job uses the same stack as AgentDesk's validation console. `AGENTDESK_TARGET_AND_GAPS.md` lists what the bootcamp teaches for it, what was missing, and the 12 items added on Days 21, 22, 26, 28, 31 and 48 so that, by Day 50, an AgentDesk-class console can be built from an empty folder without a coding assistant.
 
 ## 6. What I have not done
 - I have not read the full block of Days 3 to 50, only each day's title, project tag, lab and deliverable. I will read each block before writing that day, and this table may change.

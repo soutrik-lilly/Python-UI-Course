@@ -2,7 +2,7 @@
 
 > **Handling note:** this document describes an internal company project (AgentDesk Validation, in the EAIP Platform repository). Keep it out of anything published or shared outside the company.
 
-**Status:** proposal, 8 Dec 2026, for the learner's approval. **Nothing in `days/` has been changed.** The additions in section 5 are proposals with their real time cost; the day files change only after approval.
+**Status:** **applied on 8 Dec 2026**, with the learner's approval. The learner chose to **teach both routers in depth**. Every addition in section 5 is now in the day files, the README (counts, budget, card table), the design map, the decision playbook (new **Card 26**) and the platform files. Where each one landed: 21.8 (X4), 21.9 (X5), 21.10 (X6), 22.17 (X3), 26.13 and 26.14 (X1), 26.2 (X2), 28.11 (X9), 28.12 (X10), 31.8 (X8), 31.9 (X7), 48.3 (X11).
 
 ## 1. Why this document exists
 In the AgentDesk build, code is written by a coding assistant and pasted in under deadline pressure. The AgentDesk mentor plan even describes its steps as "small, complete, copy and paste". That gets a product delivered, but it does not make a developer.
@@ -95,8 +95,8 @@ Minutes per tier are the syllabus's own (core 9, working 4, aware 1). Slack figu
 
 | # | Day | Tier | Proposed item | Closes | Slack before -> after |
 |---|---|---|---|---|---|
-| X1 | 26 | core (replaces 26.1's React Router, which becomes working) | **TanStack Router**: file-based routes and the generated route tree; the root layout and `<Outlet/>`; `basepath`; typed search params with `validateSearch`; `beforeLoad` guards and redirects; links and params. React Router stays as recognition | G1 | 29 -> 25 (net +4) |
-| X2 | 26 | (inside 26.2, no new time) | TanStack Query, made explicit: polling with `refetchInterval` and `refetchIntervalInBackground: false`; query keys built from URL search params; `invalidateQueries` after a mutation | polling detail | 25 -> 25 |
+| X1 | 26 | core (26.13), plus Decision card 26 (26.14); React Router (26.1) **stays core**: both are taught in depth | **TanStack Router, as deeply as React Router**: file-based routes and the generated route tree; the root layout and `<Outlet/>`; `basepath`; typed search params with `validateSearch`; `beforeLoad` guards and redirects; links and params. Learned on Day 26; built in Day 31's lab | G1 | 29 -> 10 |
+| X2 | 26 | (inside 26.2, no new time) | TanStack Query, made explicit: polling with `refetchInterval` and `refetchIntervalInBackground: false`; query keys built from URL search params; `invalidateQueries` after a mutation | polling detail | 10 -> 10 |
 | X3 | 22 | working | TanStack Form: fields, validation with Zod, submit state; how it differs from React Hook Form | G8 | 38 -> 34 |
 | X4 | 21 | core | **Identity pass-through middleware** in Express: read proxy-injected identity headers; forward the caller's token upstream unchanged; a dev fallback from `.env` only outside production; no token gives 401; roles from an upstream "who am I", cached per person | G2 | 52 -> 43 |
 | X5 | 21 | core | **An upstream client for a BFF**: timeouts with `AbortController`; one retry on 429 or 503 honouring `Retry-After`; a semaphore capping concurrent calls; fan-out with `Promise.all` under the cap; a per-person TTL cache; upstream errors mapped to one sentence with a trace id | G3 | 43 -> 34 |
@@ -108,7 +108,7 @@ Minutes per tier are the syllabus's own (core 9, working 4, aware 1). Slack figu
 | X11 | 48 | (wording of 48.3) | Option (B) named an **AgentDesk-class console**: the six patterns, React 19 + TanStack Router, Query and Table + Tailwind v4, an Express BFF with identity pass-through, one Docker image; the rubric checks each pattern | target | 51 -> 51 |
 | X12 | after 21, 24, 26, 27, 31 | (the platform guard) | **Reading drills**: after learning a technique, read the matching AgentDesk or AIA UI file on your own machine (for example the identity middleware, the LKIF client, the route table, `DataTable`) and explain it in your journal. **Read, never copy**; the code stays on your machine | understanding | 15 to 25 min each, from the guard |
 
-**Total added: about 51 minutes across six days**, all inside existing slack. The Corner Cup platform guards on Days 21, 28 and 31 shrink accordingly.
+**Total added: 63 learning minutes on five days (Days 21, 22, 26, 28 and 31); Day 48 changes wording only.** All of it fits in existing slack. Day 26 is now full (10 minutes of slack, a guard of zero), so the TanStack Router build happens in Day 31's lab, which has room. The Corner Cup platform guards on Days 21, 26, 28 and 31 shrink accordingly (see the appendix).
 
 ## 6. Where the six patterns are built in the bootcamp
 The bootcamp's own ops console (**Pulse**, Days 22 to 33, also Corner Cup's staff console) already exercises each pattern:
@@ -125,7 +125,7 @@ The bootcamp's own ops console (**Pulse**, Days 22 to 33, also Corner Cup's staf
 ## 7. The test at the end
 On Days 48 to 50 the capstone is built **from an empty folder with no coding assistant** (that rule is already in the syllabus). With X11, option (B) asks for exactly the skills AgentDesk uses. If you can do that, you can build AgentDesk, or something better, without anyone's help.
 
-## 8. Decisions for the learner
-1. **Approve the additions** (section 5), all or some. The day files, the README index counts and the time plans then get updated together, and the checks are re-run.
-2. **The router:** TanStack Router taught deeply, with React Router as recognition (my recommendation, and the same choice already made for TanStack Query over SWR), or both deeply (more time).
-3. **Reading drills (X12):** they use company code, read locally only. Allowed, or not?
+## 8. Decisions
+1. **The additions: approved and applied** (8 Dec 2026).
+2. **The router: both, in depth.** React Router (26.1) and TanStack Router (26.13) are both core, with Decision card 26 to choose between them; TanStack Router is built hands-on in Day 31's lab.
+3. **Reading drills (X12): still open.** They are written into the Charter (rule B10) as optional and local only: read the matching file on your own machine, explain it, never copy it, and never send it anywhere. If company rules do not allow even that, skip them; nothing else depends on them.

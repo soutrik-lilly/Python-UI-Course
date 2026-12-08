@@ -5,9 +5,9 @@
 
 **Evidence labels:** **V** = the example was executed (here: in real Chromium). **S** = checked against primary sources or stated as a well-established concept; version- or support-sensitive details are re-verified on the day each lesson is written. Survey figures are from State of JS 2025 (published March 2026), via 2025.stateofjs.com and its summaries (InfoQ, Strapi); verify exact numbers on the survey site.
 
-**What happens to these cards.** Each is taught inside the lesson for the day shown. The 25 biggest decisions have a full card here; **every** other concept gets the short version (a *Where it is used* line and a *When NOT to use it* line) inside the lesson itself, enforced by `lesson_lint.py`. The day numbers come straight from the 50-day schedule, so they cannot drift from the syllabus.
+**What happens to these cards.** Each is taught inside the lesson for the day shown. The 26 biggest decisions have a full card here; **every** other concept gets the short version (a *Where it is used* line and a *When NOT to use it* line) inside the lesson itself, enforced by `lesson_lint.py`. The day numbers come straight from the 50-day schedule, so they cannot drift from the syllabus.
 
-**Index:** 1. Flexbox vs Grid; 2. Plain CSS vs CSS Modules vs Tailwind vs CSS-in-JS; 3. shadcn/ui vs MUI or Mantine vs your own components; 4. React vs Vue (and where Svelte fits); 5. React SPA (Vite) vs Next.js vs Astro; 6. CSR vs SSR vs SSG vs ISR vs islands; 7. Node.js vs Express vs Fastify vs Hono vs NestJS; 8. BFF (Backend for Frontend) vs calling FastAPI directly; 9. REST vs GraphQL vs tRPC vs a generated OpenAPI client; 10. SSE vs WebSocket vs polling; 11. State: useState vs Context vs Zustand vs server-state (SWR/TanStack Query) vs the URL; 12. localStorage vs IndexedDB vs cookies vs SQLite (desktop); 13. Auth: cookie sessions vs tokens in localStorage vs OIDC with PKCE; 14. Electron vs Tauri vs PWA vs native; 15. Animation: CSS vs Motion (React) vs GSAP vs View Transitions; 16. Testing: unit vs component vs end-to-end, Vitest vs Jest, Playwright vs Cypress; 17. Forms: native HTML vs React Hook Form vs server actions; 18. Charts: Recharts vs ECharts vs D3 vs raw SVG or canvas; 19. Where to deploy: static host vs Vercel vs containers vs Kubernetes; 20. Icons: SVG icon libraries vs inline SVG vs sprites vs icon fonts vs emoji; 21. Image formats and delivery: JPEG vs PNG vs WebP vs AVIF vs SVG; 22. Fonts: system stack vs self-hosted web fonts vs variable fonts vs a font CDN; 23. Error monitoring: hosted service vs self-hosted vs logs only; 24. Feature flags: configuration vs a flag service vs build-time switches; 25. Performance: what to try first
+**Index:** 1. Flexbox vs Grid; 2. Plain CSS vs CSS Modules vs Tailwind vs CSS-in-JS; 3. shadcn/ui vs MUI or Mantine vs your own components; 4. React vs Vue (and where Svelte fits); 5. React SPA (Vite) vs Next.js vs Astro; 6. CSR vs SSR vs SSG vs ISR vs islands; 7. Node.js vs Express vs Fastify vs Hono vs NestJS; 8. BFF (Backend for Frontend) vs calling FastAPI directly; 9. REST vs GraphQL vs tRPC vs a generated OpenAPI client; 10. SSE vs WebSocket vs polling; 11. State: useState vs Context vs Zustand vs server-state (SWR/TanStack Query) vs the URL; 12. localStorage vs IndexedDB vs cookies vs SQLite (desktop); 13. Auth: cookie sessions vs tokens in localStorage vs OIDC with PKCE; 14. Electron vs Tauri vs PWA vs native; 15. Animation: CSS vs Motion (React) vs GSAP vs View Transitions; 16. Testing: unit vs component vs end-to-end, Vitest vs Jest, Playwright vs Cypress; 17. Forms: native HTML vs React Hook Form vs server actions; 18. Charts: Recharts vs ECharts vs D3 vs raw SVG or canvas; 19. Where to deploy: static host vs Vercel vs containers vs Kubernetes; 20. Icons: SVG icon libraries vs inline SVG vs sprites vs icon fonts vs emoji; 21. Image formats and delivery: JPEG vs PNG vs WebP vs AVIF vs SVG; 22. Fonts: system stack vs self-hosted web fonts vs variable fonts vs a font CDN; 23. Error monitoring: hosted service vs self-hosted vs logs only; 24. Feature flags: configuration vs a flag service vs build-time switches; 25. Performance: what to try first; 26. Routing: React Router vs TanStack Router
 
 ---
 
@@ -1007,5 +1007,68 @@ A fixed order of attack: measure, fix the biggest cause, measure again.
 
 **Rule of thumb:** **Measure, fix the single biggest cause, measure again.**
 **Taught in this course:** Day 30 (Reliability, performance and safe releases)
+
+---
+
+## Card 26: Routing: React Router vs TanStack Router
+**Question:** Which client-side router should a React single-page app use?
+*Evidence: S (APIs checked against the TanStack Router documentation and quick reference, and the React Router v7 library-mode API, on 8 Dec 2026; the examples were not executed here)*
+
+**Where each is used (real life):**
+- **React Router** - the long-standing default for React apps, and the router of the Remix family (v7 merged Remix into React Router). Very likely in an existing codebase.
+- **TanStack Router** - newer React apps that want type safety end to end: typed path params, typed search params and typed links. AgentDesk's validation console uses it, with file-based routes.
+
+**Why you would choose each:**
+- React Router: the largest community and the most examples; simple to start; grows into a full framework (its framework mode) when you need server rendering.
+- TanStack Router: the search string becomes **typed, validated state** (`validateSearch`), so filters and pages in the URL are safe to read; links to routes that do not exist fail at compile time; guards run in `beforeLoad` before a route renders; it pairs naturally with TanStack Query.
+
+**How (the smallest example):** the same screen, "show failed jobs", with its filter in the URL.
+```tsx
+// React Router v7, library mode
+import { createBrowserRouter, useSearchParams } from "react-router";
+
+function Jobs() {
+  const [params, setParams] = useSearchParams();
+  const status = params.get("status") ?? "all";   // always a string: you parse and check it yourself
+  return <button onClick={() => setParams({ status: "failed" })}>Show failed (now: {status})</button>;
+}
+export const router = createBrowserRouter([{ path: "/jobs", element: <Jobs /> }]);
+```
+```tsx
+// TanStack Router, file-based: this file is src/routes/jobs.tsx, and the plugin writes routeTree.gen.ts
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { z } from "zod";
+
+export const Route = createFileRoute("/jobs")({
+  validateSearch: z.object({ status: z.enum(["all", "failed"]).optional() }),
+  beforeLoad: ({ context }) => {
+    if (!context.session) throw redirect({ to: "/login" });   // context is typed by the root route
+  },
+  component: Jobs,
+});
+
+function Jobs() {
+  const { status = "all" } = Route.useSearch();       // typed: "all" | "failed"
+  const navigate = useNavigate({ from: Route.fullPath });
+  return <button onClick={() => navigate({ search: { status: "failed" } })}>Show failed (now: {status})</button>;
+}
+```
+The difference in one line: React Router hands you the search string as text; TanStack Router hands you a typed, validated object.
+
+**Pros and cons:**
+
+| Option | Pros | Cons |
+|---|---|---|
+| React Router (library mode) | Biggest community; simple start; a path to framework mode and server rendering | Search params are untyped strings; links are not checked at compile time |
+| TanStack Router | Typed params, search and links; `validateSearch`; `beforeLoad` guards; works hand in hand with TanStack Query | Newer, smaller community; a build plugin and a generated file; more concepts up front |
+| A framework's router (Next.js, Remix) | Routing, data loading and server rendering in one | Ties you to that framework (Days 34 to 36) |
+
+**When NOT to use it:**
+- Do not switch an existing app's router without a real reason: both are good, and a migration touches every link.
+- Do not use TanStack Router's generated file as a place to edit: `routeTree.gen.ts` is rewritten by the plugin.
+- Do not treat a route guard as security in either router: the server must still check every request (Day 24).
+
+**Rule of thumb:** **Use the router the codebase already has. For a new app with a lot of state in the URL, choose TanStack Router; when you expect to grow into server rendering, choose React Router or a framework.**
+**Taught in this course:** Day 26 (React III: routing, server-state data layer, uploads and client auth); built with TanStack Router on Day 31
 
 ---

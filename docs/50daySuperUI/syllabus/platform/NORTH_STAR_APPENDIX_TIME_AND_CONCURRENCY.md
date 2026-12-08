@@ -10,16 +10,16 @@
 
 ## 1. The real time budget
 
-Every figure is from the syllabus's "Time plan" line for that day (learn, lab, self-test and slack add up to the day's hours). **Guard** = the most extra minutes a day can honestly afford for a platform step: **at most half the slack, capped at 30, and zero below 15 minutes of slack**. Total slack across the 50 days is **31.2 hours**. The guards total **12.2 hours**.
+Every figure is from the syllabus's "Time plan" line for that day (learn, lab, self-test and slack add up to the day's hours). **Guard** = the most extra minutes a day can honestly afford for a platform step: **at most half the slack, capped at 30, and zero below 15 minutes of slack**. Total slack across the 50 days is **30.2 hours** (31.2 before the AgentDesk additions of 8 Dec 2026, which used 63 minutes on Days 21, 22, 26, 28 and 31). The guards total **11.6 hours**.
 
 | Day | Hours | Project | Slack (min) | Guard | | Day | Hours | Project | Slack (min) | Guard |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 5 | SiteKit | 34 | 15 | | 26 | 3 | Pulse | 29 | 10 |
+| 1 | 5 | SiteKit | 34 | 15 | | 26 | 3 | Pulse | 10 | 0 |
 | 2 | 5 | SiteKit | 52 | 25 | | 27 | 3 | Pulse | 13 | 0 |
-| 3 | 3 | SiteKit | 39 | 15 | | 28 | 3 | Pulse | 43 | 20 |
+| 3 | 3 | SiteKit | 39 | 15 | | 28 | 3 | Pulse | 38 | 15 |
 | 4 | 3 | SiteKit | 2 | 0 | | 29 | 5 | Pulse | 3 | 0 |
 | 5 | 3 | SiteKit | 0 | 0 | | 30 | 5 | Pulse | 30 | 15 |
-| 6 | 3 | SiteKit | 0 | 0 | | 31 | 3 | Pulse | 52 | 25 |
+| 6 | 3 | SiteKit | 0 | 0 | | 31 | 3 | Pulse | 39 | 15 |
 | 7 | 3 | SiteKit | 25 | 10 | | 32 | 3 | Pulse | 1 | 0 |
 | 8 | 5 | SiteKit | 98 | 30 | | 33 | 3 | Pulse | 23 | 10 |
 | 9 | 5 | SiteKit | 88 | 30 | | 34 | 3 | Atlas | 11 | 0 |
@@ -34,13 +34,13 @@ Every figure is from the syllabus's "Time plan" line for that day (learn, lab, s
 | 18 | 3 | Backend Kit | 2 | 0 | | 43 | 5 | Pulse | 88 | 30 |
 | 19 | 3 | Desk | 37 | 15 | | 44 | 5 | Portfolio | 71 | 30 |
 | 20 | 3 | B6-B7 | 7 | 0 | | 45 | 3 | Vue | 15 | 5 |
-| 21 | 3 | B6-B7 | 52 | 25 | | 46 | 3 | Vue | 42 | 20 |
-| 22 | 5 | Pulse | 38 | 15 | | 47 | 3 | Vue | 7 | 0 |
+| 21 | 3 | B6-B7 | 30 | 15 | | 46 | 3 | Vue | 42 | 20 |
+| 22 | 5 | Pulse | 34 | 15 | | 47 | 3 | Vue | 7 | 0 |
 | 23 | 5 | Pulse | 53 | 25 | | 48 | 3 | Capstone | 51 | 25 |
 | 24 | 3 | Backend Kit | 10 | 0 | | 49 | 3 | Capstone | 92 | 30 |
 | 25 | 3 | Pulse | 11 | 0 | | 50 | 5 | Capstone | 124 | 30 |
 
-**Thirteen days have a guard of zero** (4, 5, 6, 18, 20, 24, 25, 27, 29, 32, 34, 35, 47). On those days nothing can be added: the day's own lab must already be the platform step.
+**Fourteen days have a guard of zero** (4, 5, 6, 18, 20, 24, 25, 26, 27, 29, 32, 34, 35, 47). Day 26 joined the list on 8 Dec 2026, when TanStack Router and Decision card 26 were added. On those days nothing can be added: the day's own lab must already be the platform step.
 
 **Day 2 is over budget, and I caused it.** Its slack was 52 minutes. Part 0 (about 45 minutes) and exercise E0 (15 minutes) are my own estimates, unmeasured with a real learner, and together they consume more than the slack. Day 2 therefore has no room for anything else.
 
@@ -50,14 +50,14 @@ The spine lists back-end side-quests S1 to S13 and marks some as **required** by
 
 | Side-quest (from `PROJECT_SPINE.md`) | Window | Slack in the window | Slack on the required day | Verdict |
 |---|---|---|---|---|
-| S1 Data model and migrations | Day 14 to 25 | 399 min over 12 days | 11 | enough in total, but scattered: **schedule it onto the big-slack days** |
-| S2 Order correctness | Day 14 to 24 | 388 min over 11 days | 10 | same as S1 |
+| S1 Data model and migrations | Day 14 to 25 | 373 min over 12 days | 11 | enough in total, but scattered: **schedule it onto the big-slack days** |
+| S2 Order correctness | Day 14 to 24 | 362 min over 11 days | 10 | same as S1 |
 | **S3 Auth and roles** | **Day 24 to 24** | **10 min over 1 day** | **10** | **cannot be done as scheduled.** Day 24's lesson is 100 of 110 minutes. Move it earlier |
 | S4 Payments (mock) | Day 44 to 48 | 186 min over 5 days | 51 | feasible |
-| S6 Reporting views | Day 27 to 42 | 483 min over 16 days | 34 | feasible |
+| S6 Reporting views | Day 27 to 42 | 465 min over 16 days | 34 | feasible |
 | S13 Load test | Day 48 to 50 | 267 min over 3 days | 124 | feasible (matches the spine's "about 4.5 hours") |
 
-**Suggested fix for S3:** land its server half (hashing, sessions the BFF can validate, role checks, per-shop scoping) on **Days 21 to 23**, which have 52, 38 and 53 minutes of slack (143 in all), and keep only the "user A cannot see user B" test for Day 24, where the lab already asks for it.
+**Suggested fix for S3:** land its server half (hashing, sessions the BFF can validate, role checks, per-shop scoping) on **Days 21 to 23**, which have 30, 34 and 53 minutes of slack (117 in all, after the 8 Dec 2026 additions), and keep only the "user A cannot see user B" test for Day 24, where the lab already asks for it.
 **Where the big slack is** (for any side-quest that needs a long stretch): Days 8 (98), 9 (88), 12 (61), 16 (84), 36 (62), 37 (61), 43 (88), 44 (71), 49 (92) and 50 (124).
 **The quests are not sized.** The spine says "a short brief", but no brief exists yet, so these windows show only that the time exists in total. Each brief needs an honest minute estimate before anyone relies on it.
 
