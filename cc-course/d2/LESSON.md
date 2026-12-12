@@ -1,9 +1,9 @@
-# Day 2 - CSS: making Corner Cup look right on every screen
+# Day 2 - CSS (Cascading Style Sheets): making Corner Cup look right on every screen
 
 **Characters:** Priya (the owner of the coffee shop Corner Cup), Meera (a customer), Dev (a barista who runs the staff order board), Rahul (a regular who uses a keyboard and a screen reader), and you (the engineer who builds Corner Cup's website).
 
 ## The story
-On Day 1 you built Corner Cup's site as plain HTML: four linked pages, no styling. On Sunday morning Priya forwards six screenshots from her old phone, plus a message from Dev: *"The site looks wrong on my phone. Please fix it."* On your laptop everything looks fine.
+On Day 1 you built Corner Cup's site as plain HTML (HyperText Markup Language): four linked pages, no styling. On Sunday morning Priya forwards six screenshots from her old phone, plus a message from Dev: *"The site looks wrong on my phone. Please fix it."* On your laptop everything looks fine.
 
 | # | What Priya sees | Solved in |
 |---|---|---|
@@ -35,9 +35,9 @@ This is Week 1 of the mentor edition (`WEEKS.md`). The process is `method/RUNBOO
 
 **Time, honestly:** Day 2 takes all five weekday hours, because it is the foundation everything else stands on. The learning of Days 3 to 5 therefore moves to the weekend, and about 2.5 hours spill into Week 2, whose buffer (4 hours) absorbs it (`WEEKS.md`).
 
-**What you need:** your starter folder `d2/start/` (your Day 1 site, tidied: `index.html`, `pages/menu.html`, `pages/recipe.html`, `pages/login.html`, `images/lemon-pasta.jpg`, and the stylesheets in `css/`: `old.css`, which you must not edit, and your empty `style.css`). A text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, opened with Cmd+Option+I. You install nothing.
+**What you need:** your starter folder `d2/start/` (your Day 1 site, tidied: `index.html`, `pages/menu.html`, `pages/recipe.html`, `pages/login.html`, `images/lemon-pasta.jpg`, and the stylesheets in `css/`: `old.css`, which you must not edit, and your own `style.css`, which already holds one line you wrote, `h1 { color: teal; }`: keep it, Step 3 shows why a later rule beats it). A text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, opened with Cmd+Option+I. You install nothing.
 
-**Python bridge:** wherever a CSS idea has a Python counterpart, a short box maps it. CSS is not a programming language, so there are fewer than in later weeks.
+**From Python:** wherever a CSS idea has a Python counterpart, a short box maps it. CSS is not a programming language, so there are fewer than in later weeks.
 
 ---
 
@@ -86,7 +86,7 @@ Elements sit inside other elements (**nesting**), which makes a tree: the outer 
 
 **class and id** are the handles CSS uses. `class="card featured"` can be shared by many elements (CSS picks it with `.card`). `id="checkout"` is unique on the page (CSS picks it with `#checkout`). Style with classes; keep ids for link targets, as `href="#hours"` in the hero jumps to `id="hours"`.
 
-**Python bridge:** if you have used BeautifulSoup, you already know CSS selectors: `soup.select(".card")` finds the same six elements that the CSS rule `.card { ... }` styles, and the parsed tree you walk in BeautifulSoup is the DOM.
+**From Python:** if you have used BeautifulSoup, you already know CSS selectors: `soup.select(".card")` finds the same six elements that the CSS rule `.card { ... }` styles, and the parsed tree you walk in BeautifulSoup is the DOM.
 
 **In real life:** Priya's old designer built the page from forty nested `div` elements named `box1` and `red-box`. When the brand turned brown, `red-box` was a lie nobody dared rename, and screen-reader users like Rahul got no landmarks. The new page says what things are.
 
@@ -126,7 +126,7 @@ Elements sit inside other elements (**nesting**), which makes a tree: the outer 
         +-- menu.html ......... href="../css/style.css"   (.. = up to start/, then into css/)
 ```
 
-**Python bridge:** `..` is exactly `Path(__file__).parent.parent` in pathlib: go up one level, then down into a folder.
+**From Python:** `..` is exactly `Path(__file__).parent.parent` in pathlib: go up one level, then down into a folder.
 
 **In real life:** Priya wants a Christmas look in December. Because all styling lives in one external file, you swap the file and touch no HTML. And when a path is wrong, the page still works, just unstyled, which is the benefit of Day 1's meaningful HTML.
 
@@ -157,7 +157,7 @@ margin: 0 auto;            /* centres a block with a set width: a 300px box in a
 ```css
 .a { colour: red; background: yellow; }                  /* typo: ignored; background still applies */
 .b { color: red background: yellow; font-weight: 700; }  /* missing semicolon: that line is lost; font-weight survives */
-.c { margin: 10; }                                       /* no unit: ignored (0px) when the page starts with <!doctype html> */
+.c { margin: 10; }                                       /* no unit: ignored when the page starts with <!doctype html>; a div keeps 0, a p keeps its 16px */
 ```
 
 Without `<!doctype html>`, the browser falls into an old **quirks mode** that accepts `margin: 10`, one more reason every page starts with that line.
@@ -275,7 +275,7 @@ When several rules set the same property on one element, the **cascade** picks o
 
 **Inheritance:** text properties (`color`, `font-family`, `font-size`, `line-height`) pass from parent to child; box properties (`margin`, `padding`, `border`, `background`) never do.
 
-**Python bridge:** the cascade is a precedence order, like pydantic-settings, where arguments passed in code beat environment variables, which beat the `.env` file, which beat the defaults. The final tie-break is like `{**defaults, **overrides}`: for the same key, the later one wins.
+**From Python:** the cascade is a precedence order, like pydantic-settings, where arguments passed in code beat environment variables, which beat the `.env` file, which beat the defaults. The final tie-break is like `{**defaults, **overrides}`: for the same key, the later one wins.
 
 **In real life:** this is screenshot 1. `old.css` has `#checkout .btn { background: blue; }` (1, 1, 0); yours is `.order` (0, 1, 0). The old rule wins in round 3, before the file order is ever looked at. The tempting fix, `!important`, starts a war: the next person needs `!important` to beat yours.
 
@@ -309,7 +309,7 @@ The same colour can be written as a name, **hex** (`#6b3f1d`), **RGB (red, green
 .card  { border: 1px solid var(--brand, #333); }   /* #333 is used if --brand is missing */
 ```
 
-**Python bridge:** a custom property on `:root` is a module-level constant every component reads; change it once and every use changes.
+**From Python:** a custom property on `:root` is a module-level constant every component reads; change it once and every use changes.
 
 **In real life:** Priya darkens the brand brown: one line, forty places updated. Dimming a sold-out card with `opacity: 0.5` also fades its text below 4.5 : 1 and fades its button, so use a lighter background and a label instead.
 
@@ -439,7 +439,7 @@ A **font stack** lists fonts to try (`system-ui, sans-serif`: the device's own f
 .blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 ```
 
-The prefixed `-webkit-line-clamp` works in all current browsers; check MDN for the status of the standard, unprefixed property before relying on it.
+The prefixed `-webkit-line-clamp` works in all current browsers; check MDN (Mozilla Developer Network) for the status of the standard, unprefixed property before relying on it.
 
 **In real life:** "Cinnamon Oat Flat White with Salted Caramel and Extra Shot" wraps to four lines on a narrow card; the ellipsis keeps it on one.
 
@@ -621,6 +621,13 @@ Read it as "as many columns as fit at 220 px or more, sharing the rest". Measure
 | inside a card | Flexbox | one column, button at the bottom |
 | sign-in form labels and fields | Grid | two aligned columns |
 
+```css
+/* Grid for the page, Flexbox inside a component */
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.card  { display: flex; flex-direction: column; }
+.card .order { margin-top: auto; }
+```
+
 **In real life:** a pricing table built with wrapping Flexbox looks right until one description is longer and the rows stop lining up; as a Grid they line up by construction.
 
 **Try it (the mix-and-match drill, part 1):** build the header **twice**, once with Flexbox and once with Grid, and the gallery **twice**, with `flex-wrap` and with Grid `auto-fit`. Write a decision record for each (the format is in `STACK_ATLAS.md`, section 6).
@@ -681,7 +688,7 @@ Remove `flex-wrap: wrap` from the header and narrow to 360 px. Then remove `min(
 
 The specification's author has explained that the content-based minimum is deliberate; you must say so when you *do* want a region to shrink and scroll.
 
-**In real life:** screenshot 5, and a real pattern: open-source chat components (Nuxt UI's) set `min-h-0` on the container around their scrolling messages, and public bug reports describe lists with `overflow: auto` that would not scroll because an ancestor never reset its minimum.
+**In real life:** screenshot 5, and a real pattern: the chat components of Nuxt UI (user interface), an open-source Vue library, set `min-h-0` on the container around their scrolling messages, and public bug reports describe lists with `overflow: auto` that would not scroll because an ancestor never reset its minimum.
 
 **Try it.** Exercise H1 holds this exact bug. In DevTools click up from the list through each ancestor; the one as tall as all its content is the broken link.
 
@@ -712,7 +719,7 @@ The specification's author has explained that the content-based minimum is delib
 
 **In real life:** screenshot 6. The popup lived inside a card with `transform: scale(1)` for a hover effect; its `z-index: 9999` ranked only inside the card, which as a whole sat below the header's 10. Raising the number does nothing; move the popup to be a child of `body`, or remove the transform.
 
-**Try it.** Add `.site-header { position: sticky; top: 0; background: var(--cream); z-index: 10; }` and scroll (measured: its top stays at 0). Add a `<span class="badge">New</span>` with `.card { position: relative; }` and `.badge { position: absolute; top: 0.5rem; right: 0.5rem; }` (measured: 8 px from the card's corner).
+**Try it.** Add `.site-header { position: sticky; top: 0; background: var(--cream); z-index: 10; }` and scroll (measured: its top stays at 0). Add a `<span class="badge">New</span>` with `.card { position: relative; }` and `.badge { position: absolute; top: 0.5rem; right: 0.5rem; }` (measured: 8 px inside the card's 1 px border, so 9 px from its outer edge, because offsets count from inside the border).
 
 **Watch out:** if `z-index` seems to do nothing, stop raising it and look for `transform`, `opacity` or `filter` on an ancestor.
 
@@ -849,6 +856,7 @@ Before today, Corner Cup was four plain pages. Now it is one consistently styled
 - **HTML** (HyperText Markup Language): the text that says what is on a page.
 - **MDN** (Mozilla Developer Network): a free web reference.
 - **RGB** (red, green, blue): a colour as three numbers.
+- **UI** (user interface): everything on the screen a person sees and uses.
 - **W3C** (World Wide Web Consortium): the group that publishes web standards.
 - **WCAG** (Web Content Accessibility Guidelines): the standard for accessible web content.
 

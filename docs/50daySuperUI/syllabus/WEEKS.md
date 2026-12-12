@@ -27,6 +27,8 @@
 ## Week 1 - CSS, responsive design, HTML and CSS in depth, Tailwind
 **Mon 14 Dec 2026 to Sun 20 Dec 2026.** Learning 402 min, labs and self-tests 345 min. **102 min of learning do not fit in the five weekday hours and move to Saturday.** **Tight week:** about 30 minutes of buffer.
 
+**Revised 11 Dec 2026, after Day 2 was rebuilt as five sessions:** Day 2 takes **all five weekday hours** (Mon to Fri, one session each) and its lab on Saturday, because it is the foundation of every later day. The learning of Days 3 to 5 therefore moves to the weekend, and about **2.5 hours spill into Week 2**, whose buffer (243 minutes) absorbs it. Week 2 then has about 1.5 hours of buffer left.
+
 | Day | Title | Project | Items (core / decision / working / aware) | Decision cards |
 |---|---|---|---|---|
 | 2 | CSS: the cascade, Flexbox and Grid | P1 SiteKit | 15 (10 / 1 / 3 / 1) | Card 1: Flexbox vs Grid |

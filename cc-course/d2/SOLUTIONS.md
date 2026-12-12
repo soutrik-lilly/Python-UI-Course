@@ -310,7 +310,7 @@ Answer every question first, closed book. Then compare.
 9. `z-index` ranks only inside a stacking context. If an ancestor has `transform`, `opacity` below 1 or `filter`, it creates a context, and the child can never rise above that ancestor's siblings.
 10. `div` is a block box and `span` an inline one, both without meaning. A class can be shared by many elements; an id is unique on the page.
 11. `<link rel="stylesheet" href="../css/style.css">`: up one folder to `start/`, then into `css/`.
-12. `colour: red;` is ignored (not a property); `margin: 10;` is ignored in standards mode (no unit), so the margin stays 0. CSS reports neither error.
+12. `colour: red;` is ignored (not a property); `margin: 10;` is ignored in standards mode (no unit), so the margin keeps the value it would otherwise have (0 on a `div`, 16 px on a paragraph). CSS reports neither error.
 13. `margin: 10px 20px` is 10 px top and bottom and 20 px left and right. `margin: 0 auto` centres a block that has a set width.
 14. `color` is a text property, so it inherits from `body`. A button does inherit, but the browser's own stylesheet sets its font, and that explicit value beats inheritance, so you add `font: inherit`.
 15. Importance and origin; cascade layers; specificity; then the order in the source (the later rule wins a tie).
