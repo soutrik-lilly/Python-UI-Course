@@ -2,7 +2,7 @@
 
 > **Terms in this file** (CSS, UI, DevTools and so on) are explained in the **Glossary at the end of `LESSON.md`**.
 
-**Do not read this until you have tried the exercise.** For each one: how to think about it, then the answer (a copy-ready `<style>` block to replace the one in your starter), then a different way to do it, then short answers to the interview questions. The answers show *how to reason*; do not memorise them.
+**The solution gate (`method/RUNBOOK.md`, section 4): open an answer only after 25 minutes of honest work on that exercise, note in your journal what you tried and where you were stuck, and rewrite the solution from memory the next day.** For each exercise: how to think about it, the answer (a copy-ready `<style>` block to replace the one in your starter), a different way to do it, short answers to the interview questions, and the common wrong answers. The answers show *how to reason*; do not memorise them. The answers to the lesson's "Check yourself" are at the end.
 
 ---
 
@@ -104,6 +104,24 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 }
 ```
 
+**Part 4: the sign-in card on your real `pages/login.html`.** Think: the form is one box to centre horizontally (`max-width` plus `margin: auto`), and inside it labels and fields must line up in two columns, which is a Grid job. The button is the fifth child, so it must span both columns.
+```css
+.signin {
+  display: grid;
+  grid-template-columns: auto 1fr;   /* labels as wide as the longest; fields take the rest */
+  gap: 0.75rem 1rem;
+  align-items: center;
+  max-width: 24rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #d9c9b6;
+  border-radius: 12px;
+}
+.signin button { grid-column: 1 / -1; }   /* from the first column line to the last */
+```
+Measured in Chrome at 1000 px: the card is 384 px wide (24 rem) and centred. At 320 px it shrinks with the screen, because `max-width` is a ceiling, not a fixed size.
+
 **Extra challenge (a very short screen).** With `align-items: center`, a dialog taller than the screen is cut off at the top and cannot be reached. The safe pattern is to let the *item* centre itself with auto margins and let the backdrop scroll:
 
 ```css
@@ -117,7 +135,7 @@ When there is spare space `margin: auto` centres the dialog. When there is none,
 - *Four ways to centre:* Flexbox (`justify-content` and `align-items`), Grid (`place-items: center`), auto margins on a flex or grid item, and `text-align: center` for text only. A fifth, older, is `position: absolute` with a `transform`. Use Flexbox or Grid for boxes, `text-align` for words.
 - *What `flex: 1` means:* `1 1 0%`. The item may grow and shrink and starts from zero, so the spare space is shared equally. Give it to the one item that should fill the rest of a row, like a text box next to a button.
 - *Why `margin: auto` works in a flex container:* auto margins soak up the free space on that side, so an item with auto margins on both sides sits in the middle. In normal text flow, auto only centres horizontally for a block with a width.
-- *What is wrong with the absolute-and-transform trick:* it works, but it takes the item out of the flow so the container cannot size to it, a `transform` creates a new stacking context (which can hide the popup, Part 6), and it needs more code than Grid's one line.
+- *What is wrong with the absolute-and-transform trick:* it works, but it takes the item out of the flow so the container cannot size to it, a `transform` creates a new stacking context (which can hide the popup, Session 5), and it needs more code than Grid's one line.
 
 **Common wrong answers.** Centring the *dialog* with `margin: 0 auto` (horizontal only); putting `align-items` on the dialog instead of the backdrop; forgetting the width limit, so the dialog touches the screen edge on a small phone.
 
@@ -269,10 +287,30 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 **Interview answers.**
 - *Why Grid for the shell and Flexbox for the rows:* the shell has two axes that must line up (rows *and* columns), which is Grid's job. A row of one name and one button has a single axis and should adapt to its content, which is Flexbox. The other way round, a Flexbox shell cannot make a sidebar and a content area line up in a clean two-column, two-row structure without hacks, and a Grid for each order row is more code for no gain.
 - *Why `1fr` needs `minmax(0, 1fr)`:* `1fr` means `minmax(auto, 1fr)`. The `auto` minimum is the content's height, so the row refuses to be shorter than thirty orders. `minmax(0, 1fr)` sets the minimum to zero. The same is true of a `1fr` *column*: with plain `1fr` columns, long no-wrap names stretched the column wider than a 360 or 600 pixel screen and the page scrolled sideways.
-- *Margin collapse and the heading:* it does not apply here. `.board` is a flex container, so the `<h1>` inside it is a flex item, and the margins of flex items do not collapse (neither with each other nor with the container). If `.board` were an ordinary block with no padding or border, the heading's top margin could escape through the top of the board and push the whole board down, which is the parent-and-child collapse from 2.1.
+- *Margin collapse and the heading:* it does not apply here. `.board` is a flex container, so the `<h1>` inside it is a flex item, and the margins of flex items do not collapse (neither with each other nor with the container). If `.board` were an ordinary block with no padding or border, the heading's top margin could escape through the top of the board and push the whole board down, which is the parent-and-child collapse from 3.1.
 - *The stacking problem with a drawer:* if the drawer were a popup positioned over the board, and an ancestor had a `transform` or `opacity` below 1, the drawer's `z-index` would only rank inside that ancestor's stacking context, and could end up behind the top bar. Keep overlays as direct children of `body`.
 - *`100vh` or `100dvh`:* `100dvh`, because on a phone `100vh` is taller than the visible area while the toolbar shows.
 
-**Extra challenge answer.** `.topbar { position: sticky; top: 0; z-index: 10; }`. A `z-index` on it only works against its *siblings in the same stacking context*, so if a later sibling or an ancestor creates its own context with a higher position, the number will not help. This is Part 6 again.
+**Extra challenge answer.** `.topbar { position: sticky; top: 0; z-index: 10; }`. A `z-index` on it only works against its *siblings in the same stacking context*, so if a later sibling or an ancestor creates its own context with a higher position, the number will not help. This is Session 5 again.
 
 **Common wrong answers.** Adding `overflow: auto` to `.shell` (the whole shell scrolls, the top bar goes with it); setting a pixel `height` on `.orders`; hiding the sidebar completely on a phone (Dev loses navigation); forgetting that the media query must also change the row template; leaving the columns as plain `1fr`, so long no-wrap names make the page scroll sideways.
+
+---
+
+## Check yourself: the answers
+Answer every question first, closed book. Then compare.
+1. `#a .b:hover` is (1, 2, 0); `div p.b` is (0, 1, 2). The first wins: one id beats any number of classes.
+2. 374 px (340 + 2 x 16 + 2 x 1). With `border-box` it would be 340.
+3. 24 px: vertical margins collapse into the larger one.
+4. One axis: Flexbox. Rows and columns that must line up: Grid. Grid for the page, Flexbox inside components.
+5. A flex item's minimum height is, by default, its content's height, so it never shrinks below its content and never needs to scroll. `min-height: 0` removes that minimum (for a grid track, write `minmax(0, 1fr)`).
+6. `vh` assumes the browser's toolbars are hidden, so `100vh` is taller than the visible area while they show. `100dvh` follows the real visible height.
+7. `flex: 1 1 0%`: it may grow and shrink, and starts from zero, so spare space is shared equally.
+8. Both make as many columns as fit. `auto-fill` keeps empty columns; `auto-fit` collapses them, so the items stretch (measured: two cards at 1000 px were 456 px wide with `auto-fit`, 220 px with `auto-fill`).
+9. `z-index` ranks only inside a stacking context. If an ancestor has `transform`, `opacity` below 1 or `filter`, it creates a context, and the child can never rise above that ancestor's siblings.
+10. `div` is a block box and `span` an inline one, both without meaning. A class can be shared by many elements; an id is unique on the page.
+11. `<link rel="stylesheet" href="../css/style.css">`: up one folder to `start/`, then into `css/`.
+12. `colour: red;` is ignored (not a property); `margin: 10;` is ignored in standards mode (no unit), so the margin stays 0. CSS reports neither error.
+13. `margin: 10px 20px` is 10 px top and bottom and 20 px left and right. `margin: 0 auto` centres a block that has a set width.
+14. `color` is a text property, so it inherits from `body`. A button does inherit, but the browser's own stylesheet sets its font, and that explicit value beats inheritance, so you add `font: inherit`.
+15. Importance and origin; cascade layers; specificity; then the order in the source (the later rule wins a tie).

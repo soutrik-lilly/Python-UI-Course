@@ -2,17 +2,18 @@
 
 > **Terms in this file** (CSS, UI, DevTools and so on) are explained in the **Glossary at the end of `LESSON.md`**. Look them up there if you are unsure.
 
-Six exercises, easy to hard. **E0** is the warm-up that checks Part 0 (the basics). Do **E0, E1, M1 and H1** in the lab: each one is a layout or a skill you use in the lab, so there is no separate extra work. **E2 and M2** are extra practice, and they are also what an interviewer asks about, so keep them.
+Six exercises, easy to hard, each tied to a session of `LESSON.md`. Do **E0, E1, M1 and H1** in the Saturday lab (they are the layouts of your real site). **E2 and M2** are extra practice, and they are what an interviewer asks about, so keep them.
 
-How to work: save each starter as a file and open it in Chrome. Try it yourself first. If you are stuck, read **one hint at a time**. When you think you are done, check yourself by **resizing the window** (DevTools device toolbar, Cmd+Shift+M, at 360 and 1440 pixels wide) and then compare with `SOLUTIONS.md`. Then do the **extra challenge**, and say your answer aloud in about a minute.
+**How to work (the runbook's rules):** type everything yourself. When stuck, climb the **hint ladder one rung at a time**: hints 1 to 3 below, then hint 4 (the official docs page named under each exercise), and only then ask the mentor for a partial answer. Check yourself by **resizing the window** (DevTools device toolbar, Cmd+Shift+M, at 360, 700 and 1440 pixels). **The solution gate:** open `SOLUTIONS.md` for an exercise only after **25 minutes** of honest work, note in your journal where you were stuck, and rewrite the solution from memory the next day. Then do the **extra challenge**, and explain your answer aloud in about a minute.
 
 You install nothing. Each starter is one HTML file with its CSS inside a `<style>` block, so you can test it by opening the file directly.
 
 ---
 
 ## E0 - Coffee of the day: a first page from nothing (15 minutes)
+**When:** the Saturday lab warm-up. Uses Session 1.
 
-**The situation.** Dev wants a tiny page for the counter tablet that shows today's special. You will write it from nothing, in two files: `e0.html` and `e0.css`. There is no starter code and there are no steps. This checks that the basics from Part 0 have landed.
+**The situation.** Dev wants a tiny page for the counter tablet that shows today's special. You will write it from nothing, in two files: `e0.html` and `e0.css`. There is no starter code and there are no steps. This checks that the basics from Session 1 have landed.
 
 **What to do.**
 
@@ -50,11 +51,14 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - What inherited from `body` on this page, and what did not?
 - What happens to this page if `e0.css` fails to load?
 
+**Hint 4 (the docs):** MDN on `margin` (https://developer.mozilla.org/en-US/docs/Web/CSS/margin) and `max-width` (https://developer.mozilla.org/en-US/docs/Web/CSS/max-width).
+
 **Extra challenge.** Add a second `<article class="special">` with a different drink. What changed automatically, and what would have broken if you had used `#special` in the CSS? Then add a currency sign before the amount with `.amount::before`, and say why that sign is only decoration.
 
 ---
 
 ## E1 - The sign-in popup stuck in the corner (10 minutes)
+**When:** the Saturday lab (15 minutes with part 4). Uses Session 4 (4.2).
 
 **The situation.** Meera taps "Sign in" and the popup appears jammed in the top-left corner of the screen. Priya wants it in the middle, on every phone and on your laptop. Save this as `e1.html`:
 
@@ -90,6 +94,7 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 1. Centre the dialog, horizontally and vertically, using **Flexbox**.
 2. Then change it to use **Grid** instead, with as little CSS as you can.
 3. Make sure the dialog never touches the screen edge on a 320-pixel-wide phone.
+4. **On your real site:** in `pages/login.html`, make `form.signin` a card (a maximum width of 24 rem, padding, a border, rounded corners), centred in the page, with the labels and fields in two aligned columns using Grid. The form's children are label, input, label, input, button, so the button needs `grid-column: 1 / -1`.
 
 **How you know you are right.**
 - At 1440 x 900 and at 360 x 640 the dialog sits in the exact middle of the screen.
@@ -98,7 +103,7 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 
 **Hints.**
 1. The backdrop is the *container* that should do the centring, not the dialog. Which two properties of a flex container place items on each axis?
-2. Grid can centre a single child in one line, with a property you met in 3.2.
+2. Grid can centre a single child in one line, with a property you met in 4.2.
 3. For the width: the dialog should be 320 px *or* the screen width minus some space, whichever is smaller. A CSS function called `min()` does exactly that: `min(320px, 100% - 2rem)`.
 
 **Questions an interviewer might ask next:**
@@ -107,13 +112,16 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - Why does `margin: auto` centre an item inside a flex container, when it does nothing for text?
 - What is wrong with centring using `position: absolute; top: 50%; left: 50%`?
 
-**Extra challenge.** On a very short screen (say 360 x 300) the dialog is taller than the screen, and its top is cut off. Make the backdrop scroll instead, so every part of the dialog can be reached.
+**Hint 4 (the docs):** MDN on `justify-content` (https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content), `place-items` (https://developer.mozilla.org/en-US/docs/Web/CSS/place-items) and `min()` (https://developer.mozilla.org/en-US/docs/Web/CSS/min).
+
+**Extra challenge.** On a very short screen (say 360 x 120) the dialog is taller than the screen, and its top is cut off. Make the backdrop scroll instead, so every part of the dialog can be reached.
 
 ---
 
 ## E2 - The button that stays blue (10 minutes, extra practice)
+**When:** extra practice, any time after Session 2.
 
-**The situation.** This is the Order button from Part 1. You may not edit `old.css`, because other pages still depend on it. Priya wants the button brown. Save this as `e2.html`:
+**The situation.** This is the "Place order" button from Session 2. You may not edit `old.css`, because other pages still depend on it. Priya wants the button brown. Save this as `e2.html`:
 
 ```html
 <!doctype html>
@@ -158,11 +166,14 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - What does `:where()` do to specificity, and why would a CSS library use it?
 - If two selectors have the same specificity, which wins?
 
+**Hint 4 (the docs):** MDN on specificity (https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) and `@layer` (https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
+
 **Extra challenge.** Add a `:hover` colour that is darker than the brown but still has a contrast ratio of at least 4.5 : 1 against the white text. Check it with a contrast checker.
 
 ---
 
 ## M1 - Menu cards that line up (20 minutes)
+**When:** the Saturday lab, directly on the `.cards` of your `index.html` (this sandbox file is there if you want a clean start). Uses Session 4 (4.3, 4.4).
 
 **The situation.** Priya looks at the menu on her tablet: the cards have different heights, so the Order buttons are ragged, and on her phone the cards poke out past the edge. She wants: one column on a phone, more columns on wider screens, cards of equal height, and the Order buttons lined up along the bottom. Save this as `m1.html`:
 
@@ -216,11 +227,14 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - Why do the buttons line up with `margin-top: auto`, and why does that need the card to be a flex column?
 - How would you make the long drink name show an ellipsis instead of wrapping?
 
+**Hint 4 (the docs):** MDN on `repeat()` (https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) and `minmax()` (https://developer.mozilla.org/en-US/docs/Web/CSS/minmax).
+
 **Extra challenge.** Delete four of the cards, leaving two, and predict what the layout will do with `auto-fit` and with `auto-fill`. Then test both and see if you were right.
 
 ---
 
 ## M2 - The chat page that will not scroll (20 minutes, extra practice)
+**When:** extra practice after Session 5 (5.1).
 
 **The situation.** Corner Cup's staff chat has a header, a long message list and a composer at the bottom. The header and the composer must stay in place and only the messages should scroll. Right now the whole page scrolls, so the composer disappears off the bottom. Save this as `m2.html`:
 
@@ -282,11 +296,14 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - What is the difference between `overflow: hidden`, `auto` and `scroll`?
 - Why is `100dvh` better than `100vh` on a phone?
 
+**Hint 4 (the docs):** MDN on `min-height` (https://developer.mozilla.org/en-US/docs/Web/CSS/min-height) and `overflow` (https://developer.mozilla.org/en-US/docs/Web/CSS/overflow).
+
 **Extra challenge.** Make the list start scrolled to the bottom (newest message visible). This is hard with CSS alone, so look up `flex-direction: column-reverse` and decide whether you would use it.
 
 ---
 
 ## H1 - The staff board that works on a phone (40 minutes)
+**When:** started in Session 5's build, finished in the Saturday lab. Uses Sessions 4 and 5.
 
 **The situation.** Dev runs the kitchen from the staff order board on his phone and on a tablet on the counter. The board is a page shell: a top bar, a sidebar with links, and a list of orders. Two things are wrong: the order list will not scroll (the whole page scrolls and the top bar disappears), and on a phone it is unusable. You will fix both and explain every layout choice. (The small `<script>` only fills the list with 30 orders so there is something to scroll; JavaScript starts on Day 7.) Save this as `h1.html`:
 
@@ -352,7 +369,7 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 **Hints.**
 1. Click each ancestor of `.orders` in DevTools and open the **Computed** tab. One of them is as tall as all 30 orders: that is the broken link.
 2. A grid track written `1fr` really means `minmax(auto, 1fr)`. What would you write instead? Remember that the **columns** have the same hidden minimum as the rows, so test at 360 *and* 600 pixels wide.
-3. For the long names, you met the same trap in the *width* direction in 3.2. For the drawer, inside the media query change the shell to one column and make the summary visible (on desktop it is hidden by your own CSS).
+3. For the long names, you met the same trap in the *width* direction in 4.2. For the drawer, inside the media query change the shell to one column and make the summary visible (on desktop it is hidden by your own CSS).
 
 **Questions an interviewer might ask next:**
 - Why Grid for the shell and Flexbox for the rows? What would go wrong the other way round?
@@ -360,5 +377,7 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - What is margin collapse, and could it affect the heading at the top of the board?
 - If the drawer needed to appear on top of the board, what stacking-context problem could you meet?
 - `100vh` or `100dvh`, and why?
+
+**Hint 4 (the docs):** MDN on `minmax()` (https://developer.mozilla.org/en-US/docs/Web/CSS/minmax), media queries (https://developer.mozilla.org/en-US/docs/Web/CSS/@media) and `<details>` (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details).
 
 **Extra challenge.** Make the top bar `position: sticky` so it stays visible even if some other part of the page scrolls, and say what stops a `z-index` on it from working inside the board.
