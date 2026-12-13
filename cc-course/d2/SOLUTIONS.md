@@ -72,7 +72,10 @@ h1 { color: #6b3f1d; line-height: 1.2; }
 - *What inherited:* `color`, `font-family` and `line-height` passed from `body` to the headings and paragraphs. The button did not take the font on its own (hence `font: inherit`), and `background`, `margin`, `padding` and `border` never inherit.
 - *If `e0.css` fails to load:* the browser shows the page with its default styles: black serif text, a grey button, no card. It is plain, but it is readable and the button works, because the HTML is meaningful.
 
-**Extra challenge answer.** A second `<article class="special">` gets the full style with no new CSS. If the rules had used `#special`, the second card would be unstyled, and two elements with the same id would be invalid HTML. For the currency sign, `.amount::before { content: "$"; }` works, but text added with `content:` is not reliably read by every screen reader, so a price that people must hear should be in the HTML itself.
+**Extra challenge answer.** A second `article` with the class `special` gets the full style with no new CSS. If the rules had used `#special`, the second card would be unstyled, and two elements with the same id would be invalid HTML. For the currency sign, the rule below works, but text added with `content:` is not reliably read by every screen reader, so a price that people must hear should be in the HTML itself.
+```css
+.amount::before { content: "$"; }
+```
 
 **Common wrong answers.** Using a `div` for the price instead of a `span` (it breaks the sentence onto a new line); selecting `#special`; setting `width: 24rem` instead of `max-width` (the card then overflows a 320 px phone); forgetting `font: inherit` so the button looks different; and writing `margin: 0 auto` on the `span`s.
 
@@ -165,7 +168,10 @@ When there is spare space `margin: auto` centres the dialog. When there is none,
 
 (In the single-file starter, you can show the same idea by placing the old rule in `@layer legacy { ... }`.)
 
-**Answer C: `!important`.** `.btn { background: #6b3f1d !important; }` also works, and it is the one to avoid: the next person needs `!important` to beat yours.
+**Answer C: `!important`.** The rule below also works, and it is the one to avoid: the next person needs `!important` to beat yours.
+```css
+.btn { background: #6b3f1d !important; }
+```
 
 **Interview answers.**
 - *Specificity of `#checkout .btn`, and of `.btn:hover`:* 1, 1, 0 and 0, 2, 0 (the class and the `:hover` pseudo-class).
@@ -200,7 +206,10 @@ body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; }
 - *`auto-fit` vs `auto-fill`:* both make as many columns as fit. With fewer items than columns, `auto-fill` keeps the empty columns and `auto-fit` collapses them so the items grow. Three cards in a 5-column space: `auto-fill` leaves two empty slots, `auto-fit` makes three wide cards.
 - *Why `border-box` matters:* with the default `content-box`, a card's padding and border are added to its width, so a card can be wider than its column and overflow. `border-box` keeps the card inside its column.
 - *Why `margin-top: auto` needs a flex column:* auto margins absorb free space. In a flex column the free space in the main (vertical) direction is the empty area under the text, so an auto top margin on the button pushes it to the bottom. In a normal block there is no free vertical space to absorb.
-- *Ellipsis for a long title:* give the title `overflow: hidden; white-space: nowrap; text-overflow: ellipsis;`. If the card ever sits in a flex row, also give it `min-width: 0` so it is allowed to shrink.
+- *Ellipsis for a long title:* give the title the three declarations below. If the card ever sits in a flex row, also give it `min-width: 0` so it is allowed to shrink.
+  ```css
+  .card h3 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  ```
 
 **Common wrong answers.** Setting the same fixed `height` on every card (breaks when text changes); `position: absolute` on the button (takes it out of the card's height); using media queries for every screen size when `minmax` does it.
 
@@ -223,7 +232,10 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 .composer input { flex: 1; padding: 0.5rem; }
 ```
 
-**A different way.** Skip the inner flex and put the scrolling on `.thread` itself: `.thread { flex: 1; overflow-y: auto; }` (and drop `overflow-y` from `.messages`). A flex item that is itself a scroll container has an automatic minimum of zero, so it can shrink and scroll in one declaration.
+**A different way.** Skip the inner flex and put the scrolling on `.thread` itself with the rule below (and drop `overflow-y` from `.messages`). A flex item that is itself a scroll container has an automatic minimum of zero, so it can shrink and scroll in one declaration.
+```css
+.thread { flex: 1; overflow-y: auto; }
+```
 
 **Interview answers.**
 - *Why a flex child refuses to scroll until `min-height: 0`:* a flex item's minimum height is, by default, its content's height, so it can never be shorter than its content and never needs to scroll. `min-height: 0` removes that minimum so the height limit from the container can reach the item.
@@ -267,7 +279,10 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 **Why each change.**
 - `minmax(0, 1fr)` on the **row** lets the content row shrink below its content, so the height limit continues down the chain. This is the fix for the scroll bug.
 - `minmax(0, 1fr)` on the **columns** stops a long, no-wrap order name from stretching the column wider than a phone. With plain `1fr` columns, the page scrolled sideways at 360 and at 600 pixels wide (we measured it).
-- `flex: 1; overflow-y: auto` on `.orders` makes it the one scroller. (An element with `overflow` set already has a zero automatic minimum, so it needs no `min-height: 0` of its own.)
+- The two declarations below on `.orders` make it the one scroller. (An element with `overflow` set already has a zero automatic minimum, so it needs no `min-height: 0` of its own.)
+  ```css
+  .orders { flex: 1; overflow-y: auto; }
+  ```
 - `100dvh` replaces `100vh`, with `100vh` kept as the fallback line.
 - `overflow: hidden` plus the ellipsis stops a long name from pushing "Done" off the screen. The `min-width: 0` beside it is the explicit way to say "you may shrink"; either one would do on its own.
 - In the media query, one `minmax(0, 1fr)` column puts the sidebar above the board, and the summary appears so the drawer can be collapsed.
@@ -291,9 +306,130 @@ body { margin: 0; font-family: system-ui, sans-serif; }
 - *The stacking problem with a drawer:* if the drawer were a popup positioned over the board, and an ancestor had a `transform` or `opacity` below 1, the drawer's `z-index` would only rank inside that ancestor's stacking context, and could end up behind the top bar. Keep overlays as direct children of `body`.
 - *`100vh` or `100dvh`:* `100dvh`, because on a phone `100vh` is taller than the visible area while the toolbar shows.
 
-**Extra challenge answer.** `.topbar { position: sticky; top: 0; z-index: 10; }`. A `z-index` on it only works against its *siblings in the same stacking context*, so if a later sibling or an ancestor creates its own context with a higher position, the number will not help. This is Session 5 again.
+**Extra challenge answer.** The rule below. A `z-index` on it only works against its *siblings in the same stacking context*, so if a later sibling or an ancestor creates its own context with a higher position, the number will not help. This is Session 5 again.
+```css
+.topbar { position: sticky; top: 0; z-index: 10; }
+```
 
 **Common wrong answers.** Adding `overflow: auto` to `.shell` (the whole shell scrolls, the top bar goes with it); setting a pixel `height` on `.orders`; hiding the sidebar completely on a phone (Dev loses navigation); forgetting that the media query must also change the row template; leaving the columns as plain `1fr`, so long no-wrap names make the page scroll sideways.
+
+---
+
+## C1 - Corner Cup staff UI kit
+
+**How to think about it.** Before writing a line, split the page into *components*, and each component into *what every copy shares* and *what varies*. A button family shares its shape, padding, font and transitions; only the colours vary. So the shared part goes on one base class and each variant sets colours only. That is exactly what AgentDesk's `Button.tsx` does with `cva`: one base string, then variants and sizes. Then list each component's **states** (hover, pressed, focus, disabled, loading; current and not current) and style every one, because a component that looks right only at rest is half built. Last, check every colour pair for contrast and every width for overflow.
+
+**The answer** (copy-ready: replace the `<style>` block of the starter; checked in Chromium, 23 of 23 checks: every variant and state, every tone at 4.5 : 1 or better (lowest 6.54), the tabs at 1000 and 360 px, the ribbon, the drawer at 1000 by 700 and 360 by 640, reduced motion):
+```css
+:root {
+  --brand: #6b3f1d; --brand-dark: #4f2d12; --cream: #fff8ee; --ink: #2b1d12; --muted: #5c4a3d;
+  --line: #d9c9b6; --tint: #f3e9dc; --danger: #b3261e; --danger-dark: #8c1d18; --ring: #1a73e8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: var(--ink); background: var(--cream); }
+.kit-header { padding: 1rem; border-bottom: 1px solid var(--line); }
+.kit-header h1 { margin: 0; font-size: 1.5rem; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+section { margin-bottom: 2rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* Buttons: one base class, then variants, sizes and states */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  white-space: nowrap; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; border-radius: 8px; padding: 0.5rem 1rem;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled:active { transform: none; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
+.btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover:not(:disabled) { background: var(--tint); }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover:not(:disabled) { background: var(--tint); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: var(--danger-dark); }
+.btn-sm { padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+.btn-icon { width: 2.25rem; height: 2.25rem; padding: 0; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-busy="true"]::after {
+  content: ""; width: 1em; height: 1em; border: 2px solid currentColor;
+  border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Status pills */
+.pill { display: inline-flex; align-items: center; white-space: nowrap; border-radius: 999px; padding: 0.125rem 0.75rem; font-size: 0.875rem; font-weight: 600; }
+.pill-success { background: #e6f4ea; color: #1e5631; }
+.pill-warning { background: #fff4e0; color: #7a4f01; }
+.pill-error   { background: #fdecea; color: #8c1d18; }
+.pill-info    { background: #e8f0fb; color: #1d4f91; }
+
+/* Underline tabs. The row's line is an inset shadow, drawn inside the box, so the row
+   can scroll sideways on a phone and the current tab's 2px line still covers it. */
+.tabs { display: flex; gap: 0.25rem; overflow-x: auto; box-shadow: inset 0 -1px 0 var(--line); }
+.tabs a {
+  padding: 0.625rem 1rem; border-bottom: 2px solid transparent;
+  color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand); }
+.tabs a:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+
+/* Notices: the left bar takes the text colour (a border with no colour uses currentColor) */
+.notice { margin: 0 0 0.75rem; padding: 0.75rem 1rem; border-radius: 8px; border-left: 4px solid; }
+.notice-info    { background: #e8f0fb; color: #1d4f91; }
+.notice-success { background: #e6f4ea; color: #1e5631; }
+.notice-warning { background: #fff4e0; color: #7a4f01; }
+.notice-error   { background: #fdecea; color: #8c1d18; }
+
+/* A card with a corner ribbon: the card clips, the ribbon is rotated 45 degrees */
+.card { position: relative; overflow: hidden; max-width: 20rem; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.card h3 { margin-top: 0; padding-right: 3rem; }
+.ribbon {
+  position: absolute; top: 1rem; right: -2.5rem; width: 9rem; padding: 0.25rem 0;
+  transform: rotate(45deg); text-align: center; background: var(--danger); color: #fff;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* Loading skeleton */
+.skeleton-card { max-width: 20rem; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.skeleton { background: #eadfd2; border-radius: 6px; animation: pulse 1.5s ease-in-out infinite; }
+.skeleton-title { height: 1.25rem; width: 60%; margin-bottom: 0.75rem; }
+.skeleton-line { height: 0.75rem; margin-bottom: 0.5rem; }
+.skeleton-line.short { width: 40%; }
+@keyframes pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .skeleton, .btn[aria-busy="true"]::after { animation: none; } }
+
+/* The drawer, opened by a link to #order-42: the :target pseudo-class, no JavaScript */
+.drawer-layer { display: none; }
+.drawer-layer:target { display: block; }
+.backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 28rem;
+  display: flex; flex-direction: column; background: #fff;
+  border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgb(0 0 0 / 0.15);
+}
+.drawer-header, .drawer-footer { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; }
+.drawer-header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.drawer-header h2 { margin: 0; font-size: 1.25rem; }
+.drawer-footer { justify-content: flex-end; border-top: 1px solid var(--line); }
+.drawer-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.5rem; }
+```
+
+**A different way, and a real trade-off (the tabs).** AgentDesk's `Tabs.tsx` draws the row's line as a `border-bottom` and pulls each tab down with a -1 px margin (`-mb-px`) so the selected tab's line covers it. That works while the row never scrolls. On a phone the row must scroll sideways, and a scrolling element clips whatever sits outside its box. Measured in Chromium: setting `overflow-x: auto` also turns `overflow-y` to `auto` (CSS cannot scroll one axis and leave the other visible), so the 1 px overlap becomes a **1 px vertical scrollbar** in the tab row. The inset shadow above draws the line inside the box and works in both cases. Neither is wrong: choose the margin trick for a row that always fits, the shadow for one that may scroll.
+
+**Interview answers.**
+- *A fifth variant touches one place:* the shared shape lives on the base class; a variant is one rule with two or three colours. AgentDesk's `cva` and Tailwind's variants (Day 5) are the same idea written differently.
+- *`:focus-visible` versus `:focus`:* `:focus` also matches a mouse click, so designers remove the ring and keyboard users lose it; `:focus-visible` shows the ring when the browser judges it is needed (keyboard use). A disabled button must not react to hover, because a hover change says "you can press me".
+- *When the -1 px trick breaks:* inside a scrolling row (above), and when the container's border width changes.
+- *An accessible drawer:* focus moves into it when it opens, Tab stays inside, Escape closes it, focus returns to the opener. All four need JavaScript (AgentDesk's `Drawer.tsx` does each of them); the native `<dialog>` element with `showModal()` gives most of them for free (Day 9 and later). The `:target` version here is the layout only.
+- *`role="alert"` versus `role="status"`:* both are live regions read out when their text changes; `alert` interrupts at once (for errors), `status` waits for a pause (for ordinary news).
+
+**Common wrong answers.** Copying the whole button rule into every variant (four places to change later); `outline: none` with no replacement; styling `:hover` without `:not(:disabled)`, so a disabled button still lights up; a ribbon without `overflow: hidden` on the card, so it sticks out of the corner; `height: 100%` on the drawer body instead of `flex: 1` with `min-height: 0`, so the footer is pushed off the screen; text colours on the tints picked by eye and never checked (pale yellow on cream is the classic failure).
 
 ---
 
@@ -309,7 +445,10 @@ Answer every question first, closed book. Then compare.
 8. Both make as many columns as fit. `auto-fill` keeps empty columns; `auto-fit` collapses them, so the items stretch (measured: two cards at 1000 px were 456 px wide with `auto-fit`, 220 px with `auto-fill`).
 9. `z-index` ranks only inside a stacking context. If an ancestor has `transform`, `opacity` below 1 or `filter`, it creates a context, and the child can never rise above that ancestor's siblings.
 10. `div` is a block box and `span` an inline one, both without meaning. A class can be shared by many elements; an id is unique on the page.
-11. `<link rel="stylesheet" href="../css/style.css">`: up one folder to `start/`, then into `css/`.
+11. The link below: up one folder to `start/`, then into `css/`.
+    ```html
+    <link rel="stylesheet" href="../css/style.css">
+    ```
 12. `colour: red;` is ignored (not a property); `margin: 10;` is ignored in standards mode (no unit), so the margin keeps the value it would otherwise have (0 on a `div`, 16 px on a paragraph). CSS reports neither error.
 13. `margin: 10px 20px` is 10 px top and bottom and 20 px left and right. `margin: 0 auto` centres a block that has a set width.
 14. `color` is a text property, so it inherits from `body`. A button does inherit, but the browser's own stylesheet sets its font, and that explicit value beats inheritance, so you add `font: inherit`.

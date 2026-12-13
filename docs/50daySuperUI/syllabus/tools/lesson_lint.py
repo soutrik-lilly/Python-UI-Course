@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""lesson_lint.py v5 - checks a learner-facing LESSON.md against the READER RULES in TEACHING_CHARTER.md section 0A.
-Python 3 standard library only.   Usage:  python3 lesson_lint.py LESSON.md
+"""lesson_lint.py v6 - checks a learner-facing LESSON.md against the READER RULES in TEACHING_CHARTER.md section 0A.
+Python 3 standard library only.
+Usage:  python3 lesson_lint.py LESSON.md                      (every rule)
+        python3 lesson_lint.py --format-only FILE.md [FILE.md ...]   (rule R10 only, for any markdown file)
 Exit code 0 = every rule passes, 1 = at least one failed.
 
 What it checks (each one is a problem the Day 1 review found, measured):
@@ -16,6 +18,10 @@ What it checks (each one is a problem the Day 1 review found, measured):
   R9  every numbered concept section has the parts of Charter template A1: a hands-on step ('**Try it', or '**Step 1' for a guided build),
       '**Watch out:**', '**Where it is used:**', '**Interview angle:**', and at least one code example or diagram
       (added after the Day 2 review found sections with one snippet and no hands-on step)
+  R10 code is always in a fenced block with a language tag (```css, ```html, ```bash, ```text for diagrams ...):
+      no fence without a language, and no copy-pastable code written inline in a sentence (a CSS rule, two or more
+      declarations, an HTML element with attributes, a shell command). Single names such as `gap` or `style.css` are fine.
+      (added 11 Dec 2026, Charter R15)
 It cannot judge whether an explanation is clear or an example is good. That is the author's re-read and the learner's feedback.
 """
 import re, sys
@@ -24,6 +30,26 @@ JARGON = ["archetype", "spine", "blueprint", "core insight", "layer map", "crack
           "journey trace", "failure-driven", "evidence label", "i ran it", "(v)", "(s)", "(o)", "hook:", "the hook"]
 ALLOW_CAPS = {"GET", "POST", "HEAD", "DELETE", "PUT", "PATCH", "OPTIONS", "OK", "NOT"}     # HTTP method words and plain words in capitals
 TOKEN = re.compile(r"\b(?:[A-Z]{2,}[A-Za-z0-9]*|IPv[46]|ETag|DevTools|JSON)\b")
+
+
+CODE_INLINE = re.compile(r"`([^`\n]+)`")
+def looks_like_code(s):
+    s = s.strip()
+    return bool(re.search(r"\{[^}]*:[^}]*\}", s)                                    # a CSS rule
+                or (re.match(r"<[a-zA-Z][^>]*=", s))                                # an HTML element with attributes
+                or re.search(r"^[a-z-]+\s*:\s*[^;]+;\s*[a-z-]+\s*:", s)           # two or more declarations
+                or re.match(r"(python3?|npm|npx|git|cd|curl|pip3?|node|open|uv|docker)\s", s))   # a shell command
+
+def code_format_fails(text):
+    fails = []
+    fences = re.findall(r"(?m)^\s*```(.*)$", text)
+    untagged = [i // 2 + 1 for i, lang in enumerate(fences) if i % 2 == 0 and not lang.strip()]
+    if len(fences) % 2: fails.append("R10 a code fence is opened and never closed")
+    if untagged: fails.append(f"R10 {len(untagged)} code block(s) without a language tag (block numbers {untagged[:10]}); write ```css, ```html, ```bash, ```text ...")
+    prose = re.sub(r"(?ms)^\s*```.*?^\s*```", "", text)
+    inline = [s for s in CODE_INLINE.findall(prose) if looks_like_code(s)]
+    if inline: fails.append(f"R10 {len(inline)} piece(s) of code written inline in a sentence; put each in a fenced block: {inline[:5]}")
+    return fails
 
 
 def strip_code(t):
@@ -100,8 +126,11 @@ def main(path):
         if last and "**The whole story:**" not in b_clean: fails.append(f"R4 {h[:30]}: the last part needs '**The whole story:**'")
         if names and sum(len(re.findall(rf"\b{n}\b", b_clean)) for n in names) < 2: fails.append(f"R4 {h[:30]}: the story characters {names} are named fewer than twice")
         # ---------------- R5 diagram per part
-        diagrams = [d for d in re.findall(r"```\n(.*?)```", b_clean, re.S) if re.search(r"-->|==>|\|--|\+--|<--|\+-{2,}|\|\s*$", d, re.M)]
+        diagrams = [d for d in re.findall(r"```(?:text)?\n(.*?)```", b_clean, re.S) if re.search(r"-->|==>|\|--|\+--|<--|\+-{2,}|\|\s*$", d, re.M)]
         if not diagrams: fails.append(f"R5 {h[:30]}: no diagram")
+
+    # ---------------- R10 code formatting
+    fails += code_format_fails(L)
 
     # ---------------- R6
     if re.search(r"\b(pip|pip3|npm|brew|apt|apt-get)\s+install\b", L): fails.append("R6 the lesson tells the learner to install something")
@@ -127,5 +156,11 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2: sys.exit("usage: lesson_lint.py LESSON.md")
+    if len(sys.argv) >= 3 and sys.argv[1] == "--format-only":
+        bad = 0
+        for f in sys.argv[2:]:
+            fs = code_format_fails(open(f, encoding="utf-8").read())
+            print(f"{f}: " + ("PASS" if not fs else "FAIL")); [print("  FAIL:", x) for x in fs]; bad += bool(fs)
+        sys.exit(1 if bad else 0)
+    if len(sys.argv) != 2: sys.exit("usage: lesson_lint.py LESSON.md   or   lesson_lint.py --format-only FILE.md [FILE.md ...]")
     sys.exit(main(sys.argv[1]))

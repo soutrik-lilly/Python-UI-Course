@@ -18,9 +18,9 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 **What to do.**
 
 *The HTML (use exactly these elements, classes and ids so the checks below work):*
-1. The page skeleton from Day 1: `<!doctype html>`, `<html lang="en">`, a `<head>` with `meta charset`, a `meta viewport`, a `<title>`, and a `<link>` to `e0.css`.
-2. In the `<body>`: one `<main>` containing one `<article>` with `class="special"` and `id="special"`.
-3. Inside the article, in this order: an `<h1>` saying "Coffee of the day"; a `<p>` with the text "From " and then a `<span>` with `class="origin"` holding "Ethiopia Yirgacheffe"; a `<p class="notes">` saying "Blueberry, jasmine and a clean, tea-like finish."; a `<p class="price">` with the text "Only " and then a `<span>` with `class="amount"` holding "4.20"; and a `<button class="btn" type="button">` saying "Order".
+1. The page skeleton from Day 1: the doctype line, an `html` element with the language English, a `head` with a character-set `meta`, a viewport `meta`, a `title`, and a `link` to `e0.css`.
+2. In the `body`: one `main` containing one `article` with the class `special` and the id `special`.
+3. Inside the article, in this order: an `h1` saying "Coffee of the day"; a paragraph with the text "From " and then a `span` with the class `origin` holding "Ethiopia Yirgacheffe"; a paragraph with the class `notes` saying "Blueberry, jasmine and a clean, tea-like finish."; a paragraph with the class `price` with the text "Only " and then a `span` with the class `amount` holding "4.20"; and a `button` with the class `btn` and the type `button`, saying "Order".
 
 *The CSS (in `e0.css`; no inline styles, no `!important`, and no id selectors):*
 1. Every element: `box-sizing: border-box`.
@@ -53,7 +53,7 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 
 **Hint 4 (the docs):** MDN on `margin` (https://developer.mozilla.org/en-US/docs/Web/CSS/margin) and `max-width` (https://developer.mozilla.org/en-US/docs/Web/CSS/max-width).
 
-**Extra challenge.** Add a second `<article class="special">` with a different drink. What changed automatically, and what would have broken if you had used `#special` in the CSS? Then add a currency sign before the amount with `.amount::before`, and say why that sign is only decoration.
+**Extra challenge.** Add a second `article` with the class `special` and a different drink. What changed automatically, and what would have broken if you had used `#special` in the CSS? Then add a currency sign before the amount with `.amount::before`, and say why that sign is only decoration.
 
 ---
 
@@ -110,7 +110,10 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 - Name four ways to centre a box and say when you would use each.
 - What does `flex: 1` mean, and when would you give it to an item?
 - Why does `margin: auto` centre an item inside a flex container, when it does nothing for text?
-- What is wrong with centring using `position: absolute; top: 50%; left: 50%`?
+- What is wrong with centring with absolute positioning, as below?
+  ```css
+  .dialog { position: absolute; top: 50%; left: 50%; }
+  ```
 
 **Hint 4 (the docs):** MDN on `justify-content` (https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content), `place-items` (https://developer.mozilla.org/en-US/docs/Web/CSS/place-items) and `min()` (https://developer.mozilla.org/en-US/docs/Web/CSS/min).
 
@@ -381,3 +384,152 @@ You install nothing. Each starter is one HTML file with its CSS inside a `<style
 **Hint 4 (the docs):** MDN on `minmax()` (https://developer.mozilla.org/en-US/docs/Web/CSS/minmax), media queries (https://developer.mozilla.org/en-US/docs/Web/CSS/@media) and `<details>` (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details).
 
 **Extra challenge.** Make the top bar `position: sticky` so it stays visible even if some other part of the page scrolls, and say what stops a `z-index` on it from working inside the board.
+
+---
+
+## C1 - Corner Cup staff UI kit (30 minutes)
+**When:** the Saturday lab, after H1. Uses every session of the day. **Why this exercise exists:** real products are built from a small set of components used everywhere. These are the ones your AgentDesk code uses (`Button`, `StatusBadge`, `Tabs`, `Notice`, `Skeleton`, `Drawer`), and the ones seen on real sites in the Week 1 survey (`days/WEEK_01_DESIGN.md`): FDA's notice bar and outlined icon buttons, the tabs on Yahoo Finance and npm, Zepbound's pill-shaped buttons.
+
+**The situation.** Dev wants one page that shows every part of the staff console, so everyone builds screens from the same pieces. The markup is given; you write **all** the CSS. Save this as `c1.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corner Cup - staff UI kit</title>
+  <style>
+    /* Your CSS goes here. */
+  </style>
+</head>
+<body>
+  <header class="kit-header"><h1>Corner Cup staff UI kit</h1></header>
+  <main>
+    <section aria-labelledby="h-buttons">
+      <h2 id="h-buttons">Buttons</h2>
+      <div class="row">
+        <button class="btn btn-primary" type="button">Mark ready</button>
+        <button class="btn btn-secondary" type="button">Print ticket</button>
+        <button class="btn btn-ghost" type="button">Skip</button>
+        <button class="btn btn-danger" type="button">Cancel order</button>
+        <button class="btn btn-primary" type="button" disabled>Paid</button>
+        <button class="btn btn-primary btn-sm" type="button">Small</button>
+        <button class="btn btn-secondary btn-icon" type="button" aria-label="Refresh orders">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.5H10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button class="btn btn-primary" type="button" aria-busy="true">Saving</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-pills">
+      <h2 id="h-pills">Status pills</h2>
+      <div class="row">
+        <span class="pill pill-success">Ready</span>
+        <span class="pill pill-warning">Waiting</span>
+        <span class="pill pill-error">Failed</span>
+        <span class="pill pill-info">New</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-tabs">
+      <h2 id="h-tabs">Tabs</h2>
+      <nav class="tabs" aria-label="Order views">
+        <a href="#" aria-current="page">Open</a>
+        <a href="#">Ready</a>
+        <a href="#">Done</a>
+        <a href="#">Cancelled</a>
+      </nav>
+    </section>
+
+    <section aria-labelledby="h-notices">
+      <h2 id="h-notices">Notices</h2>
+      <p class="notice notice-info" role="status">The espresso machine is warming up.</p>
+      <p class="notice notice-success" role="status">Order 42 is ready.</p>
+      <p class="notice notice-warning" role="status">Oat milk is running low.</p>
+      <p class="notice notice-error" role="alert">The card reader is offline.</p>
+    </section>
+
+    <section aria-labelledby="h-card">
+      <h2 id="h-card">A card with a ribbon</h2>
+      <article class="card">
+        <span class="ribbon">New</span>
+        <h3>Cinnamon oat flat white</h3>
+        <p>Our winter special, with a shot of caramel.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-skeleton">
+      <h2 id="h-skeleton">Loading skeleton</h2>
+      <p>Loading orders...</p>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-drawer">
+      <h2 id="h-drawer">Drawer</h2>
+      <a class="btn btn-secondary" href="#order-42">Open order 42</a>
+    </section>
+  </main>
+
+  <div class="drawer-layer" id="order-42">
+    <a class="backdrop" href="#" aria-label="Close order 42"></a>
+    <aside class="drawer" aria-labelledby="drawer-title">
+      <header class="drawer-header">
+        <h2 id="drawer-title">Order 42</h2>
+        <a class="btn btn-secondary btn-sm" href="#">Close</a>
+      </header>
+      <div class="drawer-body"><ol class="items"></ol></div>
+      <footer class="drawer-footer">
+        <button class="btn btn-danger" type="button">Cancel order</button>
+        <button class="btn btn-primary" type="button">Mark ready</button>
+      </footer>
+    </aside>
+  </div>
+  <script>
+    // Fills the drawer with 40 lines so there is something to scroll (JavaScript starts on Day 7).
+    const list = document.querySelector(".items");
+    for (let i = 1; i <= 40; i++) {
+      const li = document.createElement("li");
+      li.textContent = "Line " + i + ": flat white, oat milk";
+      list.append(li);
+    }
+  </script>
+</body>
+</html>
+```
+
+**What to do.** Write the CSS so that:
+1. **Buttons:** one base class `.btn`, then four variants (`.btn-primary`, `.btn-secondary` with a border, `.btn-ghost` with no background, `.btn-danger`), a small size (`.btn-sm`) and a square icon button (`.btn-icon`, 36 by 36 px). Every state is styled: hover (darker), pressed (`:active`, moves down 1 px), keyboard focus (a clear ring with `:focus-visible`), disabled (half opacity, a "not allowed" cursor, no hover change), and loading (`aria-busy="true"`, a small spinning circle drawn with `::after`).
+2. **Status pills:** four tones, fully rounded, never wrapping, each a tinted background with dark text.
+3. **Tabs:** an underline row; the current tab (`aria-current="page"`) has a 2 px brand line sitting exactly on the row's 1 px line; the others turn darker on hover. On a 360 px phone the row scrolls sideways by itself, not the page.
+4. **Notices:** four tones, each with a 4 px bar on the left in the text's colour.
+5. **The ribbon:** a diagonal "NEW" band across the card's top-right corner, cut off cleanly by the card's edge.
+6. **The skeleton:** grey blocks that pulse, and stop for people who ask for reduced motion.
+7. **The drawer:** hidden until the "Open order 42" link is followed. It then appears as a panel on the right (full height, at most 28 rem wide, the full width on a phone) over a dimmed page; its title and buttons stay put and only the lines scroll. **No JavaScript:** look up the `:target` pseudo-class.
+
+**How you know you are right.**
+- At 1000 px and at 360 px nothing scrolls sideways.
+- Every text-and-background pair passes 4.5 : 1 in the DevTools colour picker.
+- Tab through the page: every button and link shows your ring; the disabled button cannot be clicked.
+- Open the drawer at 1000 by 700 and at 360 by 640: it fills the height, the footer stays visible, the lines scroll.
+- With **Reduce motion** on (macOS Accessibility settings, or DevTools Rendering, "Emulate CSS prefers-reduced-motion"), nothing pulses or spins.
+
+**Hints.**
+1. Put everything the variants share on `.btn` (display, padding, radius, font, transition); a variant then only sets colours. That is the same idea as AgentDesk's `cva` base string plus variants.
+2. A border with no colour (`border-left: 4px solid`) takes the text colour (`currentColor`). For the ribbon: the card needs `position: relative` and `overflow: hidden`; the ribbon is `position: absolute` and `transform: rotate(45deg)`.
+3. For the tabs: a scrolling row clips anything outside its box, so draw the row's line *inside* it with `box-shadow: inset 0 -1px 0 ...`. For the drawer: `:target` matches the element whose id is in the address after `#`; the scrolling middle needs `flex: 1` and `min-height: 0` (Session 5).
+
+**Hint 4 (the docs):** MDN on `:target` (https://developer.mozilla.org/en-US/docs/Web/CSS/:target), `:focus-visible` (https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible), `:disabled` (https://developer.mozilla.org/en-US/docs/Web/CSS/:disabled), `transform` (https://developer.mozilla.org/en-US/docs/Web/CSS/transform) and `prefers-reduced-motion` (https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion).
+
+**Questions an interviewer might ask next:**
+- How do you design a button component so that adding a fifth variant touches one place only?
+- Why `:focus-visible` and not `:focus`? Why must a disabled button not react to hover?
+- AgentDesk's tabs put the selected line on the row's border with a -1 px margin. When does that trick break?
+- How would you make the drawer accessible (focus moves into it, Escape closes it, focus returns)? Which of those needs JavaScript?
+- Why is an alert announced with `role="alert"` and a normal message with `role="status"`?
+
+**Extra challenge.** Inspect two real sites in your own Chrome (DevTools, right-click, Inspect): the buttons on fda.gov and the tabs on finance.yahoo.com. For each, write down the selector, the properties that make the shape, and one thing their CSS does that yours does not.

@@ -2,6 +2,16 @@
 
 The design is `BOOTCAMP_V2_MENTOR_EDITION.md`; the calendar is `WEEKS.md`; this file is the **process**, step by step, for both the learner and the mentor. If something here and a lesson disagree, this file wins for *how*; the day file wins for *what*.
 
+## 0. Before a week starts: the week design pack (Charter R14)
+Done by the mentor **before any day of the week is written**, and approved by the learner.
+1. **Survey** at least six real products of different kinds (the template's fixed slots), inspected in Chromium where the network allows, with screenshots; state plainly which measurements are invalid.
+2. **Inventory** every component and concept found; give each exactly one home (a day of this week, or "later: Day NN" with a reason).
+3. **Design each day:** examples, explanation angles, exercises, assignment, theory questions, interview questions, the mix-and-match drill.
+4. **Map every syllabus item** of the week, and **check the time** against each day's real slack; move or shrink targets that do not fit.
+5. Run the week checker until it passes (the command is in `INDEX.md`, section "Commands"; before approval it runs with `--allow-unapproved`).
+6. **The learner approves** by writing `Approved: <name>, <date>` in section G. Then the checker runs without `--allow-unapproved`, and the days are built.
+7. **After each day is built:** `lesson_lint.py`, the browser checks, and `week_check.py` again (it confirms that every promised exercise exists). **At the week's end:** a short retrospective in the pack (what was missing), carried into the next pack.
+
 ## 1. Roles
 - **The learner** types every line of course code, attempts every exercise before seeing its solution, and says exactly where he is lost.
 - **The mentor (Claude)** teaches, gives examples, writes the assignments and the solutions, asks questions, reviews the learner's code, and says plainly when something is wrong or not yet learned. **The mentor does not write the learner's course code**, and does not soften a weak answer to be kind.
@@ -11,6 +21,7 @@ The design is `BOOTCAMP_V2_MENTOR_EDITION.md`; the calendar is `WEEKS.md`; this 
 |---|---|
 | The day's lesson, exercises and starter files | `cc-course/dN/` (`LESSON.md`, `EXERCISES.md`, `start/`, `ASSIGNMENT.md` when there is a project step) |
 | The day's solutions | `cc-course/dN/SOLUTIONS.md`, **opened only through the gate (section 4)** |
+| The day's revision questions and answers | `cc-course/dN/REVISION_QA.md` (Charter R16): every question type, answers behind click-to-reveal blocks |
 | The mentor's design notes for a day | `cc-course/dN/design_notes/` |
 | Your journal (one file per week) | `cc-course/journal/WEEK_NN.md`: session notes, decision records, the gate result |
 | The skills ledger | `syllabus/method/SKILLS_LEDGER.md` |
@@ -50,7 +61,7 @@ This is the one rule that protects the 70/30: a solution read before an attempt 
 |---|---|
 | 20 min | **Review the AI:** find the bugs in a piece of AI-written code or text (the first ones: the two in the Apopax v3 document) |
 | about 3 h 45 | the labs, finished; the **mix-and-match drill** and its decision record (`method/STACK_ATLAS.md`, section 6) |
-| 30 min | **The weekly review:** update the skills ledger from evidence; list what did not stick |
+| 30 min | **The weekly review:** a full pass through the week's `REVISION_QA.md` files (answer first, then reveal; mark right, partly, wrong); update the skills ledger from evidence; list what did not stick. Missed questions go into the recall bank, so they come back in the 5-minute recall at the start of the next sessions |
 | 25 min | **The gate:** do the week's gate task (`WEEKS.md`) alone; the mentor decides **pass** or **repeat** |
 
 ## 7. Passing or repeating a week
@@ -78,6 +89,7 @@ The teaching rules are in `method/TEACHING_CHARTER.md` (reader rules, template, 
 5. **Solutions are complete and correct**, kept in `SOLUTIONS.md`, and verified (the vital ones run in a real browser or runtime; the simple ones checked by reading).
 6. **New recall questions** for the bank are part of the delivery.
 7. **The mentor reviews the learner's actual code** every session, not a hypothetical one.
+8. **Every day ends with `REVISION_QA.md`** (Charter R16): ten sections (definitions, short, conceptual, long, application, predict the result, debugging, interview, compare and choose, memorise this), a full answer to every question behind a click-to-reveal block, only verified facts, code in fenced blocks (R15).
 
 ## 11. When something goes wrong
 - **Stuck for more than 25 minutes:** stop, write what you tried, and ask with the exact error or line.

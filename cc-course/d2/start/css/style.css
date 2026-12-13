@@ -1,7 +1,81 @@
 /* style.css - YOURS. You fill it in step by step during the five sessions of LESSON.md
-   (Session 1, Step 2 onwards). Save it, then reload index.html to see each change. */
+   (Session 1, Step 2 onwards). Save it, then reload index.html to see each change.
+*/
 
-/* Basic reset */
-h1 {
-  color: burlywood;
+/* Reset box-sizing for all elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base styles for the body and typography */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #2b1d12;
+  background: #fff8ee;
+}
+
+/* Headings and links */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: chocolate;
+}
+a {
+  color: rgb(181, 138, 85);
+  text-decoration: none;
+  margin: 5px;
+}
+/* Card and price styles */
+.card {
+  background: #fff;
+  border: 1px solid #d9c9b6;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.price {
+  font-weight: 700;
+}
+/* Button styles */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+
+.order {
+  background: #6b3f1d;
+  color: #fff;
+}
+
+.order:hover {
+  background: peachpuff;
+}
+
+/* Main content and navigation styles */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav li {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+/*One button exclusive to checkout */
+#checkout .btn {
+  background: blue;
 }

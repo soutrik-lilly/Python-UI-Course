@@ -122,6 +122,8 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
 **Interview surface (what an interviewer can probe):** Mobile-first; media vs container queries; clamp(); custom property scope; WCAG AA contrast; focus management; merge vs rebase; undoing commits; resolving conflicts; pull-request hygiene.
 
+**Component targets (Week 1 survey, 11 Dec 2026, `days/WEEK_01_DESIGN.md`):** dark mode for the whole C1 staff UI kit from Day 2 and the site, the AgentDesk way (the same custom properties redefined under `.dark` and under `prefers-color-scheme`; every pair re-checked at 4.5 : 1); a responsive header that collapses to a menu button on a phone (FDA, Zepbound); a cinematic hero on the home page in plain CSS in the Tesla and SpaceX style (published analyses, marked unofficial): a full-bleed image with `object-fit: cover`, a dark layer so text passes contrast, a filled and an outlined pill call to action. Optional extensions: a dismissible announcement bar (Zepbound); a fixed side tab with rotated text (FDA's "Feedback"). Uses Day 3's 39 minutes of slack.
+
 ---
 
 ## Day 4 - HTML and CSS in depth: media, SVG, tables, text, selectors, debugging, accessibility
@@ -145,6 +147,8 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 - H1: Audit a 2012 documentation page with axe and DevTools: produce a prioritised fix list and fix the top five
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
 **Interview surface (what an interviewer can probe):** Semantic elements; alt-text rules; table scope and headers; the first rule of ARIA; font-display; selectors and combinators; :focus-within; @layer; debugging the cascade; SVG vs img.
+
+**Component targets (Week 1 survey, 11 Dec 2026, `days/WEEK_01_DESIGN.md`):** the lab's table page is an AgentDesk-style data table: a tinted header row that never wraps, row lines with none under the last row, a row highlight on hover, right-aligned numbers with `font-variant-numeric: tabular-nums`, status pills in cells, a sticky header inside a scrolling box, a sideways-scrolling wrapper on a phone, `<caption>` and `scope`, (stretch) a visual sort arrow from `aria-sort` (references: Yahoo Finance, GitHub). Plus a disclosure box with `<details>` (FDA's "In this section"). It replaces the generic table, so it adds no time (2 minutes of slack).
 
 ---
 
@@ -171,6 +175,8 @@ For each day below, the layers are the order of ideas to teach; in the learner's
 - H1: Create a design-token theme with @theme and build a pricing page that rebrands by changing five variables
 **Core pick for the lab block:** E1 + M1 (planned 30 min) + the build (about 30 min). The rest is your interview bank.
 **Interview surface (what an interviewer can probe):** Utility-first pros and cons; source detection and the dynamic-class pitfall; variants; responsive prefixes; @theme; the @apply trade-off; preflight; Tailwind vs CSS modules vs CSS-in-JS.
+
+**Component targets (Week 1 survey, 11 Dec 2026, `days/WEEK_01_DESIGN.md`):** the lab rebuilds Day 3's cinematic landing page in Tailwind and compares it line by line with the plain-CSS version (Week 1's mix-and-match drill; the same scope as the original lab, since Day 5 has no slack), adding product tiles and, if time allows, full-page sections with `scroll-snap-type`. Stretch: the C1 kit rebuilt in Tailwind.
 
 ---
 

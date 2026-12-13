@@ -28,7 +28,7 @@ I fixed only what blocks today's work or is a real defect. Your structure, your 
 | Session 3 | `border-box` everywhere; `65ch` reading width; long titles truncated; shadows | no page scrolls sideways at 360 px |
 | Session 4 | The header with Flexbox; the gallery with `auto-fit`, equal heights, buttons aligned; the **mix-and-match drill**: header and gallery each built two ways, with two decision records | 1 column at 360 px, 2 at 700, 4 at 1000 and above; the header wraps cleanly |
 | Session 5 | The sticky header, a "New" badge, press feedback with reduced motion | the header stays at the top; motion stops with Reduce motion on |
-| Saturday lab | **E0** (a page from nothing), **E1** including part 4 (the sign-in card on `pages/login.html`), **M1** (on your home page), **H1** (the staff board, in `h1.html` beside your site) | each exercise's "How you know you are right" checks pass |
+| Saturday lab | **E0** (a page from nothing), **E1** including part 4 (the sign-in card on `pages/login.html`), **M1** (on your home page), **H1** (the staff board, in `h1.html` beside your site), **C1** (the staff UI kit, in `c1.html`: buttons in every state, status pills, tabs, notices, a ribbon, a skeleton, a drawer) | each exercise's "How you know you are right" checks pass |
 | Stretch | Style `pages/menu.html` (a readable table: striped rows, right-aligned prices) and `pages/recipe.html` (the figure beside the text from 700 px, stacked below) | both look finished at 360 and 1440 px |
 
 ## Done when (check every item yourself)
@@ -39,6 +39,7 @@ I fixed only what blocks today's work or is a real defect. Your structure, your 
 - [ ] Text contrast is at least 4.5 : 1 (check in the DevTools colour picker).
 - [ ] The gallery shows 1, 2 and 4 columns at 360, 700 and 1000 px.
 - [ ] H1's order list scrolls by itself while the top bar stays, at 1440 and at 360 px.
+- [ ] C1: every button state works (hover, pressed, focus, disabled, loading), every colour pair passes 4.5 : 1, the tabs scroll by themselves at 360 px, and the drawer opens from its link with no JavaScript.
 - [ ] You can explain every rule in your `style.css` aloud.
 
 ## Hand in (in your journal, `cc-course/journal/WEEK_01.md`)

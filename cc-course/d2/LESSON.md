@@ -26,16 +26,20 @@ This is Week 1 of the mentor edition (`WEEKS.md`). The process is `method/RUNBOO
 | Wed 16 Dec | Session 3: how big is a box | 1 h |
 | Thu 17 Dec | Session 4: lining things up (Flexbox and Grid) | 1 h |
 | Fri 18 Dec | Session 5: what scrolls, and what sits on top | 1 h |
-| Sat 19 Dec | the Day 2 lab: four layouts on your real site, and the exercises | about 2 h 15 |
-| Sun 20 Dec | recall, and the first half of the week's mix-and-match drill | 30 min |
+| Sat 19 Dec | the Day 2 lab: four layouts on your real site, the exercises, and the staff UI (user interface) kit | about 2 h 45 |
+| Sun 20 Dec | recall, the first half of the week's mix-and-match drill, and a first pass through `REVISION_QA.md` (in the weekly review) | 30 min |
 
 **Every session runs the same loop:** **Recall** (5 min, no notes), **Predict** (5 min, write your answer first), **the model** (15 min, read and ask), **Build** (25 min, you type everything), **Break it** (5 min), **Explain back** (5 min, aloud or in your journal).
 
 **The solution gate:** `SOLUTIONS.md` has every answer. Open it only after **25 minutes** of honest work on an exercise, write in your journal where you are stuck, open the solution for that one exercise, and rewrite it from memory the next day.
 
-**Time, honestly:** Day 2 takes all five weekday hours, because it is the foundation everything else stands on. The learning of Days 3 to 5 therefore moves to the weekend, and about 2.5 hours spill into Week 2, whose buffer (4 hours) absorbs it (`WEEKS.md`).
+**Time, honestly:** Day 2 takes all five weekday hours, because it is the foundation everything else stands on. The learning of Days 3 to 5 therefore moves to the weekend, and about 2.5 hours spill into Week 2, whose buffer (4 hours) absorbs it (`WEEKS.md`). The staff UI kit (exercise C1, 30 minutes) comes out of Week 2's buffer too.
 
-**What you need:** your starter folder `d2/start/` (your Day 1 site, tidied: `index.html`, `pages/menu.html`, `pages/recipe.html`, `pages/login.html`, `images/lemon-pasta.jpg`, and the stylesheets in `css/`: `old.css`, which you must not edit, and your own `style.css`, which already holds one line you wrote, `h1 { color: teal; }`: keep it, Step 3 shows why a later rule beats it). A text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, opened with Cmd+Option+I. You install nothing.
+**What you need:** your starter folder `d2/start/` (your Day 1 site, tidied: `index.html`, `pages/menu.html`, `pages/recipe.html`, `pages/login.html`, `images/lemon-pasta.jpg`, and the stylesheets in `css/`: `old.css`, which you must not edit, and your own `style.css`, which already holds one rule you wrote (below): keep it, Step 3 shows why a later rule beats it). A text editor, and Chrome or Edge with **DevTools (the developer tools built into the browser)**, opened with Cmd+Option+I. You install nothing.
+
+```css
+h1 { color: teal; }
+```
 
 **From Python:** wherever a CSS idea has a Python counterpart, a short box maps it. CSS is not a programming language, so there are fewer than in later weeks.
 
@@ -53,7 +57,7 @@ This is Week 1 of the mentor edition (`WEEKS.md`). The process is `method/RUNBOO
 
 **HTML (HyperText Markup Language)** is text made of **elements**. An element is an opening tag, its content and a closing tag. An **attribute** adds information inside the opening tag as `name="value"`.
 
-```
+```text
       opening tag              content       closing tag
    <a href="pages/menu.html">  Our menu        </a>
       |
@@ -62,7 +66,7 @@ This is Week 1 of the mentor edition (`WEEKS.md`). The process is `method/RUNBOO
 
 Elements sit inside other elements (**nesting**), which makes a tree: the outer element is the **parent**, the inner one the **child**, children of the same parent are **siblings**, and anything inside at any depth is a **descendant**. The browser builds this tree in memory as the **DOM (Document Object Model)**, and CSS attaches to it.
 
-```
+```text
    html  (index.html; the other three pages share its header and footer)
    +-- head ..... title, meta, link (css/old.css), link (css/style.css)
    +-- body
@@ -102,7 +106,7 @@ Elements sit inside other elements (**nesting**), which makes a tree: the outer 
 
 **CSS (Cascading Style Sheets)** says how the elements look and where they go. A **rule** is a **selector** (which elements) followed by **declarations** (`property: value;`) in braces:
 
-```
+```text
    selector     declaration            declaration
       |         (property: value;)     (property: value;)
       v               v                      v
@@ -111,13 +115,26 @@ Elements sit inside other elements (**nesting**), which makes a tree: the outer 
 
 | Way to attach | How | When |
 |---|---|---|
-| an **external file** | `<link rel="stylesheet" href="css/style.css">` in `<head>` | **always, for a site**: one file styles every page |
-| a style block | `<style> ... </style>` in `<head>` | a quick experiment |
-| an inline style | `style="color: blue"` on one element | avoid: no reuse, very hard to override |
+| an **external file** | a `link` element in `<head>` (example 1 below) | **always, for a site**: one file styles every page |
+| a style block | a `style` element in `<head>` (example 2) | a quick experiment |
+| an inline style | a `style` attribute on one element (example 3) | avoid: no reuse, very hard to override |
+
+```html
+<!-- 1. An external file (use this) -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- 2. A style block -->
+<style>
+  h1 { color: brown; }
+</style>
+
+<!-- 3. An inline style (avoid) -->
+<p style="color: blue">Hello</p>
+```
 
 **A relative path** is written from the page that uses it. `index.html` sits next to the `css` folder, so its path is `css/style.css`. A page inside `pages/` must first go **up one folder**, which is what `..` means. Check your prediction in Step 7 of the build.
 
-```
+```text
    start/
    +-- index.html ............. href="css/style.css"
    +-- css/
@@ -130,7 +147,15 @@ Elements sit inside other elements (**nesting**), which makes a tree: the outer 
 
 **In real life:** Priya wants a Christmas look in December. Because all styling lives in one external file, you swap the file and touch no HTML. And when a path is wrong, the page still works, just unstyled, which is the benefit of Day 1's meaningful HTML.
 
-**Try it.** In `css/style.css`, add `h1 { color: brown; }`, save, reload `index.html`. Then break the link on purpose (`href="css/stlye.css"`), reload, find the `404` in the DevTools **Network** tab, and fix it.
+**Try it.** In `css/style.css`, add the rule below, save, reload `index.html`. Then break the link on purpose by misspelling the file name (the second block), reload, find the `404` in the DevTools **Network** tab, and fix it.
+
+```css
+h1 { color: brown; }
+```
+
+```html
+<link rel="stylesheet" href="css/stlye.css">
+```
 
 **Watch out:** CSS never reports errors; a wrong path or a typo silently does nothing.
 
@@ -178,7 +203,7 @@ Before you write any CSS, the browser already styles the page. Measured in Chrom
 
 The **Styles** pane (DevTools, Elements tab, click an element) shows every rule that matches it, strongest first, each with its file and line. A **crossed-out** declaration lost to another rule; an invalid one is marked; `element.style` at the top holds inline styles. The **Computed** tab shows the final value of every property.
 
-```
+```text
    Styles pane for the "Place order" button, after this session
    element.style { }                         <-- inline styles (none)
    #checkout .btn        old.css             <-- background: blue;      (wins)
@@ -209,15 +234,40 @@ body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; color: #
 ```
 You should see: no page margin, the system font, lines 24 px apart, dark brown text on cream. The headings take the brown colour because text properties **inherit**; the links stay blue and the buttons keep their own small font, because the browser gives those elements their own defaults.
 
-**Step 3: headings and links.** `h1, h2, h3 { line-height: 1.2; color: #6b3f1d; }` and `a { color: #6b3f1d; }`. A comma makes a **selector list**.
+**Step 3: headings and links.** A comma makes a **selector list**: one rule for three kinds of heading.
+```css
+h1, h2, h3 { line-height: 1.2; color: #6b3f1d; }
+a { color: #6b3f1d; }
+```
 
-**Step 4: the cards.** `.card { background: #fff; border: 1px solid #d9c9b6; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }` and `.price { font-weight: 700; }`. Six cards get a 1 px border, 12 px corners and 16 px padding.
+**Step 4: the cards.**
+```css
+.card { background: #fff; border: 1px solid #d9c9b6; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.price { font-weight: 700; }
+```
+Six cards get a 1 px border, 12 px corners and 16 px padding.
 
-**Step 5: the buttons.** `.btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 0.6rem 1rem; }`, `.order { background: #6b3f1d; color: #fff; }` and `.order:hover { background: #4f2d12; }`. The header and hero buttons turn brown. **"Place order" stays blue.** Leave it: that is screenshot 1, and Session 2 explains it.
+**Step 5: the buttons.**
+```css
+.btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 0.6rem 1rem; }
+.order { background: #6b3f1d; color: #fff; }
+.order:hover { background: #4f2d12; }
+```
+The header and hero buttons turn brown. **"Place order" stays blue.** Leave it: that is screenshot 1, and Session 2 explains it.
 
-**Step 6: page width and nav.** `main { max-width: 60rem; margin: 0 auto; padding: 1rem; }`, `nav ul { list-style: none; margin: 0; padding: 0; }`, `nav li { display: inline-block; margin-right: 1rem; }`. `main` is centred (left edge at 20 px); the links sit in one row. The row trick is a stopgap; Session 4 replaces it with Flexbox.
+**Step 6: page width and nav.**
+```css
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: inline-block; margin-right: 1rem; }
+```
+`main` is centred (left edge at 20 px); the links sit in one row. The row trick is a stopgap; Session 4 replaces it with Flexbox.
 
-**Step 7: one stylesheet for all four pages.** In the `<head>` of `pages/menu.html`, `pages/recipe.html` and `pages/login.html`, add the link you predicted. **Check it against 1.2:** `<link rel="stylesheet" href="../css/style.css">`. Reload each page: all four share one look. Only the home page links `old.css`, so "Place order" is blue only there.
+**Step 7: one stylesheet for all four pages.** In the `<head>` of `pages/menu.html`, `pages/recipe.html` and `pages/login.html`, add the link you predicted. **Check it against 1.2:**
+```html
+<link rel="stylesheet" href="../css/style.css">
+```
+Reload each page: all four share one look. Only the home page links `old.css`, so "Place order" is blue only there.
 
 **Step 8: narrow the window to 360 px** (device toolbar, Cmd+Shift+M). Everything still fits. The six problems appear as you add fixed sizes and real layouts in later sessions.
 
@@ -239,13 +289,23 @@ In your own words, without notes: (1) how does a rule in `style.css` find an ele
 
 **Recall (5 min):** recall-bank questions 4 to 6, plus: "What does `..` mean in `../css/style.css`?"
 
-**Predict (5 min):** three rules target the same button `<button class="btn order">` inside `<section id="checkout">`: `#checkout .btn { background: blue; }`, then `.order { background: brown; }`, then `button.order { background: green; }`. Which colour wins, and why? Write a score for each rule.
+**Predict (5 min):** three rules, in this order, target the same button. Which colour wins, and why? Write a score for each rule.
+```html
+<section id="checkout">
+  <button class="btn order">Place order</button>
+</section>
+```
+```css
+#checkout .btn { background: blue; }
+.order { background: brown; }
+button.order { background: green; }
+```
 
 ## 2.1 Selectors, specificity, the cascade and inheritance
 
 When several rules set the same property on one element, the **cascade** picks one in rounds:
 
-```
+```text
    every rule that matches
         |
         v
@@ -277,7 +337,11 @@ When several rules set the same property on one element, the **cascade** picks o
 
 **From Python:** the cascade is a precedence order, like pydantic-settings, where arguments passed in code beat environment variables, which beat the `.env` file, which beat the defaults. The final tie-break is like `{**defaults, **overrides}`: for the same key, the later one wins.
 
-**In real life:** this is screenshot 1. `old.css` has `#checkout .btn { background: blue; }` (1, 1, 0); yours is `.order` (0, 1, 0). The old rule wins in round 3, before the file order is ever looked at. The tempting fix, `!important`, starts a war: the next person needs `!important` to beat yours.
+**In real life:** this is screenshot 1. `old.css` has the first rule below, scoring (1, 1, 0); yours is the second, (0, 1, 0). The old rule wins in round 3, before the file order is ever looked at. The tempting fix, `!important`, starts a war: the next person needs `!important` to beat yours.
+```css
+#checkout .btn { background: blue; }   /* old.css: (1, 1, 0) */
+.order { background: #6b3f1d; }       /* yours:   (0, 1, 0) */
+```
 
 **Try it.** Predict, then check in DevTools: `nav a` (0, 0, 2); `.site-header .logo` (0, 2, 0); `main section h2` (0, 0, 3); `#checkout .btn.order` (1, 2, 0); `.hero button.order:hover` (0, 3, 1). Hover a selector in the Styles pane: DevTools shows its specificity.
 
@@ -332,7 +396,10 @@ nav li:first-child a { font-weight: 700; }
 .price::before       { content: "$"; }
 ```
 
-**In real life:** Rahul tabs through the page and cannot see where he is, because someone wrote `* { outline: none; }`. The `:focus-visible` rule gives keyboard users a clear ring without showing one on every mouse click.
+**In real life:** Rahul tabs through the page and cannot see where he is, because someone wrote the rule below. The `:focus-visible` rule gives keyboard users a clear ring without showing one on every mouse click.
+```css
+* { outline: none; }   /* never do this without a replacement */
+```
 
 **Try it.** Add the four rules above. Hover a card; press Tab through the page. Use the `:hov` button in the Styles pane to force `:hover` without the mouse.
 
@@ -343,12 +410,18 @@ nav li:first-child a { font-weight: 700; }
 **Interview angle:** "Pseudo-class versus pseudo-element?" "Why `:focus-visible` instead of `:focus`?"
 
 ## Build (25 min): the blue button and the focus ring
-1. Fix "Place order" **without** editing `old.css` and without `!important`: add `#checkout .btn { background: var(--brand); }` at the end of `style.css`. It now ties with the old rule at (1, 1, 0) and comes later, so it wins. In DevTools, the crossed-out line is now in `old.css`.
+1. Fix "Place order" **without** editing `old.css` and without `!important`: add the rule below at the end of `style.css`. It now ties with the old rule at (1, 1, 0) and comes later, so it wins. In DevTools, the crossed-out line is now in `old.css`.
+   ```css
+   #checkout .btn { background: var(--brand); }
+   ```
 2. Put every brand colour into custom properties.
 3. Add the `:focus-visible` rule and Tab through all four pages.
 
 ## Break it (5 min)
-Add `.order { background: red !important; }`. Every order button turns red. Then try to make one button green without `!important`: you cannot. Delete it, and write in your journal why `!important` spreads.
+Add the rule below. Every order button turns red. Then try to make one button green without `!important`: you cannot. Delete it, and write in your journal why `!important` spreads.
+```css
+.order { background: red !important; }
+```
 
 ## Explain back (5 min)
 (1) The four rounds of the cascade, in order. (2) Why did writing your rule later not help at first? (3) What would cascade layers change (preview of Session 5)?
@@ -371,7 +444,7 @@ Add `.order { background: red !important; }`. Every order button turns red. Then
 
 Every element is a box of four layers:
 
-```
+```text
    +-------------------------------------------+
    |  margin   (space outside)                  |
    |   +-----------------------------------+    |
@@ -394,7 +467,10 @@ By default (`box-sizing: content-box`) `width` is the content only, and padding 
 
 **In real life:** screenshot 2. Without the reset, each card is 374 px on a 360 px phone: 14 px too wide, so the page scrolls sideways. On your 1440 px laptop the extra 14 px is invisible.
 
-**Try it.** Comment out the reset, add `.card { width: 340px; }`, and read the box model diagram at the bottom of the Styles pane (340 + 32 + 2). Narrow to 360 px and watch the overflow. Restore the reset.
+**Try it.** Comment out the reset, add the rule below, and read the box model diagram at the bottom of the Styles pane (340 + 32 + 2). Narrow to 360 px and watch the overflow. Restore the reset.
+```css
+.card { width: 340px; }
+```
 
 **Watch out:** if a child's top margin seems to push its parent down, that is parent-child collapse; a little padding on the parent stops it.
 
@@ -422,7 +498,11 @@ By default (`box-sizing: content-box`) `width` is the content only, and padding 
 
 **In real life:** Dev's board uses `height: 100vh`; on his phone the "Mark ready" row sits under the toolbar. `100dvh` fixes it.
 
-**Try it.** Add `html { font-size: 20px; }`: a card's `1rem` padding becomes 20 px (measured). Remove it. Add `.hero p { max-width: 65ch; }` and resize.
+**Try it.** Add the first rule below: a card's `1rem` padding becomes 20 px (measured). Remove it. Then add the second rule and resize.
+```css
+html { font-size: 20px; }
+.hero p { max-width: 65ch; }
+```
 
 **Watch out:** fixed pixel widths are the classic reason a page works on a laptop and not on a phone.
 
@@ -443,7 +523,11 @@ The prefixed `-webkit-line-clamp` works in all current browsers; check MDN (Mozi
 
 **In real life:** "Cinnamon Oat Flat White with Salted Caramel and Extra Shot" wraps to four lines on a narrow card; the ellipsis keeps it on one.
 
-**Try it.** Add `.card { max-width: 14rem; }`, then the `.title` rule on `.card h3`: the long name is cut with an ellipsis (measured). Remove the `max-width`.
+**Try it.** Add the rules below (the `.title` rule from above, applied to `.card h3`): the long name is cut with an ellipsis (measured). Remove the `max-width` afterwards.
+```css
+.card { max-width: 14rem; }
+.card h3 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+```
 
 **Watch out:** the ellipsis needs all three declarations; inside a flex or grid item it may also need `min-width: 0` (Session 4).
 
@@ -459,7 +543,10 @@ The prefixed `-webkit-line-clamp` works in all current browsers; check MDN (Mozi
 
 An **outline** is drawn outside the box, takes no space and is the browser's **focus ring**. Never remove it without a replacement, and give the ring at least 3 : 1 contrast.
 
-**In real life:** a designer's `* { outline: none; }` left Rahul lost; Session 2's `:focus-visible` rule replaced it.
+**In real life:** a designer's rule that removed every outline (below) left Rahul lost; Session 2's `:focus-visible` rule replaced it.
+```css
+* { outline: none; }
+```
 
 **Try it.** Add the shadow and a stronger one on `.card:hover`. Tab through a page: every link and button shows the ring.
 
@@ -476,7 +563,10 @@ An **outline** is drawn outside the box, takes no space and is the browser's **f
 4. Test every page at 360 px and at 1440 px.
 
 ## Break it (5 min)
-Set `.card { width: 400px; }` and look at 360 px: find the overflow with DevTools (the element that is wider than the page). Remove it.
+Add the rule below and look at 360 px: find the overflow with DevTools (the element that is wider than the page). Remove it.
+```css
+.card { width: 400px; }
+```
 
 ## Explain back (5 min)
 (1) `content-box` versus `border-box` with numbers. (2) Why `dvh`? (3) Which unit for a font size, and why?
@@ -499,7 +589,7 @@ Set `.card { width: 400px; }` and look at 360 px: find the overflow with DevTool
 
 **Flexbox** lays out the children of one element along a line. `display: flex` makes the element a **flex container** and its children **flex items**. Everything is described with two axes:
 
-```
+```text
    flex-direction: row (default)           flex-direction: column
    main axis  -------------------->        main axis  |
    +--------+--------+--------+                       v
@@ -539,10 +629,21 @@ Set `.card { width: 400px; }` and look at 360 px: find the overflow with DevTool
 
 | Method | Code | Best for |
 |---|---|---|
-| Flexbox | `display: flex; justify-content: center; align-items: center;` | one or a few items |
-| Grid | `display: grid; place-items: center;` | one item, least code |
-| auto margins | `margin: auto` on a flex or grid item | one child |
-| text | `text-align: center` | text and inline items only |
+| Flexbox | example 1 below | one or a few items |
+| Grid | example 2 | one item, least code |
+| auto margins | example 3 | one child |
+| text | example 4 | text and inline items only |
+
+```css
+/* 1. Flexbox */
+.box { display: flex; justify-content: center; align-items: center; }
+/* 2. Grid */
+.box { display: grid; place-items: center; }
+/* 3. Auto margins, on the one child of a flex or grid container */
+.child { margin: auto; }
+/* 4. Text and inline items only */
+.box { text-align: center; }
+```
 
 **The trap:** a flex item will not shrink below its content's size. That is deliberate (it protects buttons from crushing their text), but content that **cannot wrap** (text with `white-space: nowrap`, a long word with no break points, a wide image) then pushes everything else out. Two cures, each enough alone (measured): `min-width: 0` (the text then spills visibly), or `overflow: hidden` (the item clips, so it may be smaller than its content).
 
@@ -565,7 +666,7 @@ Set `.card { width: 400px; }` and look at 360 px: find the overflow with DevTool
 
 **Grid** places children into a table of **tracks** (rows and columns) separated by **lines**. `fr` is a fraction of the leftover space.
 
-```
+```text
    column lines  1        2        3        4
    row line 1 -- +--------+--------+--------+
                  |  cell  |  cell  |  cell  |
@@ -665,7 +766,7 @@ Remove `flex-wrap: wrap` from the header and narrow to 360 px. Then remove `min(
 
 `overflow` decides what happens when content is bigger than its box: `visible` (spills; default), `hidden` (cut off), `auto` (scrollbar when needed), `scroll` (always). An element with `overflow` other than `visible` is a **scroll container**. But **a region scrolls only if its height is limited**, and the limit must pass down every link of the chain:
 
-```
+```text
    the window (visible height)
         |
    .shell   height: 100dvh                      <-- the limit starts here
@@ -710,7 +811,7 @@ The specification's author has explained that the content-based minimum is delib
 
 `z-index` decides what is in front, but **only within a stacking context**, created by `position` with a `z-index`, and also by `opacity` below 1, `transform` and `filter`. A child can never rank above its context's siblings.
 
-```
+```text
    page
    +-- sticky header   z-index: 10                      (in front of the card)
    +-- menu card       transform: scale(1)  -> NEW stacking context
@@ -719,7 +820,17 @@ The specification's author has explained that the content-based minimum is delib
 
 **In real life:** screenshot 6. The popup lived inside a card with `transform: scale(1)` for a hover effect; its `z-index: 9999` ranked only inside the card, which as a whole sat below the header's 10. Raising the number does nothing; move the popup to be a child of `body`, or remove the transform.
 
-**Try it.** Add `.site-header { position: sticky; top: 0; background: var(--cream); z-index: 10; }` and scroll (measured: its top stays at 0). Add a `<span class="badge">New</span>` with `.card { position: relative; }` and `.badge { position: absolute; top: 0.5rem; right: 0.5rem; }` (measured: 8 px inside the card's 1 px border, so 9 px from its outer edge, because offsets count from inside the border).
+**Try it.** Add the sticky header rule and scroll (measured: its top stays at 0). Then add a "New" badge to a card (the HTML below) with the two positioning rules (measured: 8 px inside the card's 1 px border, so 9 px from its outer edge, because offsets count from inside the border).
+```css
+.site-header { position: sticky; top: 0; background: var(--cream); z-index: 10; }
+```
+```html
+<span class="badge">New</span>
+```
+```css
+.card { position: relative; }
+.badge { position: absolute; top: 0.5rem; right: 0.5rem; }
+```
 
 **Watch out:** if `z-index` seems to do nothing, stop raising it and look for `transform`, `opacity` or `filter` on an ancestor.
 
@@ -766,7 +877,10 @@ Measured: the later layer won; the `:has()` card got a dashed border; titles gre
 
 **In real life:** with layers, Session 2's blue button ends cleanly: put `old.css` in a low layer and your plain `.order` wins with no fight. Priya's old phone may not support these tools, so a missing feature must leave a plain, working page.
 
-**Try it.** Add `<span class="sold-out">Sold out</span>` inside one card and the `:has()` rule.
+**Try it.** Add the span below inside one card, and the `:has()` rule from above.
+```html
+<span class="sold-out">Sold out</span>
+```
 
 **Watch out:** check support for your audience before relying on new features.
 
@@ -798,7 +912,7 @@ Change `minmax(0, 1fr)` back to `1fr` and watch the page scroll instead of the l
 
 ---
 
-# Saturday 19 Dec: the lab (about 2 hours 15 minutes)
+# Saturday 19 Dec: the lab (about 2 hours 45 minutes)
 Use `d2/start/`. The four layouts are where the exercises land (`EXERCISES.md`):
 
 | Block | Exercise | Time |
@@ -808,6 +922,7 @@ Use `d2/start/`. The four layouts are where the exercises land (`EXERCISES.md`):
 | The centred sign-in card on `pages/login.html` | **E1** | 15 min |
 | The menu gallery | **M1** | 20 min |
 | The staff board with the planted bug, responsive | **H1** | 40 min |
+| The staff UI kit: buttons in every state, status pills, tabs, notices, a ribbon, a skeleton, a drawer | **C1** | 30 min |
 | Check every page at 360, 700, 1000 and 1440 px; Tab through each; self-test | | 30 min |
 
 **E2** and **M2** are extra practice (and interview material). The project brief, with what to hand in, is `ASSIGNMENT.md`. Every exercise follows the **solution gate**.
@@ -816,7 +931,7 @@ Use `d2/start/`. The four layouts are where the exercises land (`EXERCISES.md`):
 Do the recall questions due today. Keep your two decision records from Session 4 (Flexbox versus Grid): on Day 5 you add the **plain CSS versus Tailwind** comparison of the same card, and the week's gate (Sunday, after Day 5) asks you to style a page from an empty file and explain it.
 
 # Check yourself (closed book, 15 minutes)
-Answer each aloud or in writing first. **The answers are in `SOLUTIONS.md`**, section "Check yourself", behind the same gate.
+Answer each aloud or in writing first. **The answers are in `SOLUTIONS.md`**, section "Check yourself", behind the same gate. For the full revision (definitions, conceptual, long, application, prediction, debugging and interview questions, all with answers), use `REVISION_QA.md`.
 1. Specificity of `#a .b:hover` versus `div p.b`, and which wins?
 2. A card is `width: 340px` with 16 px padding and a 1 px border, default `box-sizing`. How wide?
 3. Margins of 24 px and 16 px meet vertically. The gap?
