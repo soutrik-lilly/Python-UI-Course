@@ -6,6 +6,8 @@
 
 **Mix and match** is the week's comparison thread: you build the same thing in two or three combinations and write a short decision record (`method/STACK_ATLAS.md`).
 
+**Depth (Charter R17):** the hours below are a plan, not a cap. Each week's design pack marks every section of every day **heavy** or **light** (heavy: used daily on both the front end and the back end, a frequent cause of bugs, a frequent interview topic, or genuinely hard; light: recognition only). Heavy sections get many more examples, more theory, more problems and more real scenarios, with no shortcuts. If that needs more time than a week has, **the calendar moves; a heavy topic is never shrunk to fit.** The change is shown in the week's pack, and recorded here, before the learner approves it. Light items (working and aware) are the first to be read later instead.
+
 | Week | Dates | Days | Content (learn + labs) | Buffer left of 15 h |
 |---|---|---|---|---|
 | 1 | Mon 14 Dec to Sun 20 Dec | 2 to 5 | 12.4 h | 33 min (tight) |

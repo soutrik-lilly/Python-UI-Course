@@ -6,8 +6,8 @@ The design is `BOOTCAMP_V2_MENTOR_EDITION.md`; the calendar is `WEEKS.md`; this 
 Done by the mentor **before any day of the week is written**, and approved by the learner.
 1. **Survey** at least six real products of different kinds (the template's fixed slots), inspected in Chromium where the network allows, with screenshots; state plainly which measurements are invalid.
 2. **Inventory** every component and concept found; give each exactly one home (a day of this week, or "later: Day NN" with a reason).
-3. **Design each day:** examples, explanation angles, exercises, assignment, theory questions, interview questions, the mix-and-match drill.
-4. **Map every syllabus item** of the week, and **check the time** against each day's real slack; move or shrink targets that do not fit.
+3. **Design each day, starting with its depth plan** (Charter R17): mark every section heavy or light, and why (daily use on the front end and the back end, frequent bugs, frequent interview topic, genuine difficulty). Then the examples, explanation angles, exercises, assignment, theory questions, interview questions and the mix-and-match drill, with heavy sections getting many more of each. Full online research for every day, no shortcuts, no trimming to save time or length.
+4. **Map every syllabus item** of the week, and **check the time** against each day's real slack. If it does not fit, move or shorten **light** targets only; a heavy section is never shrunk: the extra time is shown in the pack and the calendar moves (`WEEKS.md`), with the learner's approval.
 5. Run the week checker until it passes (the command is in `INDEX.md`, section "Commands"; before approval it runs with `--allow-unapproved`).
 6. **The learner approves** by writing `Approved: <name>, <date>` in section G. Then the checker runs without `--allow-unapproved`, and the days are built.
 7. **After each day is built:** `lesson_lint.py`, the browser checks, and `week_check.py` again (it confirms that every promised exercise exists). **At the week's end:** a short retrospective in the pack (what was missing), carried into the next pack.

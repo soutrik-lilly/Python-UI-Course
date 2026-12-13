@@ -9,6 +9,11 @@
   box-sizing: border-box;
 }
 
+:root {
+  --brand: #6b3f1d;
+  --brand-hover: peachpuff;
+  --cream: #fff8ee;
+}
 /* Base styles for the body and typography */
 body {
   margin: 0;
@@ -32,7 +37,7 @@ a {
 }
 /* Card and price styles */
 .card {
-  background: #fff;
+  background: var(--cream);
   border: 1px solid #d9c9b6;
   border-radius: 12px;
   padding: 1rem;
@@ -51,7 +56,7 @@ a {
 }
 
 .order {
-  background: #6b3f1d;
+  background: var(--brand);
   color: #fff;
 }
 
