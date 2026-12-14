@@ -1,5 +1,7 @@
 # The 15-week calendar (generated from `days/` on 10 Dec 2026)
 
+**Changed 13 Dec 2026 (Charter R19, the textbook standard):** the dates below were computed time-first and are **no longer binding**. Each week is now recomputed from the topic maps of its days, one week at a time, before that week starts: a topic gets the time it needs to be covered completely. **Honest estimate:** about 100 days of content; at 15 hours a week that is roughly six months, ending around June 2027, not 28 March. Week 1 is being re-planned first, starting with Flexbox as the pilot of the new standard.
+
 **Authority:** this file sets the real dates. The day files keep their original 50-day dates in their headers; **ignore those dates**, use these. The *content* of each day (its items, lab, self-test) is unchanged and is always read from `days/`.
 
 **Every week:** Monday to Friday, 1 hour each (the learning items, taught with the loop in `method/RUNBOOK.md`); Saturday and Sunday, 5 hours each (the labs and self-tests, the weekly rebuild, code reading, the AI review, and any learning that did not fit in the weekdays). **2 hours of every week are the method**; the rest is the day files' content.

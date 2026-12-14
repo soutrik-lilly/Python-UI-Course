@@ -19,7 +19,8 @@ Done by the mentor **before any day of the week is written**, and approved by th
 ## 2. Where everything lives
 | What | Where |
 |---|---|
-| The day's lesson, exercises and starter files | `cc-course/dN/` (`LESSON.md`, `EXERCISES.md`, `start/`, `ASSIGNMENT.md` when there is a project step) |
+| **What the learner reads each day: four files, no more** | `cc-course/dN/LESSON.md` (the textbook chapter), `EXERCISES.md` (the exercises and, at the end, the project), `SOLUTIONS.md` (behind the gate), `REVISION_QA.md` (the revision questions with answers). Plus `start/`, the code he types into |
+| The mentor's working files (research notes, topic maps, plans, section reviews) | `cc-course/dN/design_notes/`: author-only, never part of the learner's reading |
 | The day's solutions | `cc-course/dN/SOLUTIONS.md`, **opened only through the gate (section 4)** |
 | The day's revision questions and answers | `cc-course/dN/REVISION_QA.md` (Charter R16): every question type, answers behind click-to-reveal blocks |
 | The mentor's design notes for a day | `cc-course/dN/design_notes/` |
@@ -29,16 +30,18 @@ Done by the mentor **before any day of the week is written**, and approved by th
 | Your projects | Corner Cup in `cc-course/`; the console and Apopax-lite in their own folders, each its own Git repository |
 
 ## 3. The weekday hour (Monday to Friday)
+**Changed 13 Dec 2026 (Charter R19):** the explanation no longer has to fit in this hour. The day's `LESSON.md` is a complete textbook chapter, **read beforehand at the learner's own pace, for as long as it takes**; the hour below is for practice and discussion of what was read. The 15-minute "model" slot is now a check that the reading was understood, not the only explanation.
+
 | Minutes | Step | The learner | The mentor |
 |---|---|---|---|
 | 0 to 5 | **Recall** | answers 3 to 5 recall-bank questions, no notes | asks them; marks each right, partly, wrong; due-date for the next review |
 | 5 to 10 | **Predict** | writes what he thinks will happen | gives the situation |
-| 10 to 25 | **The model** | reads, asks | explains how it works underneath, why it was designed that way, the alternatives, when not to use it, a real-world example; the Python bridge where it helps |
+| 10 to 25 | **The model** | explains back what he read in the chapter, asks about whatever was unclear | fills the gaps the explain-back shows; adds an example or a deeper explanation where needed; the Python bridge where it helps |
 | 25 to 50 | **Build** | types the task from scratch | helps only through the hint ladder: (1) a question, (2) a nudge, (3) the exact docs section to read, (4) a partial answer |
 | 50 to 55 | **Break it** | breaks it on purpose, reads the error, explains it | asks what the error means |
 | 55 to 60 | **Explain back** | teaches it back in his own words | asks follow-up questions until the edge of knowledge is found; adds 1 or 2 questions to the recall bank |
 
-**One concept per hour.** If a concept is not finished, the next hour continues it; the calendar's buffer and the weekend absorb it.
+**One topic at a time, as many hours as it needs.** A topic (for example Flexbox) usually takes several hours of reading and several sessions of practice; the calendar follows the topic (R19), never the other way round.
 
 ## 4. The solution gate
 Every exercise has its solution written, in `SOLUTIONS.md`. **Open it only after an honest attempt:**

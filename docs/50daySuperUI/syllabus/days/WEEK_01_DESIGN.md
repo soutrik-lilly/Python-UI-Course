@@ -61,7 +61,7 @@ Inspected on 11 Dec 2026 in headless Chromium at 1440 by 900, with the same meas
 - **Examples:** the six screenshots of Corner Cup; AgentDesk's `Button`, `Tabs`, `Drawer`; FDA's notice bar; Zepbound's pill buttons; the tab rows of Yahoo and npm.
 - **Explanation angles:** five sessions with the runbook loop; "From Python" boxes (BeautifulSoup selectors, pathlib's `..`, settings precedence, module constants); for components, "what every copy shares, what varies, every state".
 - **Exercises:** E0, E1, E2, M1, M2, H1, C1
-- **Assignment:** style Corner Cup's four pages (`ASSIGNMENT.md`).
+- **Assignment:** style Corner Cup's four pages ("The project", at the end of `EXERCISES.md`).
 - **Theory questions:** the 15 "Check yourself" questions (answers in `SOLUTIONS.md`).
 - **Interview questions:** per section in `LESSON.md` and per exercise in `EXERCISES.md`.
 - **Mix and match:** the header and the gallery each built with Flexbox and with Grid, with two decision records.

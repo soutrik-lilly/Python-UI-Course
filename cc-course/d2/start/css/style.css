@@ -2,6 +2,13 @@
    (Session 1, Step 2 onwards). Save it, then reload index.html to see each change.
 */
 
+html {
+  font-size: 20px;
+}
+.hero p {
+  max-width: 65ch;
+}
+
 /* Reset box-sizing for all elements */
 *,
 *::before,
@@ -37,12 +44,14 @@ a {
 }
 /* Card and price styles */
 .card {
-  background: var(--cream);
+  background: var(--cream, #faafaf);
   border: 1px solid #d9c9b6;
   border-radius: 12px;
   padding: 1rem;
   margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
 }
+
 .price {
   font-weight: 700;
 }
@@ -60,10 +69,6 @@ a {
   color: #fff;
 }
 
-.order:hover {
-  background: peachpuff;
-}
-
 /* Main content and navigation styles */
 main {
   max-width: 60rem;
@@ -75,12 +80,78 @@ nav ul {
   margin: 0;
   padding: 0;
 }
-nav li {
+/* nav li {
   display: inline-block;
-  margin-right: 1rem;
-}
+} */
 
 /*One button exclusive to checkout */
 #checkout .btn {
   background: blue;
+}
+
+/* psuedo class and pseudo element examples */
+.order:hover {
+  background: #976d55;
+}
+
+:focus-visible {
+  outline: 3px solid #bbcee6;
+  outline-offset: 2px;
+}
+/* nav li:first-child a {
+  font-weight: 700;
+} */
+
+.order::after {
+  content: "!";
+}
+.price::before {
+  content: "$";
+}
+
+/* .order {
+  background: red !important;
+  color: #adef08 !important;
+} */
+
+/* Example of setting a fixed width for cards */
+/* .card {
+  width: 340px;
+} */
+
+/* Card layout adjustments for smaller screens */
+.card {
+  max-width: 30rem;
+}
+.card h3 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* :focus-visible {
+  outline: none;
+} */
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(214, 19, 19, 0.25);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+}
+.site-header nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+}
+.site-header .order {
+  margin-left: auto;
 }

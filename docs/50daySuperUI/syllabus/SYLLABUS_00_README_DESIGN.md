@@ -1,5 +1,8 @@
 # Full-Stack UI Engineer - 50-Day Plan to 16 January 2027 (v5, Option C)
 > **Read first (10 Dec 2026):** the course now runs as the **mentor edition** over 15 weeks, **Mon 14 Dec 2026 to Sun 28 Mar 2027**, at 15 hours a week. The dates in this file and in the day files are the original 50-day plan and are **superseded by `WEEKS.md`**. The content of every day is unchanged. Start with `BOOTCAMP_V2_MENTOR_EDITION.md`.
+>
+> **Changed 13 Dec 2026 (Charter R19, the textbook standard):** the time model in this file ("core item 9 min including the Apply line", sections 3 and 14) is **retired**. It was the root cause of shallow lessons: it gave a topic such as Flexbox nine minutes. From now on every topic gets a topic map of all its subtopics, the lesson covers 100% of it, and the calendar is computed from the topic maps (`WEEKS.md`). The **list of days and items stays** as the syllabus's content; the **minutes and hours do not**.
+
 **Decision recorded:** you chose Option C (judgment layer + the 70% gaps + UI craft + motion + reliability and performance). This version implements it, and it **corrects my earlier cost estimate** (section 3).
 
 ## 1. What this version does, and what it corrects
