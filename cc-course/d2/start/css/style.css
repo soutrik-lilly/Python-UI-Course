@@ -153,5 +153,41 @@ nav ul {
   justify-content: flex-start;
 }
 .site-header .order {
-  margin-left: auto;
+  width: 12rem;
+  margin-left: 0;
+  margin-right: calc(100% - 12rem);
+}
+
+/* The cards in grid layout */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+.cards .card {
+  max-width: 20rem;
+  margin-bottom: 0;
+}
+.cards .card h3 {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* Example of making the first card span all columns */
+.card:first-child {
+  grid-column: 1 / -1;
+}
+
+/* .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+} */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+/* Ensure the order button is always at the bottom of the card */
+.card .order {
+  margin-top: auto;
 }
