@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Stack Web & Cross-Platform Desktop Developer Roadmap (360 Hours)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263348;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .phase-goal {
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .module {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .module:last-child { margin-bottom: 0; }
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .module-header input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .module-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hours-pill {
+      margin-left: auto;
+      background: var(--surface-alt);
+      color: var(--amber);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .detail-list {
+      list-style: none;
+      padding-left: 0.25rem;
+    }
+    .detail-list li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    .detail-list li:last-child { margin-bottom: 0; }
+    .label {
+      font-weight: 700;
+      color: var(--green);
+    }
+    .label-concept { color: var(--purple); }
+    .label-ref { color: var(--accent); }
+    code {
+      background: var(--surface-alt);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      color: #e2e8f0;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+    .rule-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .rule-card h3 {
+      font-size: 1rem;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+    .completed .module-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      header, section, .module, .rule-card { background: #fff; border-color: #ccc; color: #111; }
+      h2, th { color: #0369a1; }
+      .subtitle, .phase-goal { color: #444; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Unified TypeScript Stack • Zero Python</span>
+      <h1>Full-Stack Web &amp; Cross-Platform Desktop Developer Roadmap</h1>
+      <p class="subtitle">
+        A complete 360-hour study plan covering Web UI, Backend REST APIs, SQL Databases, and macOS &amp; Windows Desktop Applications (24 weeks at 15 hrs/week, or ~14 weeks at 25 hrs/week).
+      </p>
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Interactive Study Tracker (Check off modules as you finish)</span>
+          <span id="progress-text">0 / 15 Modules (0 hrs)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Master Overview &amp; Time Allocation</h2>
+      <p class="phase-goal">All six phases build toward one unified architecture so you reuse the same TypeScript, React, and SQL skills across web and desktop.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Focus Area</th>
+            <th>Hours</th>
+            <th>Milestone Deliverable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1</strong></td>
+            <td>Developer Workflow, HTML5 &amp; Modern CSS</td>
+            <td>45 hrs</td>
+            <td>Responsive, keyboard-accessible multi-page UI</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2</strong></td>
+            <td>Deep JavaScript (ES6+) &amp; Browser Runtime</td>
+            <td>65 hrs</td>
+            <td>Interactive web app with async API fetching &amp; local storage</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3</strong></td>
+            <td>Node.js, Express APIs &amp; SQL Databases</td>
+            <td>70 hrs</td>
+            <td>Authenticated REST API backed by PostgreSQL &amp; SQLite</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 4</strong></td>
+            <td>TypeScript &amp; React + Vite + Tailwind CSS</td>
+            <td>80 hrs</td>
+            <td>Full-stack type-safe web application</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 5</strong></td>
+            <td>Cross-Platform Desktop Apps (Electron)</td>
+            <td>60 hrs</td>
+            <td>Native macOS (<code>.dmg</code>) &amp; Windows (<code>.exe</code>) app with offline SQLite</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 6</strong></td>
+            <td>Testing, Docker &amp; Automated Releases</td>
+            <td>40 hrs</td>
+            <td>CI/CD pipeline building &amp; testing web + desktop installers</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Phase 1: Developer Workflow, HTML5 &amp; Modern CSS (45 Hours)</h2>
+      <p class="phase-goal">Goal: Master the command line, version control, and the layout engine that renders both websites and Electron desktop windows.</p>
+
+      <div class="module" data-hours="10">
+        <div class="module-header">
+          <input type="checkbox" id="m1" />
+          <label class="module-title" for="m1">1.1 Terminal &amp; Git/GitHub</label>
+          <span class="hours-pill">10 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Unix shell navigation (<code>cd</code>, <code>ls</code>, <code>mkdir</code>, <code>rm</code>, <code>cat</code>), environment PATH, SSH keys, Git lifecycle (<code>init</code>, <code>status</code>, <code>add</code>, <code>commit</code>, <code>log</code>, <code>diff</code>), branching, merging, resolving merge conflicts, <code>.gitignore</code>, and GitHub Pull Requests.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Understanding how the working directory, staging area, and commit history interact; never committing secrets or <code>node_modules</code>.</li>
+          <li><span class="label label-ref">Official References:</span> The Odin Project (Foundations: Command Line &amp; Git Basics) and Pro Git Book (Chapters 1–3).</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="10">
+        <div class="module-header">
+          <input type="checkbox" id="m2" />
+          <label class="module-title" for="m2">1.2 Semantic HTML5 &amp; Accessibility</label>
+          <span class="hours-pill">10 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Document structure, semantic tags (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;dialog&gt;</code>), forms &amp; native validation (<code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>), ARIA attributes, tab order, and screen-reader semantics.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Desktop apps require strict keyboard navigation (<code>Tab</code>, <code>Enter</code>, <code>Esc</code>) and focus management; semantic HTML provides this natively.</li>
+          <li><span class="label label-ref">Official References:</span> MDN Web Docs (Structuring the Web with HTML) and Google web.dev (Learn Accessibility).</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="25">
+        <div class="module-header">
+          <input type="checkbox" id="m3" />
+          <label class="module-title" for="m3">1.3 Modern CSS: Box Model, Flexbox &amp; Grid</label>
+          <span class="hours-pill">25 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Box model (<code>box-sizing: border-box</code>), specificity, CSS Custom Properties (variables), Flexbox (1D alignment), CSS Grid (2D layouts, <code>fr</code> units, <code>minmax()</code>), responsive media queries, and <code>clamp()</code>.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Building fluid desktop window layouts (fixed sidebar + scrollable main pane + sticky top/bottom bar) without layout breakage when resized.</li>
+          <li><span class="label label-ref">Official References:</span> Google web.dev (Learn CSS) and CSS-Tricks Complete Guides to Flexbox &amp; Grid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 2: Deep JavaScript (ES6+) &amp; Browser Runtime (65 Hours)</h2>
+      <p class="phase-goal">Goal: Master the single language that powers your frontend, backend server, and desktop main process.</p>
+
+      <div class="module" data-hours="25">
+        <div class="module-header">
+          <input type="checkbox" id="m4" />
+          <label class="module-title" for="m4">2.1 Core Language Mechanics</label>
+          <span class="hours-pill">25 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> <code>let</code>/<code>const</code>, primitive vs. reference types, template literals, arrow functions, lexical <code>this</code>, destructuring, rest/spread operators (<code>...</code>), optional chaining (<code>?.</code>), nullish coalescing (<code>??</code>), and array higher-order methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>, <code>some</code>, <code>every</code>).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Immutability (why mutating arrays/objects breaks React state updates) and closures (how functions retain access to outer lexical scope).</li>
+          <li><span class="label label-ref">Official References:</span> JavaScript.info Part 1 (The JavaScript Language) and freeCodeCamp JavaScript Algorithms &amp; Data Structures.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="15">
+        <div class="module-header">
+          <input type="checkbox" id="m5" />
+          <label class="module-title" for="m5">2.2 DOM Manipulation &amp; Events</label>
+          <span class="hours-pill">15 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> <code>querySelector</code>, creating/removing DOM nodes, event listeners, event bubbling/capturing, event delegation, <code>preventDefault()</code>, and <code>localStorage</code> / <code>sessionStorage</code>.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Understanding what React automates under the hood so you can debug DOM focus, scrolling, and custom keyboard shortcuts cleanly.</li>
+          <li><span class="label label-ref">Official References:</span> JavaScript.info Part 2 (Browser: Document, Events, Interfaces) and The Odin Project JavaScript Path.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="25">
+        <div class="module-header">
+          <input type="checkbox" id="m6" />
+          <label class="module-title" for="m6">2.3 Asynchronous JavaScript &amp; Networking</label>
+          <span class="hours-pill">25 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Call stack, Web APIs, Callback Queue, Microtask Queue, Event Loop, Promises (<code>then</code>, <code>catch</code>, <code>finally</code>, <code>Promise.all</code>), <code>async/await</code>, <code>try/catch</code> error handling, <code>fetch</code> API, JSON serialization, and ES Modules (<code>import</code>/<code>export</code>).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Non-blocking I/O—how JavaScript handles network requests and file reads without freezing the user interface.</li>
+          <li><span class="label label-ref">Official References:</span> JavaScript.info (Promises, async/await) and MDN Asynchronous JavaScript Guide.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 3: Node.js, Express APIs &amp; SQL Databases (70 Hours)</h2>
+      <p class="phase-goal">Goal: Build secure backend APIs and learn relational database modeling for both cloud (PostgreSQL) and local desktop storage (SQLite).</p>
+
+      <div class="module" data-hours="15">
+        <div class="module-header">
+          <input type="checkbox" id="m7" />
+          <label class="module-title" for="m7">3.1 Node.js Runtime &amp; Tooling</label>
+          <span class="hours-pill">15 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Node architecture, <code>package.json</code>, <code>npm</code> / <code>pnpm</code>, semantic versioning, <code>fs/promises</code> (reading/writing files), <code>path</code> module (cross-platform macOS <code>/</code> vs. Windows <code>\</code> paths), <code>process.env</code>, and <code>crypto</code>.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Using <code>path.join()</code> and <code>os.homedir()</code> so your file operations work identically on macOS and Windows.</li>
+          <li><span class="label label-ref">Official References:</span> Node.js Official Learn Portal and MDN Express/Node Introduction.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="25">
+        <div class="module-header">
+          <input type="checkbox" id="m8" />
+          <label class="module-title" for="m8">3.2 Express.js REST APIs &amp; Authentication</label>
+          <span class="hours-pill">25 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> HTTP lifecycle (status codes, headers, methods), Express routing, middleware pipeline, centralized error middleware, <strong>Zod</strong> request schema validation, CORS, rate limiting, password hashing (<code>argon2</code> or <code>bcrypt</code>), and session/JWT authentication with <code>HttpOnly</code> cookies.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Never trusting client input; validating every payload at the API boundary before touching your database.</li>
+          <li><span class="label label-ref">Official References:</span> Express.js Official Routing &amp; Middleware Guides and Zod Official Documentation.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="30">
+        <div class="module-header">
+          <input type="checkbox" id="m9" />
+          <label class="module-title" for="m9">3.3 SQL Fundamentals &amp; Drizzle ORM</label>
+          <span class="hours-pill">30 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Relational modeling (1:1, 1:N, M:N), primary/foreign keys, constraints (<code>NOT NULL</code>, <code>UNIQUE</code>), <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>s, <code>GROUP BY</code>, indexes, ACID transactions, <strong>PostgreSQL</strong> (cloud), <strong>SQLite</strong> (desktop), and <strong>Drizzle ORM</strong> schemas + migrations.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Writing type-safe schemas in TypeScript with Drizzle so the exact same query patterns work for both your cloud PostgreSQL server and your local desktop SQLite database.</li>
+          <li><span class="label label-ref">Official References:</span> SQLBolt Interactive Lessons, PostgreSQL Tutorial, and Drizzle ORM PostgreSQL &amp; SQLite Docs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 4: TypeScript &amp; React + Vite + Tailwind CSS (80 Hours)</h2>
+      <p class="phase-goal">Goal: Build a reusable, type-safe UI layer that powers both your web application and your desktop window.</p>
+
+      <div class="module" data-hours="25">
+        <div class="module-header">
+          <input type="checkbox" id="m10" />
+          <label class="module-title" for="m10">4.1 TypeScript Fundamentals to Practical Generics</label>
+          <span class="hours-pill">25 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Type annotations, <code>interface</code> vs. <code>type</code>, union/intersection types, type narrowing &amp; type guards, utility types (<code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>), generics (<code>&lt;T&gt;</code>), typing <code>async</code> functions, and <code>tsconfig.json</code> (<code>strict: true</code>).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Sharing TypeScript types (e.g., <code>User</code>, <code>Task</code>, <code>ApiResponse</code>) across your backend, frontend, and Electron IPC bridge so API changes immediately highlight broken UI code at compile time.</li>
+          <li><span class="label label-ref">Official References:</span> TypeScript Official Handbook and Total TypeScript Beginners Tutorial.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="55">
+        <div class="module-header">
+          <input type="checkbox" id="m11" />
+          <label class="module-title" for="m11">4.2 React + Vite + Tailwind CSS + TanStack Query</label>
+          <span class="hours-pill">55 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Vite project setup, JSX/TSX, functional components, props, <code>useState</code>, <code>useEffect</code> (and when <em>not</em> to use it), <code>useRef</code>, <code>useMemo</code>/<code>useCallback</code>, custom hooks, controlled forms, <strong>React Router</strong> (client routing), <strong>Tailwind CSS</strong> utility classes, and <strong>TanStack Query</strong> (data fetching, caching, optimistic updates).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Unidirectional data flow, lifting state up, separating server state (TanStack Query) from local UI state (<code>useState</code>), and structuring components cleanly.</li>
+          <li><span class="label label-ref">Official References:</span> React Official Documentation (react.dev), Tailwind CSS Docs, and TanStack Query Docs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 5: Cross-Platform Desktop Apps with Electron (60 Hours)</h2>
+      <p class="phase-goal">Goal: Wrap your React + TypeScript UI into a secure, offline-capable desktop app for macOS and Windows.</p>
+
+      <div class="module" data-hours="20">
+        <div class="module-header">
+          <input type="checkbox" id="m12" />
+          <label class="module-title" for="m12">5.1 Electron Process Architecture &amp; Security</label>
+          <span class="hours-pill">20 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Main process (Node.js) vs. Renderer process (Chromium), <code>BrowserWindow</code>, Preload scripts, <code>contextBridge</code>, <code>ipcMain.handle</code> / <code>ipcRenderer.invoke</code>, and Electron security checklist (<code>contextIsolation: true</code>, <code>nodeIntegration: false</code>).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Never exposing raw Node.js APIs to your React UI; exposing only narrow, strongly-typed functions through a preload bridge.</li>
+          <li><span class="label label-ref">Official References:</span> Electron Official Tutorial, Electron Process Model Guide, and Electron Security Guidelines.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="20">
+        <div class="module-header">
+          <input type="checkbox" id="m13" />
+          <label class="module-title" for="m13">5.2 Native OS Features &amp; Local SQLite Storage</label>
+          <span class="hours-pill">20 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Native application menus, system tray icons, native file open/save dialogs (<code>dialog.showOpenDialog</code>), OS notifications, secure credential storage (<code>safeStorage</code>), <code>app.getPath('userData')</code>, and embedding local <strong>SQLite + Drizzle</strong> inside the Electron main process.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Storing user databases inside <code>app.getPath('userData')</code> (which automatically resolves to <code>~/Library/Application Support/&lt;App&gt;</code> on macOS and <code>%APPDATA%\&lt;App&gt;</code> on Windows).</li>
+          <li><span class="label label-ref">Official References:</span> Electron Official API Docs and Electron Forge Vite + TypeScript Template.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="20">
+        <div class="module-header">
+          <input type="checkbox" id="m14" />
+          <label class="module-title" for="m14">5.3 Packaging, Code Signing &amp; Auto-Updates</label>
+          <span class="hours-pill">20 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> <strong>Electron Forge</strong> / <strong>electron-builder</strong>, creating macOS <code>.dmg</code> &amp; Windows <code>.exe</code>/<code>.msi</code> installers, Apple Developer ID code signing + notarization, Windows code signing, and <code>autoUpdater</code> with GitHub Releases.</li>
+          <li><span class="label label-concept">Core Concepts:</span> Why unsigned apps trigger macOS Gatekeeper and Windows SmartScreen warnings, and how automated release pipelines sign artifacts cleanly.</li>
+          <li><span class="label label-ref">Official References:</span> Electron Forge Packaging &amp; Distribution Guide and Electron Code Signing Docs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phase 6: Testing, Docker &amp; Automated Releases (40 Hours)</h2>
+      <p class="phase-goal">Goal: Ensure your web and desktop apps do not break when you ship new features.</p>
+
+      <div class="module" data-hours="20">
+        <div class="module-header">
+          <input type="checkbox" id="m15" />
+          <label class="module-title" for="m15">6.1 Automated Testing with Vitest &amp; Playwright</label>
+          <span class="hours-pill">20 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> Unit tests for business logic, integration tests for Express APIs (<code>supertest</code>), component tests, and <strong>Playwright</strong> end-to-end tests (which supports both web browsers and Electron desktop windows).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Writing fast unit tests for pure functions/API routes and targeted E2E tests for critical user flows (login, create item, offline sync).</li>
+          <li><span class="label label-ref">Official References:</span> Vitest Getting Started Guide and Playwright Electron Testing Docs.</li>
+        </ul>
+      </div>
+
+      <div class="module" data-hours="20">
+        <div class="module-header">
+          <input type="checkbox" id="m16" />
+          <label class="module-title" for="m16">6.2 Docker &amp; GitHub Actions CI/CD</label>
+          <span class="hours-pill">20 Hours</span>
+        </div>
+        <ul class="detail-list">
+          <li><span class="label">Subtopics:</span> <code>Dockerfile</code>, <code>docker-compose.yml</code> (running local PostgreSQL cleanly), GitHub Actions workflows (running tests on every push, deploying web apps, and running a macOS + Windows matrix build to publish desktop installers).</li>
+          <li><span class="label label-concept">Core Concepts:</span> Using GitHub Actions matrix runners (<code>macos-latest</code> and <code>windows-latest</code>) so you can build and package both OS installers automatically from a single Git tag.</li>
+          <li><span class="label label-ref">Official References:</span> Docker Get Started Guide and GitHub Actions Quickstart Docs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Execution Rules to Avoid Tutorial Hell</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>1. The 30/70 Rule</h3>
+          <p>Spend <strong>30%</strong> of your study time reading docs/tutorials and <strong>70%</strong> writing code from a blank file without copying line-by-line.</p>
+        </div>
+        <div class="rule-card">
+          <h3>2. One Unified Capstone App</h3>
+          <p>Build one core application (such as a local-first Task &amp; Knowledge Manager with cloud sync) and upgrade it at every phase from static HTML to Express/PostgreSQL, React/TS, and finally a signed macOS/Windows Electron app.</p>
+        </div>
+        <div class="rule-card">
+          <h3>3. Ignore Distractions</h3>
+          <p>Skip jQuery, secondary frontend frameworks (Vue/Angular/Svelte), MongoDB, and Kubernetes until you have shipped your first full-stack web and desktop release.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.module input[type="checkbox"]');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const STORAGE_KEY = 'fullstack_desktop_roadmap_v1';
+
+    function updateProgress() {
+      const saved = {};
+      let completedCount = 0;
+      let completedHours = 0;
+      let totalHours = 0;
+
+      checkboxes.forEach(cb => {
+        const mod = cb.closest('.module');
+        const hrs = parseInt(mod.dataset.hours || '0', 10);
+        totalHours += hrs;
+        if (cb.checked) {
+          completedCount++;
+          completedHours += hrs;
+          mod.classList.add('completed');
+          saved[cb.id] = true;
+        } else {
+          mod.classList.remove('completed');
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      const pct = totalHours > 0 ? Math.round((completedHours / totalHours) * 100) : 0;
+      progressText.textContent = `${completedCount} / ${checkboxes.length} Modules (${completedHours} / ${totalHours} hrs • ${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(cb => {
+          if (saved[cb.id]) cb.checked = true;
+        });
+      } catch (e) {}
+      updateProgress();
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    loadProgress();
+  </script>
+</body>
+</html>

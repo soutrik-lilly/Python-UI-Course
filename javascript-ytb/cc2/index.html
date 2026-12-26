@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS DOM Exploration</title>
+    <style>
+      body { font-family: sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+      section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+      .highlight { background: yellow; }
+      .hidden { display: none; }
+      .done { text-decoration: line-through; color: gray; }
+      .error { color: red; }
+    </style>
+  </head>
+  <body>
+    <h1>JS DOM Exploration</h1>
+    <p>Open the browser console (F12) to see the logs.</p>
+
+    <!-- 1. Selecting elements -->
+    <section id="selecting">
+      <h2>1. Selecting elements</h2>
+      <p id="intro">I have an id.</p>
+      <p class="note">Note one</p>
+      <p class="note">Note two</p>
+    </section>
+
+    <!-- 2. Changing content and styles -->
+    <section id="content">
+      <h2>2. Changing content and styles</h2>
+      <p id="message">Original text</p>
+      <button id="change-text">Change text</button>
+      <button id="toggle-highlight">Toggle highlight (classList)</button>
+      <button id="toggle-hidden">Show / hide</button>
+      <p id="secret" class="hidden">Now you see me!</p>
+    </section>
+
+    <!-- 3. Attributes -->
+    <section id="attributes">
+      <h2>3. Attributes</h2>
+      <a id="link" href="https://example.com">Example link</a>
+      <button id="change-link">Change link</button>
+    </section>
+
+    <!-- 4. Click counter -->
+    <section id="counter-section">
+      <h2>4. Click events</h2>
+      <p>Count: <span id="count">0</span></p>
+      <button id="increment">+1</button>
+      <button id="reset">Reset</button>
+    </section>
+
+    <!-- 5. Creating and removing elements -->
+    <section id="todo-section">
+      <h2>5. Create, remove and event delegation (to-do list)</h2>
+      <input id="todo-input" type="text" placeholder="New task" />
+      <button id="add-todo">Add</button>
+      <ul id="todo-list">
+        <li>Learn the DOM</li>
+      </ul>
+      <p><small>Click a task to mark it done. Click "x" to remove it.</small></p>
+    </section>
+
+    <!-- 6. Forms -->
+    <section id="form-section">
+      <h2>6. Forms and input events</h2>
+      <form id="signup">
+        <label for="name">Name</label>
+        <input id="name" type="text" />
+        <button type="submit">Submit</button>
+      </form>
+      <p>Live preview: <strong id="preview"></strong></p>
+      <p id="form-result"></p>
+    </section>
+
+    <!-- 7. Keyboard and mouse -->
+    <section id="events-section">
+      <h2>7. Keyboard and hover</h2>
+      <input id="key-input" type="text" placeholder="Type and press Enter" />
+      <p id="key-output"></p>
+      <div id="hover-box" style="padding: 1rem; background: #eef">Hover over me</div>
+    </section>
+
+    <script src="dom.js"></script>
+  </body>
+</html>

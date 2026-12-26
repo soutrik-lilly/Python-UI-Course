@@ -135,6 +135,26 @@ console.log("after updating age:", obj);
 delete obj.city;
 console.log("after deleting city:", obj);
 
+// seal vs freeze
+// Object.freeze prevents modification of existing properties and addition of new properties
+// Object.seal prevents addition of new properties but allows modification of existing properties
+
+// demonstrating Object.freeze
+let obj1 = { ...obj }; // creating a copy of obj before freezing it
+Object.freeze(obj1);
+console.log("after freezing object:", obj1);
+// obj1.age = 30; // this will not change the age property
+// obj1.country = "Canada"; // this will not add a new property
+// console.log("after attempting modifications on frozen object:", obj1);
+
+// demonstrating Object.seal
+let obj3 = { ...obj };
+Object.seal(obj3);
+console.log("after sealing object:", obj3);
+// obj3.age = 30; // this will change the age property
+// obj3.country = "Canada"; // this will not add a new property
+// console.log("after attempting modifications on sealed object:", obj3);
+
 // iterating over object keys and values
 console.log("iterating over object keys and values:");
 for (let key in obj) {
